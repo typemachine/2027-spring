@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>ART 383 Spring 2027</title>
+<meta name="description" content="Class page for ART 383 UX Design I, Concordia University, Spring 2027: weekly lectures, assignments, due dates and grading.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE everyday, a class handout students open every Monday
+   IDEA a transit line: the semester is one route, each Monday a stop, three phases are three line colours
+   PICTURE the semester route across the top, a token on this week, big rings on major due dates
+   COLOUR white or near-black ground, ink navy, coral for Think, cobalt for Build, green for Test
+   TYPE Space Grotesk 700 for titles and numbers + Inter for text
+   LAYOUT title and quick links, route band full width, then this week's card beside what's due; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1522);--ink:light-dark(#10223a,#eef2f8);--soft:light-dark(#4d5d74,#a9b4c6);--line:light-dark(#dfe4ec,#26324a);--panel:light-dark(#f4f6fa,#151f31);--p1:light-dark(#e8452a,#ff7a5c);--p2:light-dark(#2f55e8,#7d98ff);--p3:light-dark(#0c8a5d,#3fcf96);--off:light-dark(#b7c0cd,#4a5670)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:18px}
+h3{font-size:21px}
+a{color:inherit}
+p{margin:0 0 10px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between;padding-bottom:22px}
+.sub{color:var(--soft);font-size:17px;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,summary:focus-visible,.stop:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+.btn.off{border-color:var(--line);color:var(--soft);pointer-events:none}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.route{border-block:1px solid var(--line);background:var(--panel)}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+.line{position:relative;display:grid;grid-template-columns:repeat(17,minmax(44px,1fr));min-width:760px;padding:58px 0 14px}
+.track{position:absolute;left:0;right:0;top:86px;height:8px;display:grid;grid-template-columns:repeat(17,minmax(44px,1fr))}
+.track i{display:block;height:8px;grid-row:1;margin:0 25%}
+.track i.gap{background:repeating-linear-gradient(90deg,var(--off) 0 8px,transparent 8px 14px)!important;height:4px;margin-top:2px}
+.stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 2px 4px}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--c);position:relative;z-index:1;margin-top:9px}
+.stop.big .dot{width:40px;height:40px;margin-top:2px;border-width:7px}
+.stop.nc .dot{border:3px dashed var(--off);width:20px;height:20px;margin-top:12px}
+.stop.now .dot{background:var(--c)}
+.stop .wk{font:700 15px "Space Grotesk",sans-serif}
+.stop .dt{font-size:13px;color:var(--soft);white-space:nowrap}
+.stop .tag{position:absolute;top:-48px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--c)}
+.stop.now .tag{color:var(--bg);background:var(--c);padding:2px 9px;border-radius:999px}
+.stop:hover .wk{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--soft);padding-top:10px}
+.legend b{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:7px;vertical-align:middle}
+.now-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+.card{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);border-top:8px solid var(--c,var(--ink))}
+.kicker{font-size:15px;color:var(--soft);margin-bottom:6px}
+.card h2{margin-bottom:14px}
+.items{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:16px 0 0}
+.items dt{font-weight:600}
+.items dd{margin:0}
+.side{display:grid;gap:16px;align-content:start}
+.due{border-radius:14px;padding:20px;background:var(--panel)}
+.due h3{margin-bottom:8px}
+.due ul{margin:0;padding-left:20px}
+.phase{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px 40px;padding-block:26px;border-top:1px solid var(--line)}
+.phase h3{color:var(--c);font-size:26px;margin-bottom:8px}
+.phase .intro{color:var(--soft)}
+.wrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.wrow:last-child{border-bottom:0}
+.wrow .num{font-size:22px}
+.wrow .when{color:var(--soft);font-size:14px;white-space:nowrap}
+.wrow.nc{color:var(--soft)}
+.wrow summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none}
+.wrow summary::-webkit-details-marker{display:none}
+.wrow summary::after{content:" +";color:var(--soft)}
+.wrow details[open] summary::after{content:" −"}
+.meta{font-size:15px;color:var(--soft);margin-top:2px}
+.asg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.asg details{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:16px 18px}
+.asg details[open]{grid-column:1/-1}
+.asg summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:baseline}
+.asg summary::-webkit-details-marker{display:none}
+.asg .n{font:700 28px "Space Grotesk",sans-serif;color:var(--c)}
+.asg .t{font-weight:600;font-size:17px}
+.asg .w{font-size:14px;color:var(--soft);white-space:nowrap}
+.asg .d{grid-column:2/-1;font-size:14px;color:var(--soft)}
+.sheet{margin-top:16px;max-width:860px}
+.sheet h4{font:700 17px "Space Grotesk",sans-serif;margin:18px 0 6px}
+.sheet ol{margin:0;padding-left:22px}
+.sheet li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.agenda{list-style:none;margin:0;padding:0}
+.agenda li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.agenda b{font:700 17px "Space Grotesk",sans-serif}
+.foot{color:var(--soft);font-size:15px}
+@media(max-width:860px){.now-grid,.two,.phase{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.wrow{grid-template-columns:70px minmax(0,1fr)}.items{grid-template-columns:minmax(0,1fr);gap:2px}.items dd{margin-bottom:8px}.top{padding-bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+ <div class="wrap top">
+  <div>
+   <h1>ART 383 UX Design I</h1>
+   <p class="sub">Spring 2027 at Concordia University, Mondays 6 to 10 PM, with Tim Drabandt</p>
+  </div>
+  <nav class="links" id="links" aria-label="Course links"></nav>
+ </div>
+</header>
+
+<section class="route" aria-label="Semester map">
+ <div class="band wrap" style="padding-block:18px 20px">
+  <div class="scroll"><div class="line" id="line"><div class="track" id="track"></div></div></div>
+  <div class="legend" id="legend"></div>
+ </div>
+</section>
+
+<main>
+<section class="band" id="this-week">
+ <div class="wrap now-grid">
+  <article class="card" id="card"><p>Loading the schedule…</p></article>
+  <aside class="side" id="side"></aside>
+ </div>
+</section>
+
+<section class="band" id="schedule" style="padding-top:0">
+ <div class="wrap"><h2>Schedule</h2><div id="phases"></div></div>
+</section>
+
+<section class="band" id="assignments" style="background:var(--panel)">
+ <div class="wrap"><h2>Assignments</h2><p class="foot" style="margin-bottom:18px">Open an assignment to read its full sheet.</p><div class="asg" id="asg"></div></div>
+</section>
+
+<section class="band" id="grading">
+ <div class="wrap two">
+  <div><h2>Due dates and weights</h2><div class="scroll"><table id="weights"></table></div></div>
+  <div>
+   <h2>How it works</h2><div id="how"></div>
+   <h3 style="margin:26px 0 10px">Rubric scale</h3><div class="scroll"><table id="scale"></table></div>
+   <p class="foot" id="scale-note" style="margin-top:10px"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="class-night" style="padding-top:0">
+ <div class="wrap two">
+  <div><h2>A typical class night</h2><ul class="agenda" id="agenda"></ul></div>
+  <div><h2>Questions</h2><p id="contact"></p></div>
+ </div>
+</section>
+</main>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap foot">ART 383 UX Design I, Spring 2027. The syllabus in MyCourses is the official record if anything here differs.</div></footer>
+
+<script>
+{
+const PH={1:"var(--p1)",2:"var(--p2)",3:"var(--p3)"};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s)
+ .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+ .replace(/\*(.+?)\*/g,"<em>$1</em>")
+ .replace(/&lt;([\w.+-]+@[\w.-]+)&gt;/g,'<a href="mailto:$1">$1</a>')
+ .replace(/\b(Assignments?) (\d{1,2})(?: and (\d{1,2}))?\b/g,(m,w,a,b)=>b?`${w} <a href="#a${a}">${a}</a> and <a href="#a${b}">${b}</a>`:`<a href="#a${a}">${w} ${a}</a>`);
+const safeUrl=u=>typeof u==="string"&&/^https:\/\/[^\s"'<>]+$/.test(u)?u:null;
+const parse=d=>{const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd)};
+const short=d=>{const x=parse(d);return MON[x.getMonth()]+" "+x.getDate()};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+
+Promise.all(["data/course.json","data/links.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()})))
+.then(([C,L])=>render(C,L)).catch(()=>{document.getElementById("card").innerHTML="<p>The schedule didn't load. Refresh the page, or use the syllabus in MyCourses.</p>"});
+
+function render(C,L){
+ const A=C.assignments, W=C.weeks, out={};
+ (C.grading||[]).forEach(g=>{const m=g.item.match(/^(\d+)\./);if(m)out[m[1]]=g.out.replace(/\s*\(.*\)/,"")});
+ const lect=w=>w.week&&L.lectures?safeUrl(L.lectures[String(w.week)]):null;
+ const dueOn=d=>A.filter(a=>a.due===d);
+ const outOn=d=>A.filter(a=>out[a.n]===short(d));
+
+ // quick links
+ const ql=[["Syllabus",L.syllabus],["MyCourses",L.mycourses],["Class Slack",L.slack],["Figma file template",L.figmaTemplate]];
+ document.getElementById("links").innerHTML=ql.map(([t,u])=>{u=safeUrl(u);return u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:`<span class="btn off" title="Link coming soon">${t}</span>`}).join("")+`<a class="btn solid" href="#assignments">Assignments</a>`;
+
+ // current week: the first Monday on or after today
+ const t=today();
+ let cur=W.findIndex(w=>parse(w.date)>=t); if(cur<0)cur=W.length-1;
+
+ // route
+ const color=w=>w.noClass?"var(--off)":PH[w.phase];
+ document.getElementById("track").innerHTML=W.slice(0,-1).map((w,i)=>{const n=W[i+1];const gap=w.noClass||n.noClass;return `<i class="${gap?"gap":""}" style="grid-column:${i+1}/span 2;background:${gap?"none":PH[n.phase]}"></i>`}).join("");
+ const line=document.getElementById("line");
+ line.insertAdjacentHTML("beforeend",W.map((w,i)=>{
+  const major=dueOn(w.date).length&&/Major/.test(dueOn(w.date).map(a=>a.dueText).join(" "));
+  const tag=i===cur?(t>parse(W[W.length-1].date)?"Done":"Next up"):major?(w.week===5?"Pitch":w.week===14?"Finals":"Major"):"";
+  return `<button class="stop${w.noClass?" nc":""}${major?" big":""}${i===cur?" now":""}" style="--c:${color(w)}" data-i="${i}" aria-label="${esc((w.week?"Week "+w.week+", ":"")+short(w.date)+": "+w.theme)}">${tag?`<span class="tag">${tag}</span>`:""}<span class="dot"></span><span class="wk">${w.week??"–"}</span><span class="dt">${short(w.date)}</span></button>`}).join(""));
+ line.addEventListener("click",e=>{const b=e.target.closest(".stop");if(b)show(+b.dataset.i,true)});
+ document.getElementById("legend").innerHTML=C.phases.map(p=>`<span><b style="background:${PH[p.n]}"></b>Phase ${p.n}: ${esc(p.name)}</span>`).join("")+`<span><b style="background:none;border:2px dashed var(--off);height:10px;width:10px;border-radius:50%"></b>No class</span><span>Large stops are major due dates</span>`;
+
+ // this week card
+ function show(i,jump){
+  const w=W[i];
+  const c=color(w);
+  const L1=lect(w);
+  const due=dueOn(w.date),hand=outOn(w.date);
+  const label=i===cur?(t>parse(W[W.length-1].date)?"Last class":parse(w.date).getTime()===t.getTime()?"Tonight":"Next class"):"Selected week";
+  const card=document.getElementById("card");
+  card.style.setProperty("--c",c);
+  card.innerHTML=`<p class="kicker">${label}, ${w.week?"Week "+w.week+", ":""}Monday ${short(w.date)}</p><h2>${esc(w.theme)}</h2>
+   ${w.noClass?"":L1?`<a class="btn solid" href="${esc(L1)}" target="_blank" rel="noopener">Open this week's lecture in Figma</a>`:`<p class="foot">The Figma lecture link goes up here before class.</p>`}
+   <dl class="items">${w.items.filter(x=>!/^Due$|Handed out/.test(x.label)).map(x=>`<dt>${esc(x.label)}</dt><dd>${md(x.text)}</dd>`).join("")}</dl>`;
+  document.getElementById("side").innerHTML=
+   `<div class="due"><h3>Due ${w.noClass?"this week":"at 6 PM"}</h3>${due.length?`<ul>${due.map(a=>`<li><a href="#a${a.n}">${a.n}. ${esc(a.title)}</a>, ${esc(a.weight)}${/Major/.test(a.dueText)?", major due date":""}</li>`).join("")}</ul>`:`<p>${md((w.items.find(x=>x.label==="Due")||{}).text||"Nothing due.")}</p>`}</div>`+
+   (hand.length?`<div class="due"><h3>Handed out</h3><ul>${hand.map(a=>`<li><a href="#a${a.n}">${a.n}. ${esc(a.title)}</a>, due ${short(a.due)}</li>`).join("")}</ul></div>`:"")+
+   `<div class="due"><h3>Turning work in</h3><p>Email <a href="mailto:${esc(L.email)}">${esc(L.email)}</a> by 6 PM on the due date with a view link to your Figma file.</p></div>`;
+  document.querySelectorAll(".stop").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i));
+  if(jump)document.getElementById("this-week").scrollIntoView({block:"start"});
+ }
+ show(cur,false);
+
+ // schedule by phase
+ const row=w=>{const i=W.indexOf(w);const due=dueOn(w.date);
+  return `<div class="wrow${w.noClass?" nc":""}" id="${w.week?"week-"+w.week:"off-"+w.date}"><div><div class="num">${w.week?"Wk "+w.week:"Off"}</div><div class="when">${short(w.date)}</div></div>
+   <div>${w.noClass?`<strong>${esc(w.theme)}</strong><div class="meta">${md(w.items.map(x=>x.label+": "+x.text).join(" "))}</div>`:
+   `<details><summary>${esc(w.theme)}</summary><dl class="items">${w.items.map(x=>`<dt>${esc(x.label)}</dt><dd>${md(x.text)}</dd>`).join("")}</dl>${lect(w)?`<p style="margin-top:10px"><a href="${esc(lect(w))}" target="_blank" rel="noopener">Lecture in Figma</a></p>`:""}</details>
+   <div class="meta">${due.length?"Due: "+due.map(a=>`<a href="#a${a.n}">${a.n}. ${esc(a.title)}</a>`).join(", "):"Nothing due"}${lect(w)?` · <a href="${esc(lect(w))}" target="_blank" rel="noopener">Lecture</a>`:""}</div>`}</div></div>`};
+ document.getElementById("phases").innerHTML=C.phases.map(p=>{
+  const ws=W.filter((w,i)=>w.phase===p.n||(w.noClass&&nearPhase(i)===p.n));
+  return `<div class="phase" style="--c:${PH[p.n]}"><div><h3>Phase ${p.n}: ${esc(p.name)}</h3><p class="intro">${md(p.intro)}</p></div><div>${ws.map(row).join("")}</div></div>`}).join("");
+ function nearPhase(i){for(let j=i-1;j>=0;j--)if(W[j].phase)return W[j].phase;return 1}
+
+ // assignments
+ document.getElementById("asg").innerHTML=A.map(a=>`<details id="a${a.n}" style="--c:${PH[a.phase]}"><summary><span class="n">${a.n}</span><span class="t">${esc(a.title)}</span><span class="w">${esc(a.weight)}</span><span class="d">Handed out ${esc(out[a.n]||"")}, due ${esc(a.dueText)}</span></summary>
+  <div class="sheet">
+   <p><strong>Purpose:</strong> ${md(a.purpose)}</p>
+   <p><strong>Syllabus outcomes:</strong> ${md(a.outcomes)}</p>
+   <h4>What you make</h4><p>${md(a.make)}</p>${a.starter?`<p><strong>Starter list:</strong> ${md(a.starter)}</p>`:""}
+   <h4>Steps</h4><ol>${a.steps.map(s=>`<li>${md(s)}</li>`).join("")}</ol>
+   <h4>Turn in</h4><p>${md(a.turnIn)}</p><p class="foot"><em>Slide counts are for reference, not a strict requirement.</em></p>
+   <h4>Rubric</h4><div class="scroll"><table><thead><tr><th>Area</th><th>What earns a 4</th></tr></thead><tbody>${a.rubric.map(r=>`<tr><th>${esc(r.area)}</th><td>${md(r.four)}</td></tr>`).join("")}</tbody></table></div>
+  </div></details>`).join("");
+
+ // grading
+ document.getElementById("weights").innerHTML=`<thead><tr><th>Assignment</th><th>Due</th><th class="r">Weight</th></tr></thead><tbody>${C.grading.map(g=>`<tr><td>${/^\d+\./.test(g.item)?`<a href="#a${parseInt(g.item)}">${esc(g.item)}</a>`:esc(g.item)}</td><td>${esc(g.due||"All semester")}</td><td class="r">${esc(g.weight)}</td></tr>`).join("")}</tbody>`;
+ document.getElementById("how").innerHTML=C.howItWorks.map(h=>`<p><strong>${esc(h.label)}:</strong> ${md(h.text.replace(" The scale is at the end of this section.",""))}</p>`).join("");
+ document.getElementById("scale").innerHTML=`<thead><tr><th class="r">Score</th><th>Meaning</th><th class="r">Percent</th></tr></thead><tbody>${C.rubricScale.map(r=>`<tr><td class="r">${esc(r.score)}</td><td>${esc(r.meaning)}</td><td class="r">${esc(r.percent)}</td></tr>`).join("")}</tbody>`;
+ document.getElementById("scale-note").textContent=C.rubricNote;
+ document.getElementById("agenda").innerHTML=C.classNight.map(s=>{const m=s.match(/^(\d+:\d+)\s+(.*)/);return `<li><b>${esc(m?m[1]:"")}</b><span>${md(m?m[2]:s)}</span></li>`}).join("");
+ document.getElementById("contact").innerHTML=`Email <a href="mailto:${esc(L.email)}">${esc(L.email)}</a>, or catch me during studio time on Monday nights.${safeUrl(L.slack)?` You can also message me in the <a href="${esc(safeUrl(L.slack))}" target="_blank" rel="noopener">class Slack</a>.`:""}`;
+
+ // deep links: #a3 opens a sheet, #week-5 selects a week
+ function route(){const h=location.hash.slice(1);
+  let m=h.match(/^a(\d{1,2})$/);if(m){const d=document.getElementById(h);if(d){d.open=true;d.scrollIntoView({block:"start"})}}
+  m=h.match(/^week-(\d{1,2})$/);if(m){const i=W.findIndex(w=>w.week===+m[1]);if(i>=0)show(i,true)}}
+ addEventListener("hashchange",route);route();
+ const s=document.querySelector(".stop.now");if(s)s.scrollIntoView({inline:"center",block:"nearest"});
+}
+}
+</script>
+</body>
+</html>

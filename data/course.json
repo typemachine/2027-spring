@@ -1,0 +1,1072 @@
+{
+ "source": "ART 383 Spring 2027: Assignments and weekly plan",
+ "phases": [
+  {
+   "n": 1,
+   "name": "Think first",
+   "intro": "The first four assignments are about your idea: where it comes from, whether people need it, who it's for and how you'd pitch it. Everything you build later rests on this thinking."
+  },
+  {
+   "n": 2,
+   "name": "Build your product",
+   "intro": "These six assignments are hands-on in Figma. You build a brand, a design system and your key screens in three rounds: paper, mid-fi and refined. From Feb 22 on, each class opens with a 15-minute taste critique: two or three of you show an interface you think works well and say why, and we look at the type, the spacing and what its team chose to leave out."
+  },
+  {
+   "n": 3,
+   "name": "Test and extend",
+   "intro": "The last four assignments put your app in front of people, then carry your system to a web page and social posts. The final presentation pulls it all together as your portfolio case study."
+  }
+ ],
+ "assignments": [
+  {
+   "n": 1,
+   "title": "App concepts",
+   "phase": 1,
+   "purpose": "Practice spotting real problems and framing them as products.",
+   "outcomes": "user-centered design (1), user research (2).",
+   "due": "2027-01-25",
+   "dueText": "Jan 25, 6 PM",
+   "weight": "5%",
+   "make": "two or three app concepts that each fix a pain point in your day-to-day. If nothing stands out, pick from the starter list and find apps that already do something like it.",
+   "starter": "splitting bills with roommates (Splitwise, Venmo); finding a time for a group project (When2meet, Doodle); tracking deadlines from every class (myHomework, Notion); cooking on a budget with what's in the fridge (SuperCook, Mealime); selling textbooks and dorm gear nearby (Facebook Marketplace, OfferUp); keeping a daily habit (Streaks, Habitica); finding forgotten subscriptions (Rocket Money); finding events around town (DICE, Eventbrite); keeping houseplants alive (Planta).",
+   "steps": [
+    "For two days, write down small frustrations: things you repeat, forget, wait for or work around.",
+    "Pick two or three of those frustrations to turn into concepts. Choose ones you think other people share too, not only you.",
+    "For each one, make a 1920 x 1080 frame with the problem, who has it, what the app does, and one screen sketched out (add a photo of the sketch to your Figma presentation).",
+    "Find one or two apps that already try to solve it. Add them to the frame with a note on what they miss."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has three or four 1920 x 1080 frames: (1) your list of frustrations, with your picks marked, then one frame per concept. Each concept frame holds the problem, who has it, what the app does, a photo of your sketch and the similar apps.",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "Concepts come from a written list of real frustrations, and you show which ones you dropped."
+    },
+    {
+     "area": "Craft",
+     "four": "Each frame is clear and readable, with a sketch of one screen. Type is well set, with a clear hierarchy, and the layout follows an intentional grid with consistent margins."
+    },
+    {
+     "area": "Reasoning",
+     "four": "Each concept says who has the problem (for example, students who commute) and what the apps they use now get wrong. You can say plainly why each problem is worth solving."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Revised concept and competitors",
+   "phase": 1,
+   "purpose": "Test an idea with real people before you design anything.",
+   "outcomes": "user research (2), testing and refining (5).",
+   "due": "2027-02-01",
+   "dueText": "Feb 1, 6 PM",
+   "weight": "5%",
+   "make": "a revised concept, a list of competitors, and a list of what you kept and what drove each decision.",
+   "starter": null,
+   "steps": [
+    "Pick one concept from Assignment 1. This concept becomes your final project, and you'll work on it all semester, so pick the idea that's most challenging and exciting to you.",
+    "Write five or six interview questions about the problem, not about your app. In class on Jan 11 we'll check your questions together.",
+    "During MLK week (no class Jan 18), interview two or three people who have the problem, using the same questions. Take notes on what they say, in their words.",
+    "Search the App Store, Google Play, Mobbin and Product Hunt for three to five apps that solve a similar problem. For each, note what it does well and where it falls short.",
+    "Revise your concept. List what you kept, what drove each decision and why."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has five 1920 x 1080 frames: (1) interview questions, (2) interview notes, (3) competitor comparison with screenshots, (4) revised concept, (5) a list of what you kept, what drove each decision and why. Was it proof from an interview? Logically sound input? A core need? An instinct?",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "You asked everyone the same questions, and your notes keep each person's own words, so the writings contain quotes of and insights based on what you actually heard."
+    },
+    {
+     "area": "Craft",
+     "four": "Competitors are laid out so they're easy to compare, with screenshots. Type is well set, with a clear hierarchy, and the layout follows an intentional grid with consistent margins."
+    },
+    {
+     "area": "Reasoning",
+     "four": "Clearly articulate why you made each change, whether it came from something an interviewee said, a competitor, a core need or your own instinct."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Personas",
+   "phase": 1,
+   "purpose": "Turn what you heard into a clear picture of who you're designing for.",
+   "outcomes": "user-centered design (1), user research (2).",
+   "due": "2027-02-08",
+   "dueText": "Feb 8, 6 PM",
+   "weight": "5%",
+   "make": "two or three personas and a needs map that lists what each person needs from the app. You'll check your features and screens against this map for the rest of the semester.",
+   "starter": null,
+   "steps": [
+    "Reread your interview notes. Group what people said into goals, frustrations and habits.",
+    "Build each persona from those groups: a name, a short story, goals, frustrations, the moment they'd open your app, and one or two quotes from your notes.",
+    "Write the needs map: for each persona, three to five needs, written as \"needs to…\".",
+    "Mark which need your app must meet first. Your core flow in Assignment 7 is built around this need."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has one 1920 x 1080 frame per persona (two or three frames) and one 1920 x 1080 frame for the needs map.",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "Each persona is built from your interviews. Its goals, frustrations and habits come from the groups you sorted your notes into, and its quotes are real. You can point to the interview behind every detail, and nothing is made up to fill space."
+    },
+    {
+     "area": "Craft",
+     "four": "Personas and the needs map are easy to scan and look like one set. Type is well set, with a clear hierarchy, and the layout follows an intentional grid with consistent margins."
+    },
+    {
+     "area": "Reasoning",
+     "four": "Each need is specific enough to test. Later you can look at a screen and answer yes or no: does it meet this need? You can explain in your own words why each need belongs on the map."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Pitch deck",
+   "phase": 1,
+   "purpose": "Sell your concept and explain it to people who've never heard of it.",
+   "outcomes": "presenting your decisions (6), user-centered design (1).",
+   "due": "2027-02-15",
+   "dueText": "Feb 15, 6 PM, pitch in class. Major due date",
+   "weight": "5%",
+   "make": "a pitch deck built in Figma, and a pitch to the class. After the pitch your concept is locked, because the rest of the semester builds on it. You'll keep refining it, but you won't switch to a new idea. This deck also becomes the opening of your final presentation in Assignment 14, so build it to last.",
+   "starter": null,
+   "steps": [
+    "Write your value proposition in one sentence: who it's for, what it does, and why it's better than what they use now.",
+    "Choose three to five core features. Each one should meet a need from your needs map.",
+    "Build the deck in Figma, about 8 to 10 frames at 1920 x 1080: problem, who it's for, what you heard in interviews, competitors, how your concept changed since Assignment 1, value proposition, core features, one sketched screen.",
+    "Rehearse to three minutes."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your deck (8 to 10 frames at 1920 x 1080), and attach a PDF export. Pitch in class.",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "The deck shows how the concept changed from Assignment 1 to now."
+    },
+    {
+     "area": "Craft",
+     "four": "Slides are consistent and readable, and the pitch fits three minutes. Type is well set, with a clear hierarchy, and every slide follows an intentional grid with consistent margins."
+    },
+    {
+     "area": "Reasoning",
+     "four": "Your pitch tells a story the room can follow. It moves from the problem and who has it, through what you heard and how your concept changed, to a value proposition that lands. You show clearly how each core feature ties back to a need on your needs map."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "UI mood board and brand identity v1",
+   "phase": 2,
+   "purpose": "Give your app a look and a personality before you design screens.",
+   "outcomes": "a cohesive visual system (7), presenting your decisions (6).",
+   "due": "2027-02-22",
+   "dueText": "Feb 22, 6 PM",
+   "weight": "7%",
+   "make": "an app name, a logo direction, a brand personality and a UI mood board, picked from two directions.",
+   "starter": null,
+   "steps": [
+    "List 10 to 20 possible names. Try to find one that is not taken in the app stores. Select your favorite one.",
+    "Write the brand personality in three to five words, each with a short line on what it means for the design (for example, \"calm: lots of space, few colors\").",
+    "Sketch logo ideas on paper, then build your strongest two in Figma.",
+    "Build two mood boards that take your personality words in different directions: UI elements, icons, type styles and images. Pull from Mobbin, Dribbble or apps you use, and from more than one source. Pick the one that fits best."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has five 1920 x 1080 frames: (1) name list with your pick, (2) personality words, (3) logo sketches and your two built logos, (4) your chosen mood board, (5) the mood board you didn't pick. Also bring your chosen mood board printed at 11 x 17 to class on Feb 22 for the pin-up critique.",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "You show the name list, the logo sketches you didn't pick and a mood board direction (or two) you didn't choose."
+    },
+    {
+     "area": "Craft",
+     "four": "The board is laid out with care and reads as one brand. Type is well set, with a clear hierarchy, and the board follows an intentional grid with consistent margins."
+    },
+    {
+     "area": "Reasoning",
+     "four": "You can put into words why each image, color and typeface is on the board, by pointing to a personality word or a persona detail."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Type, color and grid",
+   "phase": 2,
+   "purpose": "Start the design system your screens will use.",
+   "outcomes": "a cohesive visual system (7), wireframes and prototypes in Figma (4).",
+   "due": "2027-03-01",
+   "dueText": "Mar 1, 6 PM",
+   "weight": "6%",
+   "make": "a type scale, a color palette with clear levels, and a grid, built in Figma as styles and variables and applied to your brand.",
+   "starter": null,
+   "steps": [
+    "Try at least three typefaces that fit your mood board, then pick one or two. Set a type scale of five to seven sizes, from caption to display.",
+    "Try at least two color palettes, then build one out: primary, secondary and neutrals, each with light-to-dark levels. Check every text color with a contrast checker. Body text needs at least 4.5 to 1.",
+    "Set a mobile grid and a spacing scale (for example, 4, 8, 16, 24, 32).",
+    "Make text styles, color variables and a layout grid in Figma. Name them so a classmate could use them.",
+    "Show the system on one sample screen or card."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has three 1920 x 1080 frames: (1) type scale, with the typefaces you tried and didn't pick, (2) color palette with levels and contrast ratios, plus the palette you tried and dropped, (3) grid, spacing scale and your sample screen or card. Your styles and variables must be set up in the file. Put the three frames in a Figma section named \"Design system\" (a section is a labeled area that keeps related frames together).",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "You show the typefaces and palettes you tried before you picked."
+    },
+    {
+     "area": "Craft",
+     "four": "Styles and variables are named clearly, and text passes contrast checks. The type scale is well set, with a clear hierarchy, and spacing follows an intentional grid. The frames carry the brand you defined in Assignment 5: your name, logo, colors and type."
+    },
+    {
+     "area": "Reasoning",
+     "four": "You can walk someone through why you chose each typeface and color, and trace it back to an image on your mood board or one of your personality words."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Sitemap, user flows and wireframes",
+   "phase": 2,
+   "purpose": "Work out structure before style.",
+   "outcomes": "structure, navigation and flows (3), wireframes and prototypes in Figma (4).",
+   "due": "2027-03-15",
+   "dueText": "Mar 15, 6 PM",
+   "weight": "5%",
+   "make": "a sitemap, one or two user flows and paper wireframes of your key screens (round 1).",
+   "starter": null,
+   "steps": [
+    "List every screen your app needs. Group them into a sitemap in FigJam.",
+    "Map the core flow: the steps your persona takes to meet their first need. This is the flow you'll build, test and present for the rest of the semester. A second flow is optional.",
+    "Sketch every screen in the core flow on paper. For the main screen, sketch two or three different versions.",
+    "Photograph or scan your sketches and add them to FigJam next to the flow."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your FigJam file. The file has three 1920 x 1080 sections: (1) sitemap, (2) core flow, plus your second flow if you made one, (3) photos of your paper wireframes.",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "You sketched more than one version of the main screen."
+    },
+    {
+     "area": "Craft",
+     "four": "The sitemap and flows are easy to follow, and sketches are readable. Type is well set, with a clear hierarchy, and each section follows an intentional grid with consistent margins. The sections use your brand's type and colors, even though the sketches are on paper."
+    },
+    {
+     "area": "Reasoning",
+     "four": "You can clearly explain how your core flow meets your persona's first need, and point to the step where it happens."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Mid-fi key screens",
+   "phase": 2,
+   "purpose": "Turn sketches into working layouts and choose between options.",
+   "outcomes": "wireframes and prototypes in Figma (4), structure, navigation and flows (3), testing and refining (5).",
+   "due": "2027-03-22",
+   "dueText": "Mar 22, 6 PM",
+   "weight": "5%",
+   "make": "mid-fidelity key screens in Figma (round 2), with generic styling so the focus stays on how the app works.",
+   "starter": null,
+   "steps": [
+    "Rebuild the screens in your core flow in Figma, in grayscale, using auto layout.",
+    "Make three or four different versions of your main screen.",
+    "Pick one version of the main screen and write two or three sentences on why. Which persona detail or need does it serve better than the others?",
+    "Turn repeated parts (buttons, cards, nav) into components."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Place your screens on 1920 x 1080 frames: (1) your three or four versions of the main screen side by side, (2) your pick, with your two or three sentences on why, (3) the rest of your core-flow screens, (4) your components.&#32;",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "The three or four versions are really different, not small edits of one."
+    },
+    {
+     "area": "Craft",
+     "four": "Screens use auto layout and components on an intentional grid with consistent margins. Type is well set, with a clear hierarchy. The screens stay grayscale, but the frames around them use your brand's logo, type and colors."
+    },
+    {
+     "area": "Reasoning",
+     "four": "Your two or three sentences make a clear case for the version you picked, tied to a specific persona detail or need."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Hi-fi key screens",
+   "phase": 2,
+   "purpose": "Apply your brand and system to your structure.",
+   "outcomes": "wireframes and prototypes in Figma (4), a cohesive visual system (7).",
+   "due": "2027-04-05",
+   "dueText": "Apr 5, 6 PM (Easter Monday, Mar 29, has no class)",
+   "weight": "6%",
+   "make": "high-fidelity versions of your key screens.",
+   "starter": null,
+   "steps": [
+    "Apply your text styles, color variables and grid to your mid-fi screens.",
+    "Add your logo, icons and images.",
+    "Pick one screen and design its empty, loading and error states: what it shows before there's any content, while it loads, and when something goes wrong.",
+    "Compare each screen to your mood board. Change what doesn't match."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Place your core-flow screens on 1920 x 1080 frames, two or three screens per frame, plus one 1920 x 1080 frame showing one screen's empty, loading and error states. Keep your hi-fi screens in a section named \"Core flow\", in order, and the three states in a section named \"States\".",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "You show at least one screen's states, not only the happy path."
+    },
+    {
+     "area": "Craft",
+     "four": "Every element uses your styles and variables, with no stray colors or sizes. Type is well set, with a clear hierarchy, and screens follow an intentional grid with consistent margins. The frames that present your screens use your brand too."
+    },
+    {
+     "area": "Reasoning",
+     "four": "Put your screens next to your mood board, and they look like the same brand. You can spell out how your brand shows up on each screen."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Refined screens and design system",
+   "phase": 2,
+   "purpose": "Practice revising with care, and explaining each change.",
+   "outcomes": "testing and refining (5), a cohesive visual system (7).",
+   "due": "2027-04-12",
+   "dueText": "Apr 12, 6 PM",
+   "weight": "6%",
+   "make": "one refined set of screens and an updated design system (round 3).",
+   "starter": null,
+   "steps": [
+    "Pick the three to five screens that got the most feedback in the Apr 5 critique.",
+    "Check alignment, spacing, type hierarchy and contrast on every screen.",
+    "Update your styles, variables and components so the fixes carry across the file.",
+    "For each change, show a before and after with one line on what you changed and why.",
+    "Clean up your file: name layers and pages so someone else could find their way."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has one 1920 x 1080 frame per change (before on the left, after on the right, one line on what you changed and why), plus one 1920 x 1080 frame of your updated styles and components. Keep the before-and-after frames in a section named \"Changes\" and your updated styles and components in a section named \"Design system\".",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "Every change has a before, an after and a reason."
+    },
+    {
+     "area": "Craft",
+     "four": "Type is well set, with a clear hierarchy, and alignment and spacing follow an intentional grid with consistent margins. The file is organized, and the before-and-after frames use your brand's logo, type and colors."
+    },
+    {
+     "area": "Reasoning",
+     "four": "Each change responds to something specific, a comment from the Apr 5 critique or a persona need, and your one line makes it clear which."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Prototype and test",
+   "phase": 3,
+   "purpose": "See where real people get stuck, and fix it.",
+   "outcomes": "wireframes and prototypes in Figma (4), testing and refining (5).",
+   "due": "2027-04-19",
+   "dueText": "Apr 19, 6 PM. Major due date",
+   "weight": "10%",
+   "make": "a working prototype of your core flow, a short test with two or three people, and a revised prototype.",
+   "starter": null,
+   "steps": [
+    "Connect the screens in your core flow in Figma prototype mode. Add transitions and interactive states (pressed buttons, open menus).",
+    "Write one task for testers, such as \"Split last night's pizza with two roommates.\" Don't tell them how.",
+    "Test with two or three people, such as classmates, friends or family. Run it on the Figma mobile app if you can. Watch quietly and write down every spot where they pause, ask or tap the wrong thing.",
+    "List the problems from most to least serious. Fix the top three in your design.",
+    "Write one line per fix: what went wrong, what you changed."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your revised prototype. The file also has three 1920 x 1080 frames: (1) your task and who tested, (2) your test notes, (3) problems ranked, with the fix for each. Keep the prototype's screens in a section named \"Core flow\", in the order the prototype runs, and the three frames in a section named \"Test\".",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "Notes record what testers did, not only what they said."
+    },
+    {
+     "area": "Craft",
+     "four": "The prototype runs the whole core flow without dead ends. Type is well set, with a clear hierarchy, and screens follow an intentional grid with consistent margins. Your test frames use your brand's logo, type and colors."
+    },
+    {
+     "area": "Reasoning",
+     "four": "You fixed the problems that tripped testers up most, and you can describe clearly how each fix solves something you watched a tester run into."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Marketing web page",
+   "phase": 3,
+   "purpose": "Carry your design system to a new surface.",
+   "outcomes": "a cohesive visual system (7), structure, navigation and flows (3), wireframes and prototypes in Figma (4).",
+   "due": "2027-04-26",
+   "dueText": "Apr 26, 6 PM",
+   "weight": "8%",
+   "make": "a marketing web page for your app: a home page and one inside page, each at desktop and mobile widths.",
+   "starter": null,
+   "steps": [
+    "Outline the home page on paper or in a quick Figma frame: headline, what the app does, core features, a call to download, and proof (a quote from your tests works).",
+    "Pick one inside page, such as features, pricing or about.",
+    "Design both pages at desktop (1440 px wide) and mobile (390 px wide), using your existing styles, variables and components.",
+    "Write the headline and copy.",
+    "Use real screens from your app, placed in device frames (iPhone, Android, Generic)."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has four page frames (home and inside page, each at 1440 and 390 wide), plus two 1920 x 1080 frames: (1) your outline or sketch, (2) all four pages side by side. Give each page its own section, \"Home\" and \"Inside page\", each holding its desktop and mobile frames.",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "You show an outline or sketch before the designed pages."
+    },
+    {
+     "area": "Craft",
+     "four": "Both widths use your system on an intentional grid, and the mobile layout is rebuilt, not shrunk. Type is well set, with a clear hierarchy, at both sizes. The pages and the frames that present them use your brand's logo, type and colors."
+    },
+    {
+     "area": "Reasoning",
+     "four": "The headline and the top of the home page speak to your persona and their first need, and you can explain how in plain language."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Social kit and final fixes",
+   "phase": 3,
+   "purpose": "Show your brand holds up across formats, and finish what's left.",
+   "outcomes": "a cohesive visual system (7), testing and refining (5).",
+   "due": "2027-05-03",
+   "dueText": "May 3, 6 PM",
+   "weight": "7%",
+   "make": "two launch posts with art direction and photography that fit your brand, plus a list of final fixes across your app, web page and posts.",
+   "starter": null,
+   "steps": [
+    "Make two launch posts (square, 1080 by 1080) from your system.",
+    "Each post shows one thing: the problem, a feature or a screen. Choose photography, crops and color treatment that fit your personality words, and write a short caption for each.",
+    "Review your app, web page and posts side by side. List what doesn't match.",
+    "Fix that list. Update your styles or components where the fix should carry.",
+    "Export your posts as PNGs at 1080 x 1080."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has your two posts (1080 x 1080), one 1920 x 1080 frame showing the whole kit, and one 1920 x 1080 frame with your fix list. Keep the posts in a section named \"Social kit\". Attach your exported posts to the email as one zip file.",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "The fix list shows what you checked and what you changed."
+    },
+    {
+     "area": "Craft",
+     "four": "Posts are exported at the right size and match your app and web page. The art direction and photography feel like your brand. Type is well set, with a clear hierarchy, and each post gives its message clear space."
+    },
+    {
+     "area": "Reasoning",
+     "four": "Each post says one thing, and you can state clearly why that thing matters to your persona."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Final presentation",
+   "phase": 3,
+   "purpose": "Present your whole product and explain your decisions.",
+   "outcomes": "presenting your decisions (6), testing and refining (5).",
+   "due": "2027-05-03",
+   "dueText": "May 3, 6 PM, present in class. Major due date",
+   "weight": "10%",
+   "make": "a presentation deck that covers the pitch, brand, prototype, web page and social posts. It doubles as your portfolio case study.",
+   "starter": null,
+   "steps": [
+    "Start the deck when the sheet goes out on Apr 19. Use your Assignment 4 deck as the opening.",
+    "Show your process in order: problem, interviews, personas, brand, system, screens, test, fixes, web page, social posts.",
+    "For each decision, say why you made it: point to your persona, your brand, a test result or a critique.",
+    "Write it to make sense to someone who wasn't in class: short captions on every slide.",
+    "Rehearse to eight minutes, with time for questions."
+   ],
+   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your deck (1920 x 1080 frames), and attach a PDF export. Present in class.",
+   "rubric": [
+    {
+     "area": "Process",
+     "four": "The deck shows how the product changed, round by round."
+    },
+    {
+     "area": "Craft",
+     "four": "The deck is consistent with your brand and fits the time. Type is well set, with a clear hierarchy, and every slide follows an intentional grid with consistent margins."
+    },
+    {
+     "area": "Reasoning",
+     "four": "You clearly articulate the thinking behind each decision you show, whether it came from your persona, your brand, a test or a critique."
+    }
+   ]
+  }
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "date": "2027-01-11",
+   "theme": "What product design is",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "the semester in one line (one idea becomes a brand, an app, a web page and social posts); how product design differs from brand work; finding problems worth solving; writing interview questions that don't lead."
+    },
+    {
+     "label": "In class",
+     "text": "start your list of daily frustrations. In pairs, draft and check your Assignment 2 interview questions."
+    },
+    {
+     "label": "Figma",
+     "text": "set up your account, learn the interface, frames and shapes."
+    },
+    {
+     "label": "Handed out",
+     "text": "Assignments 1 and 2."
+    },
+    {
+     "label": "Due",
+     "text": "nothing tonight. Assignment 1 is due Jan 25."
+    }
+   ],
+   "phase": 1
+  },
+  {
+   "week": null,
+   "date": "2027-01-18",
+   "theme": "MLK Day, no class",
+   "noClass": true,
+   "items": [
+    {
+     "label": "Do",
+     "text": "interview two or three people with your Assignment 2 questions. Keep notes in their words. If you're new to Figma, work through Figma's own Figma for Beginners tutorials on YouTube before Week 2."
+    },
+    {
+     "label": "Due",
+     "text": "nothing. Assignment 1 is due Jan 25."
+    }
+   ],
+   "phase": null
+  },
+  {
+   "week": 2,
+   "date": "2027-01-25",
+   "theme": "Research that counts",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "turning interview notes into findings; how to evaluate competitors; the gap between what people say and what they do; slide design basics: hierarchy, white space and one idea per slide."
+    },
+    {
+     "label": "In class",
+     "text": "in small groups, share three things you heard. Search the app stores, Mobbin and Product Hunt for competitors and start your comparison."
+    },
+    {
+     "label": "Figma",
+     "text": "text, fonts and basic layout."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 1. Assignment 2 is due Feb 1."
+    }
+   ],
+   "phase": 1
+  },
+  {
+   "week": 3,
+   "date": "2027-02-01",
+   "theme": "Who you're designing for",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "building personas from what people actually told you; needs maps; writing a value proposition; ways to structure a pitch, such as Guy Kawasaki's 10/20/30 rule, Sequoia's pitch deck outline and the Y Combinator seed deck. Your pitch deck also becomes the opening of your final presentation in Assignment 14, so build it to last."
+    },
+    {
+     "label": "In class",
+     "text": "sort your interview notes in Figma into goals, frustrations and habits. Draft one persona and your value proposition."
+    },
+    {
+     "label": "Figma",
+     "text": "styles and color basics."
+    },
+    {
+     "label": "Handed out",
+     "text": "Assignments 3 and 4."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 2."
+    }
+   ],
+   "phase": 1
+  },
+  {
+   "week": 4,
+   "date": "2027-02-08",
+   "theme": "Personas and pitch prep",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "what good personas look like, with examples of how product teams design and lay them out; what makes good type composition, from scale and contrast to spacing and alignment; a few well-known startup pitch decks, such as Airbnb's first deck, and what makes them easy to follow."
+    },
+    {
+     "label": "In class",
+     "text": "share your personas and needs map in groups of three. Then rehearse your pitch with a partner, timed at three minutes, and trade feedback."
+    },
+    {
+     "label": "Figma",
+     "text": "an introduction to components; presenting your deck full screen with Figma's present feature, ready for pitch night."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 3."
+    }
+   ],
+   "phase": 1
+  },
+  {
+   "week": 5,
+   "date": "2027-02-15",
+   "theme": "Pitch night, then taste and brand",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "taste as a set of choices, including what you leave out; naming an app; brand personality; what a UI mood board holds. Tonight the lecture comes after the pitches."
+    },
+    {
+     "label": "In class",
+     "text": "three-minute pitches, two minutes of feedback each. After tonight your concept is locked. Then a naming sprint and logo sketches on paper."
+    },
+    {
+     "label": "Figma",
+     "text": "image fills, cropping and the pen tool."
+    },
+    {
+     "label": "Handed out",
+     "text": "Assignment 5."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 4, pitch in class. Major due date."
+    },
+    {
+     "label": "Bring next week",
+     "text": "two or three interfaces you think work well, for the first taste critique, and your mood board printed at 11 x 17 to pin up."
+    }
+   ],
+   "phase": 1
+  },
+  {
+   "week": 6,
+   "date": "2027-02-22",
+   "theme": "Type, color and grid",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "typography, from anatomy (x-height, ascenders and descenders, counters) to classification (serif, sans serif, monospace), weight and width, line height, line length, tracking and pairing; type scales; color and contrast; grids and spacing scales; naming things so a system stays usable in Figma."
+    },
+    {
+     "label": "In class",
+     "text": "first taste critique (everyone brings two or three interfaces). Mood board pin-up critique: we pin the printed boards on the wall and walk the room. Start your styles and variables."
+    },
+    {
+     "label": "Figma",
+     "text": "text styles, color variables and layout grids."
+    },
+    {
+     "label": "Handed out",
+     "text": "Assignment 6."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 5."
+    }
+   ],
+   "phase": 2
+  },
+  {
+   "week": 7,
+   "date": "2027-03-01",
+   "theme": "Structure",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "information architecture; sitemaps and user flows; visual hierarchy, or deciding what people see first on each screen; why we sketch on paper before Figma."
+    },
+    {
+     "label": "In class",
+     "text": "taste critique. Design system critique. Build your sitemap in FigJam and sketch your core flow."
+    },
+    {
+     "label": "Figma",
+     "text": "FigJam for sitemaps and flows."
+    },
+    {
+     "label": "Handed out",
+     "text": "Assignment 7."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 6. Assignment 7 is due Mar 15."
+    }
+   ],
+   "phase": 2
+  },
+  {
+   "week": null,
+   "date": "2027-03-08",
+   "theme": "Spring break, no class",
+   "noClass": true,
+   "items": [
+    {
+     "label": "Do (optional)",
+     "text": "practice auto layout with Figma's YouTube tutorials before Assignment 8."
+    },
+    {
+     "label": "Due",
+     "text": "nothing. Assignment 7 is due Mar 15."
+    }
+   ],
+   "phase": null
+  },
+  {
+   "week": 8,
+   "date": "2027-03-15",
+   "theme": "Wireframes in Figma",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "from sketch to mid-fi; trying three or four options before you commit; when and how to make a component and slots."
+    },
+    {
+     "label": "In class",
+     "text": "taste critique. Quick critique of your Assignment 7 sitemap and core flow. Build your mid-fi screens."
+    },
+    {
+     "label": "Figma",
+     "text": "auto layout, slots and components."
+    },
+    {
+     "label": "Handed out",
+     "text": "Assignment 8."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 7."
+    }
+   ],
+   "phase": 2
+  },
+  {
+   "week": 9,
+   "date": "2027-03-22",
+   "theme": "High fidelity",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "applying a system to screens; icons and labels; designing states (empty, loading, error)."
+    },
+    {
+     "label": "In class",
+     "text": "taste critique. Mid-fi critique of the version you picked. Start hi-fi."
+    },
+    {
+     "label": "Figma",
+     "text": "variants and instance swaps."
+    },
+    {
+     "label": "Handed out",
+     "text": "Assignment 9."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 8."
+    }
+   ],
+   "phase": 2
+  },
+  {
+   "week": null,
+   "date": "2027-03-29",
+   "theme": "Easter Monday, no class",
+   "noClass": true,
+   "items": [
+    {
+     "label": "Do",
+     "text": "keep working on Assignment 9, due Apr 5."
+    }
+   ],
+   "phase": null
+  },
+  {
+   "week": 10,
+   "date": "2027-04-05",
+   "theme": "Refine",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "critiquing a screen for alignment, spacing and hierarchy; showing your reasoning with before and after; calm interfaces."
+    },
+    {
+     "label": "In class",
+     "text": "taste critique. Full hi-fi critique as a class. Start refining."
+    },
+    {
+     "label": "Figma",
+     "text": "checking spacing and organizing your file."
+    },
+    {
+     "label": "Handed out",
+     "text": "Assignment 10."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 9."
+    }
+   ],
+   "phase": 2
+  },
+  {
+   "week": 11,
+   "date": "2027-04-12",
+   "theme": "Prototype and test",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "prototyping a core flow; motion that helps people understand; what to observe when you run a usability test."
+    },
+    {
+     "label": "In class",
+     "text": "taste critique. Build your prototype. Practice a test round with a classmate."
+    },
+    {
+     "label": "Figma",
+     "text": "prototype connections, smart animate and interactive components."
+    },
+    {
+     "label": "Handed out",
+     "text": "Assignment 11."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 10."
+    }
+   ],
+   "phase": 3
+  },
+  {
+   "week": 12,
+   "date": "2027-04-19",
+   "theme": "The web page",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "what makes a great marketing page; responsive layouts; writing short copy."
+    },
+    {
+     "label": "In class",
+     "text": "taste critique. Each student shares one test finding and the fix. Outline and start your web page."
+    },
+    {
+     "label": "Figma",
+     "text": "responsive frames and constraints."
+    },
+    {
+     "label": "Handed out",
+     "text": "Assignments 12 and 14."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 11. Major due date."
+    }
+   ],
+   "phase": 3
+  },
+  {
+   "week": 13,
+   "date": "2027-04-26",
+   "theme": "Social kit and final fixes",
+   "noClass": false,
+   "items": [
+    {
+     "label": "Lecture",
+     "text": "showing up as a brand on social; art direction and photography for social posts; export sizes; ways to structure a portfolio case study, since there's more than one good way."
+    },
+    {
+     "label": "In class",
+     "text": "taste critique. Web page critique. Build social posts. Quick check of your final presentation outline."
+    },
+    {
+     "label": "Figma",
+     "text": "exporting assets at the right sizes."
+    },
+    {
+     "label": "Handed out",
+     "text": "Assignment 13."
+    },
+    {
+     "label": "Due",
+     "text": "Assignment 12."
+    }
+   ],
+   "phase": 3
+  },
+  {
+   "week": 14,
+   "date": "2027-05-03",
+   "theme": "Final presentations",
+   "noClass": false,
+   "items": [
+    {
+     "label": "In class",
+     "text": "eight-minute presentations, with questions after each."
+    },
+    {
+     "label": "Due",
+     "text": "Assignments 13 and 14. Major due date."
+    }
+   ],
+   "phase": 3
+  }
+ ],
+ "howItWorks": [
+  {
+   "label": "Due time",
+   "text": "6 PM on the due date, unless the sheet says otherwise. Late digital work isn't accepted (syllabus, Late Submissions)."
+  },
+  {
+   "label": "What you turn in",
+   "text": "an email to <drabandt@csp.edu> by 6 PM on the due date, with a view link to your Figma file and a PDF attached where the sheet asks for one. Every frame you turn in is 1920 x 1080 unless the sheet names another size, and each sheet lists the frames and what goes on each."
+  },
+  {
+   "label": "Rubric",
+   "text": "every sheet is scored on Process, Craft and Reasoning, 0 to 4 each. The scale is at the end of this section."
+  }
+ ],
+ "grading": [
+  {
+   "item": "1. App concepts",
+   "out": "Jan 11",
+   "due": "Jan 25",
+   "weight": "5%"
+  },
+  {
+   "item": "2. Revised concept and competitors",
+   "out": "Jan 11 (so you can interview during MLK week)",
+   "due": "Feb 1",
+   "weight": "5%"
+  },
+  {
+   "item": "3. Personas",
+   "out": "Feb 1",
+   "due": "Feb 8",
+   "weight": "5%"
+  },
+  {
+   "item": "4. Pitch deck",
+   "out": "Feb 1",
+   "due": "Feb 15, pitch in class (major)",
+   "weight": "5%"
+  },
+  {
+   "item": "5. UI mood board and brand identity v1",
+   "out": "Feb 15",
+   "due": "Feb 22",
+   "weight": "7%"
+  },
+  {
+   "item": "6. Type, color and grid",
+   "out": "Feb 22",
+   "due": "Mar 1",
+   "weight": "6%"
+  },
+  {
+   "item": "7. Sitemap, user flows and wireframes",
+   "out": "Mar 1",
+   "due": "Mar 15",
+   "weight": "5%"
+  },
+  {
+   "item": "8. Mid-fi key screens",
+   "out": "Mar 15",
+   "due": "Mar 22",
+   "weight": "5%"
+  },
+  {
+   "item": "9. Hi-fi key screens",
+   "out": "Mar 22",
+   "due": "Apr 5",
+   "weight": "6%"
+  },
+  {
+   "item": "10. Refined screens and design system",
+   "out": "Apr 5",
+   "due": "Apr 12",
+   "weight": "6%"
+  },
+  {
+   "item": "11. Prototype and test",
+   "out": "Apr 12",
+   "due": "Apr 19 (major)",
+   "weight": "10%"
+  },
+  {
+   "item": "12. Marketing web page",
+   "out": "Apr 19",
+   "due": "Apr 26",
+   "weight": "8%"
+  },
+  {
+   "item": "13. Social kit and final fixes",
+   "out": "Apr 26",
+   "due": "May 3",
+   "weight": "7%"
+  },
+  {
+   "item": "14. Final presentation",
+   "out": "Apr 19",
+   "due": "May 3, present in class (major)",
+   "weight": "10%"
+  },
+  {
+   "item": "Attendance",
+   "out": "All semester",
+   "due": "",
+   "weight": "10%"
+  }
+ ],
+ "rubricScale": [
+  {
+   "score": "4",
+   "meaning": "Goes past the assignment",
+   "percent": "100%"
+  },
+  {
+   "score": "3",
+   "meaning": "Meets the assignment",
+   "percent": "85%"
+  },
+  {
+   "score": "2",
+   "meaning": "Partly meets the assignment",
+   "percent": "70%"
+  },
+  {
+   "score": "1",
+   "meaning": "Started, with large gaps",
+   "percent": "55%"
+  },
+  {
+   "score": "0",
+   "meaning": "Missing",
+   "percent": "0%"
+  }
+ ],
+ "rubricNote": "An assignment's grade is the average of its three percents. Scores of 4, 3 and 3 give 90%. Meeting the assignment on all three gives 85%, a B, so an A takes work beyond the assignment.",
+ "classNight": [
+  "6:00 Taste critique, 15 minutes (from Week 6 on): two or three students show an interface they think works and say why.",
+  "6:15 Lecture, about 45 minutes.",
+  "7:00 Figma demo, about 30 minutes.",
+  "7:30 Break.",
+  "7:45 Critique or in-class activity.",
+  "8:30 Studio time with one-on-one check-ins."
+ ]
+}
