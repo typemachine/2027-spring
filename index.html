@@ -26,7 +26,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .g{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 .lbl{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
-.lbl::before{content:"("}.lbl::after{content:")"}
 .caps{font-size:14px;font-weight:500;text-transform:uppercase}
 
 /* header */
@@ -55,7 +54,7 @@ nav.top a{text-decoration:none}
 /* section heads */
 section{padding-block:96px 0}
 .head{padding-bottom:56px}
-.head h2{margin:10px 0 0;font-size:clamp(40px,7.4vw,112px);font-weight:500;letter-spacing:-.045em;line-height:.9;text-transform:uppercase}
+.head h2{margin:10px 0 0;font-size:clamp(40px,7.4vw,112px);font-weight:500;letter-spacing:-.045em;line-height:.95}
 
 /* week list, after the OH team list */
 .weeks{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px}
@@ -66,7 +65,6 @@ section{padding-block:96px 0}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;align-items:baseline}
 .wk .when{justify-self:end;text-align:right;white-space:nowrap;font-size:14px;color:var(--soft);transition:color .15s ease-out}
 .wk .nm{font-size:clamp(30px,4.2vw,64px);font-weight:500;letter-spacing:-.045em;line-height:1.04;color:var(--mute);transition:color .15s ease-out;padding:2px 0}
-.wk.off .nm{font-size:clamp(20px,2vw,28px);letter-spacing:-.025em;padding:8px 0 10px}
 .wk.on .nm,.wk.on .when{color:var(--ink)}
 .wk .more{display:none}
 .panel{position:sticky;top:24px;align-self:start;font-size:14px;line-height:1.45}
@@ -105,7 +103,7 @@ section{padding-block:96px 0}
 .note{color:var(--soft);font-size:15px;margin-top:14px;max-width:640px}
 
 .close{padding-block:120px 96px}
-.closer{margin:0 0 28px;font-size:clamp(34px,5.6vw,86px);font-weight:500;letter-spacing:-.045em;line-height:.92;text-transform:uppercase;text-align:left}
+.closer{margin:0 0 28px;font-size:clamp(34px,5.6vw,86px);font-weight:500;letter-spacing:-.045em;line-height:.95;text-align:left}
 .closer span{display:block}
 .closer a{text-decoration:none}
 .closer span+span{text-align:right}
@@ -198,8 +196,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 </section>
 
 <section id="grading" class="g">
- <div class="head"><span class="lbl">Grading</span><h2>Due dates<br>and weights</h2></div>
- <div class="block"><span class="lbl">Weights</span><div class="scroll"><table class="tbl" id="weights"></table></div></div>
+ <div class="head"><span class="lbl">Grading</span><h2>How your work<br>is graded</h2></div>
+ <div class="block"><span class="lbl">Weights</span><p id="weights"></p></div>
  <div class="block"><span class="lbl">Rubric</span><div><div class="scroll"><table class="tbl" id="scale"></table></div><p class="note" id="scale-note"></p></div></div>
  <div class="block"><span class="lbl">Turning work in</span><div id="how"></div></div>
  <div class="block"><span class="lbl">Class night</span><div class="scroll"><table class="tbl" id="night"></table></div></div>
@@ -294,7 +292,7 @@ function render(C,L){
 
  // assignment list
  $("al").innerHTML=A.map(a=>`<li class="as" id="a${a.n}">
-  <span class="when">Due ${short(a.due)}, ${esc(a.weight)}${/Major/.test(a.dueText)?", major":""}</span>
+  <span class="when">Due ${short(a.due)}, ${esc(a.weight)}</span>
   <button aria-expanded="false"><sup>${a.n}</sup>${esc(a.title)}</button>
   <div class="sheet">
    ${[["Purpose",md(a.purpose)],["Syllabus outcomes",md(a.outcomes)],["Due",`${esc(a.dueText)}. Handed out ${esc(out[a.n]||"")}. Weight ${esc(a.weight)}.`],
@@ -308,8 +306,8 @@ function render(C,L){
  document.querySelectorAll(".as button").forEach(b=>b.addEventListener("click",()=>{const li=b.closest(".as");toggle(li,!li.classList.contains("open"))}));
 
  // grading
- $("weights").innerHTML=`<thead><tr><th>Assignment</th><th>Handed out</th><th>Due</th><th class="r">Weight</th></tr></thead><tbody>${C.grading.map(g=>{const n=parseInt(g.item);
-  return `<tr><td>${n?`<a href="#a${n}">${esc(g.item)}</a>`:esc(g.item)}</td><td>${esc((g.out||"").replace(/\s*\(.*\)/,""))}</td><td>${esc((g.due||"").replace(/,.*$/,""))}</td><td class="r">${esc(g.weight)}</td></tr>`}).join("")}</tbody>`;
+ {const att=C.grading.find(g=>/attendance/i.test(g.item));
+  $("weights").textContent=`Each assignment's weight is listed with it above.${att?` Attendance counts for ${att.weight}.`:""}`}
  $("scale").innerHTML=`<thead><tr><th>Score</th><th>Meaning</th><th class="r">Percent</th></tr></thead><tbody>${C.rubricScale.map(r=>`<tr><td>${esc(r.score)}</td><td>${esc(r.meaning)}</td><td class="r">${esc(r.percent)}</td></tr>`).join("")}</tbody>`;
  $("scale-note").textContent=C.rubricNote;
  $("how").innerHTML=C.howItWorks.filter(h=>h.label!=="Rubric").map(h=>`<p><strong>${esc(h.label)}:</strong> ${md(h.text)}</p>`).join("");
