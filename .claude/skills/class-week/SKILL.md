@@ -11,7 +11,7 @@ draws everything from two files:
 - `data/course.json`: weeks, assignment sheets, weights and rubric. Generated
   from the Claude Doc "ART 383 Spring 2027: Assignments and weekly plan". Never
   edit it by hand; re-import it.
-- `data/links.json`: the syllabus, MyCourses, Slack and Figma template links,
+- `data/links.json`: the syllabus, MyCourses, Slack and Figma slides links,
   the turn-in email and one Figma lecture link per week (`lectures`, keyed by
   week number). This is the only file the weekly run changes by hand.
 

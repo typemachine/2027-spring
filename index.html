@@ -33,9 +33,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 nav.top.caps{color:var(--ink)}
 
 /* header */
-/* the header locks to the top; it takes the page colour once the hero has scrolled under it, so UXI still overlaps it at rest */
+/* the header locks to the top with nothing behind it */
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:24px;padding-block:24px;position:sticky;top:0;z-index:6}
-header.stuck{background:var(--bg)}
 .mark{font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none}
 /* section and phase headings match the ART 383 wordmark */
 .hm{margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1}
@@ -49,8 +48,6 @@ nav.top a{text-decoration:none}
 .quick{list-style:none;margin:0;padding:0;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.25}
 .quick li{padding:6px 0}
 .quick a{text-decoration:none}
-.quick .off{color:var(--mute)}
-.quick .off small{font-size:var(--t-small);letter-spacing:0;font-weight:400;color:var(--soft);margin-left:.6em}
 
 /* hero */
 .hero{padding-block:1vw 0}
@@ -168,7 +165,6 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
 
 @media(max-width:900px){
  header{grid-template-columns:1fr auto;position:relative}
- header.stuck{background:none}
  nav.top{grid-column:1/-1;order:3;padding-top:0;flex-wrap:wrap}
  nav.top a{display:inline-block;padding-block:10px}
  .weeks{grid-template-columns:minmax(0,1fr)}
@@ -318,8 +314,8 @@ function render(C,L){
  const dueTxt=a=>String(a.dueText||"").replace(/[.,]?\s*major due date\.?/i,"").trim();
 
  // quick links, small and upper right, as on LEOLEO
- $("quick").innerHTML=[["Syllabus",L.syllabus],["MyCourses",L.mycourses],["Figma template",L.figmaTemplate]]
-  .map(([t,u])=>{u=safeUrl(u);return `<li>${u?ext(u,t):`<span class="off">${t}<small>Link goes up before Jan 11</small></span>`}</li>`}).join("");
+ $("quick").innerHTML=[["Syllabus",L.syllabus],["MyCourses",L.mycourses],["Figma slides",L.figmaSlides]]
+  .map(([t,u])=>{u=safeUrl(u);return `<li>${u?ext(u,t):`<a href="#">${t}</a>`}</li>`}).join("");
  ["pill","ask"].forEach(id=>$(id).href="mailto:"+L.email);$("pilltext").textContent=L.email;
 
  // which Monday is next (or tonight)
@@ -331,14 +327,17 @@ function render(C,L){
   const rows=[],asg=a=>`<a href="#a${a.n}">${esc(a.title)}</a>`;
   if(due.length)rows.push(["Due",due.map(asg).join("<br>")]);
   else{const d=w.items.find(x=>x.label==="Due");if(d)rows.push(["Due",md(d.text)])}
-  const out=hand.length?[pv?(hand.length>1?"Next assignments":"Next assignment"):"Handed out",hand.map(asg).join("<br>")]:null;
-  if(out&&!pv)rows.push(out);
-  w.items.filter(x=>!/^Due$|^Handed out$/.test(x.label)&&!(pv&&/^(In class|Figma|Lecture)$/i.test(x.label))).forEach(x=>rows.push([esc(x.label),md(x.text)]));
-  if(out&&pv)rows.push(out);
+  const out=hand.length?[hand.length>1?"Next assignments":"Next assignment",hand.map(asg).join("<br>")]:null;
   const lk=w.noClass?"":L1?ext(L1,"Open the lecture in Figma","lect"):`<span class="lect off">Lecture link goes up before class</span>`;
-  // the click-open view: the assignment sheet's ruled rows, with the lecture link at the top of the Lecture row
-  if(!pv){if(lk){const i=rows.findIndex(([k])=>k==="Lecture");if(i>=0)rows[i]=["Lecture",lk+rows[i][1]];else rows.splice(rows.length&&rows[0][0]==="Due"?(out?2:1):0,0,["Lecture",lk])}
+  // the click-open view: the assignment sheet's ruled rows, in the order Due, Lecture (link on top), In-class, anything else, Assignments; no Figma row
+  if(!pv){const item=l=>w.items.find(x=>x.label===l),lec=item("Lecture"),inc=item("In class");
+   if(lk||lec)rows.push(["Lecture",lk+(lec?md(lec.text):"")]);
+   if(inc)rows.push(["In-class",md(inc.text)]);
+   w.items.filter(x=>!/^(Due|Handed out|Lecture|In class|Figma)$/.test(x.label)).forEach(x=>rows.push([esc(x.label),md(x.text)]));
+   if(hand.length)rows.push([hand.length>1?"Assignments":"Assignment",hand.map(asg).join("<br>")]);
    return rows.map(([k,v])=>`<div class="row"><span class="k lbl">${k}</span><div>${v}</div></div>`).join("")}
+  w.items.filter(x=>!/^(Due|Handed out|In class|Figma|Lecture)$/i.test(x.label)).forEach(x=>rows.push([esc(x.label),md(x.text)]));
+  if(out)rows.push(out);
   let h=lk+`<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
   return pv?h.replace(/<a /g,'<a tabindex="-1" '):h};
 
@@ -419,9 +418,8 @@ function render(C,L){
  // motion only for what people open after the page is up
  // locked header: its height sets where phase names lock and where links scroll to; phones don't lock it
  {const hd=document.querySelector("header"),root=document.documentElement;
-  const size=()=>{const on=getComputedStyle(hd).position==="sticky";root.style.setProperty("--hdr",on?hd.offsetHeight+"px":"0px");stuck()};
-  const stuck=()=>hd.classList.toggle("stuck",getComputedStyle(hd).position==="sticky"&&scrollY>hd.offsetHeight);
-  addEventListener("scroll",stuck,{passive:true});addEventListener("resize",size);new ResizeObserver(size).observe(hd);size()}
+  const size=()=>{const on=getComputedStyle(hd).position==="sticky";root.style.setProperty("--hdr",on?hd.offsetHeight+"px":"0px")};
+  addEventListener("resize",size);new ResizeObserver(size).observe(hd);size()}
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add("live")));
 }
 }
