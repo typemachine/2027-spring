@@ -83,7 +83,19 @@ section{padding-block:96px 0}
 /* assignment list, after LEOLEO */
 .al{list-style:none;margin:0;padding:0}
 .as{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;align-items:baseline}
-.as .when{justify-self:end;text-align:right;font-size:14px;color:var(--soft);white-space:nowrap}
+.as .lc{position:relative;justify-self:end;text-align:right}
+.as .when{font-size:14px;color:var(--soft);white-space:nowrap;transition:opacity calc(var(--out)*var(--slow)) ease-out}
+/* hover preview: tuned with the slider panel in the preview build */
+.al{--rise:6px;--dur:180ms;--ease:cubic-bezier(.23,1,.32,1);--swap:80ms;--out:120ms;--delay:0ms;--slow:1}
+.pv{position:absolute;right:0;top:calc(100% + 10px);width:max-content;max-width:min(26ch,30vw);text-align:left;font-size:15px;line-height:1.4;
+ opacity:0;transform:translateY(var(--rise));pointer-events:none;
+ transition:opacity calc(var(--out)*var(--slow)) ease-out,transform calc(var(--out)*var(--slow)) ease-out}
+.pv p{margin:0}
+.pv .pvm{margin-top:8px;font-size:14px;color:var(--soft)}
+.as.hov .pv{opacity:1;transform:none;transition:opacity calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow)),transform calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow))}
+.al.warm .pv{transform:none;transition:opacity calc(var(--swap)*var(--slow)) linear}
+.al.warm .as.hov .pv{transition:opacity calc(var(--swap)*var(--slow)) linear}
+.al.pv-on .as:not(.hov) .when{opacity:0}
 .as button{font-size:clamp(30px,4.2vw,64px);font-weight:400;letter-spacing:-.04em;line-height:1.06;padding:2px 0;transition:color .15s ease-out}
 .as button sup{font-size:.28em;letter-spacing:0;vertical-align:top;position:relative;top:.5em;margin-right:.4em;font-weight:500}
 .sheet{grid-column:1/-1;display:none;padding:22px 0 56px}
@@ -140,6 +152,8 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
  .finfo{grid-template-columns:minmax(0,1fr)}
  .wk,.as{gap:0}
  .wk .when,.as .when,.row>.k{justify-self:start;text-align:left;padding-top:14px}
+ .as .lc{justify-self:start;text-align:left}
+ .pv{display:none}
  .ph .hm{grid-column:1}
  .wk.sel .more{display:block;padding:10px 0 22px;font-size:15px}
  .more dl,.panel dl{grid-template-columns:84px minmax(0,1fr)}
@@ -160,6 +174,7 @@ nav.top a:hover{text-decoration:underline}
 .fnav a:hover{text-decoration:underline}
 }
 /* touch: no hover to reveal names, so keep them readable and mark the next class */
+@media(hover:none),(pointer:coarse){.pv{display:none}}
 @media(hover:none){
  .wk .nm{color:var(--ink)}
  .wk.off .nm{color:var(--soft)}
@@ -170,7 +185,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 [id]{scroll-margin-top:24px}
 .pill{transition:transform .15s ease-out}
 .pill:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}
+ .al .pv,.al.warm .pv{transform:none!important;transition:opacity calc(var(--dur)*var(--slow)) linear!important}}
 </style>
 </head>
 <body>
@@ -267,6 +283,7 @@ function render(C,L){
  const dueOn=d=>A.filter(a=>a.due===d);
  const outOn=d=>A.filter(a=>out[a.n]===short(d));
  const email=esc(L.email);
+ const dueTxt=a=>String(a.dueText||"").replace(/[.,]?\s*major due date\.?/i,"").trim();
 
  // quick links, small and upper right, as on LEOLEO
  $("quick").innerHTML=[["Syllabus",L.syllabus],["MyCourses",L.mycourses],["Figma template",L.figmaTemplate]]
@@ -308,10 +325,10 @@ function render(C,L){
 
  // assignment list
  $("al").innerHTML=A.map(a=>`<li class="as" id="a${a.n}">
-  <span class="when">Due ${short(a.due)}</span>
+  <div class="lc"><span class="when">Due ${short(a.due)}</span><div class="pv" aria-hidden="true"><p>${md(a.purpose)}</p><p class="pvm">Due ${esc(dueTxt(a))}<br>Weight ${esc(a.weight)}</p></div></div>
   <button aria-expanded="false"><sup>${a.n}</sup>${esc(a.title)}</button>
   <div class="sheet">
-   ${[["Purpose",md(a.purpose)],["Due",`${esc(a.dueText)}. Handed out ${esc(out[a.n]||"")}.`],["Weight",esc(a.weight)],
+   ${[["Purpose",md(a.purpose)],["Due",`${esc(dueTxt(a))}. Handed out ${esc(out[a.n]||"")}.`],["Weight",esc(a.weight)],
      ["What you make",md(a.make)+(a.starter?`<p style="margin-top:.8em"><strong>Starter list:</strong> ${md(a.starter)}</p>`:"")],
      ["Steps",`<ol>${a.steps.map(s=>`<li>${md(s)}</li>`).join("")}</ol>`],
      ["Turn in",frames(a.turnIn)+`<p class="note" style="margin-top:.6em">Slide counts are for reference, not a strict requirement.</p>`],
@@ -320,7 +337,25 @@ function render(C,L){
      .map(([k,v])=>`<div class="row"><span class="k lbl">${k}</span><div>${v}</div></div>`).join("")}
   </div></li>`).join("");
  const toggle=(li,open)=>{li.classList.toggle("open",open);li.querySelector("button").setAttribute("aria-expanded",open)};
- document.querySelectorAll(".as button").forEach(b=>b.addEventListener("click",()=>{const li=b.closest(".as");toggle(li,!li.classList.contains("open"))}));
+ document.querySelectorAll(".as button").forEach(b=>b.addEventListener("click",()=>{const li=b.closest(".as");toggle(li,!li.classList.contains("open"));hover(li)}));
+
+ // hover preview: first row fades and rises, later rows swap with a quick plain fade
+ const al=$("al"),canHover=matchMedia("(hover:hover) and (pointer:fine)");let hov=null,cool;
+ const ms=v=>parseFloat(getComputedStyle(al).getPropertyValue(v))||0;
+ // keep the last rows' previews from running far past the list into the next section
+ const place=li=>{const pv=li.querySelector(".pv");pv.style.top="";const room=al.getBoundingClientRect().bottom+64-pv.getBoundingClientRect().bottom;if(room<0)pv.style.top=(pv.offsetTop+room)+"px"};
+ function hover(li){
+  if(!canHover.matches)return;
+  if(li&&hov&&li!==hov)al.classList.add("warm");
+  if(hov&&hov!==li)hov.classList.remove("hov");
+  hov=li;
+  const show=li&&!li.classList.contains("open");
+  if(li){place(li);li.classList.toggle("hov",show)}
+  al.classList.toggle("pv-on",!!show);
+ }
+ al.addEventListener("mouseover",e=>{const li=e.target.closest(".as");if(li&&li!==hov){clearTimeout(cool);hover(li)}});
+ al.addEventListener("mouseleave",()=>{if(!hov)return;hov.classList.remove("hov");hov=null;al.classList.remove("pv-on");
+  clearTimeout(cool);cool=setTimeout(()=>al.classList.remove("warm"),ms("--out")*ms("--slow")+40)});
 
  // grading
  {const att=C.grading.find(g=>/attendance/i.test(g.item));
