@@ -33,11 +33,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 nav.top.caps{color:var(--ink)}
 
 /* header */
-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:24px;padding-block:24px;position:relative;z-index:4}
+/* the header locks to the top; it takes the page colour once the hero has scrolled under it, so UXI still overlaps it at rest */
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:24px;padding-block:24px;position:sticky;top:0;z-index:6}
+header.stuck{background:var(--bg)}
 .mark{font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none}
 /* section and phase headings match the ART 383 wordmark */
 .hm{margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1}
-nav.top{display:flex;gap:0 .5em;padding-top:10px}
+nav.top{display:flex;gap:0 .5em}
 nav.top a{text-decoration:none}
 .pill{justify-self:end;display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:var(--t-small);font-weight:500;text-decoration:none;white-space:nowrap}
 .pill i{width:7px;height:7px;border:1.5px solid currentColor;border-radius:50%}
@@ -71,8 +73,8 @@ section{padding-block:96px 0}
 .phase{margin-top:48px;border-top:1px solid var(--rule)}
 .phase:first-child{margin-top:0}
 /* the phase name locks to the top of the browser with no backing or rule, so the weeks run under it; the next phase pushes it off */
-.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding:22px 0 18px;position:sticky;top:0;z-index:3;pointer-events:none}
-.pw .wk{scroll-margin-top:calc(clamp(30px,3.4vw,48px) + 64px)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding:22px 0 18px;position:sticky;top:var(--hdr,0px);z-index:3;pointer-events:none}
+.pw .wk{scroll-margin-top:calc(var(--hdr,0px) + clamp(30px,3.4vw,48px) + 64px)}
 .ph .hm{grid-column:2}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) 340px;gap:20px;align-items:baseline}
 /* week preview sits in a right-hand column, where the old side panel was, on the title's baseline */
@@ -141,7 +143,6 @@ section{padding-block:96px 0}
 .tbl a{text-decoration:none}
 .scroll{overflow-x:auto}
 .block{display:grid;align-items:baseline;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding-bottom:72px}
-.block>.lbl{padding-top:2px}
 .note{color:var(--soft);font-size:var(--t-small);margin-top:14px;max-width:640px}
 /* Turning work in is a touch narrower than the note box, so its larger text ends where the grey note text does */
 #how{max-width:var(--measure)}
@@ -159,14 +160,15 @@ section{padding-block:96px 0}
 .closer span{display:block}
 .closer a{text-decoration:none}
 .closer span+span{text-align:right}
-footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px 24px;font-size:var(--t-small);border-top:1px solid var(--rule)}
+footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px 24px;align-items:baseline;font-size:var(--t-small);border-top:1px solid var(--rule)}
 .fnav{list-style:none;margin:10px 0 0;padding:0;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.1}
 .fnav a{text-decoration:none}
 .finfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 .finfo p{margin:8px 0 0}
 
 @media(max-width:900px){
- header{grid-template-columns:1fr auto}
+ header{grid-template-columns:1fr auto;position:relative}
+ header.stuck{background:none}
  nav.top{grid-column:1/-1;order:3;padding-top:0;flex-wrap:wrap}
  nav.top a{display:inline-block;padding-block:10px}
  .weeks{grid-template-columns:minmax(0,1fr)}
@@ -210,7 +212,7 @@ nav.top a:hover{text-decoration:underline}
  .wk.cur .when::after{content:", next class"}
 }
 a,button{-webkit-tap-highlight-color:transparent}
-[id]{scroll-margin-top:24px}
+[id]{scroll-margin-top:calc(var(--hdr,0px) + 24px)}
 .pill{transition:transform .15s ease-out}
 .pill:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill:active{transform:none}
@@ -415,6 +417,11 @@ function render(C,L){
   m=h.match(/^week-(\d{1,2})$/);if(m){const i=W.findIndex(w=>w.week===+m[1]);if(i>=0){pinned=i;show(i);items[i]&&items[i].classList.add("sel")}}}
  addEventListener("hashchange",route);route();
  // motion only for what people open after the page is up
+ // locked header: its height sets where phase names lock and where links scroll to; phones don't lock it
+ {const hd=document.querySelector("header"),root=document.documentElement;
+  const size=()=>{const on=getComputedStyle(hd).position==="sticky";root.style.setProperty("--hdr",on?hd.offsetHeight+"px":"0px");stuck()};
+  const stuck=()=>hd.classList.toggle("stuck",getComputedStyle(hd).position==="sticky"&&scrollY>hd.offsetHeight);
+  addEventListener("scroll",stuck,{passive:true});addEventListener("resize",size);new ResizeObserver(size).observe(hd);size()}
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add("live")));
 }
 }
