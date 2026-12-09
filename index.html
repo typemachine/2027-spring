@@ -14,7 +14,7 @@
    parenthetical section labels, an indented statement, ruled tables. From LEOLEO: the oversized
    regular-weight list. OH sets PP Neue Montreal; Host Grotesk is the closest free face.
    One grotesk, near-black on off-white, no colour. */
-:root{color-scheme:light;--bg:#fcfcfc;--ink:#080807;--mute:#90908c;--soft:#62625e;--rule:#dcddde;--accent:#c8361b}
+:root{color-scheme:light;--bg:#fcfcfc;--ink:#080807;--mute:#90908c;--soft:#62625e;--rule:#dcddde;--accent:#c8361b;--eyebrow:#73736f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Host Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none}
@@ -25,7 +25,8 @@ p{margin:0 0 .8em}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .g{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-.lbl{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.lbl{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;color:var(--eyebrow)}
+.tags .lbl{color:var(--ink)}
 .caps{font-size:14px;font-weight:500;text-transform:uppercase}
 
 /* header */
@@ -51,7 +52,6 @@ nav.top a{text-decoration:none}
 .tags{display:flex;flex-wrap:wrap;gap:4px 28px;padding-top:18px}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;margin:16vh 0 18vh}
 .statement{grid-column:2;margin:0;max-width:27ch;font-size:clamp(26px,3.2vw,48px);font-weight:500;letter-spacing:-.03em;line-height:1.08;text-wrap:pretty}
-.statement .lbl{display:inline-block;width:30%;vertical-align:baseline;letter-spacing:.02em;line-height:1.5}
 .big{font-weight:600;letter-spacing:-.07em;line-height:.74;white-space:nowrap;margin:0 0 0 -.04em;font-size:60vw;padding-top:.04em}
 .under{display:grid;align-items:baseline;grid-template-columns:1fr 2fr;gap:24px;padding-block:28px 72px;border-bottom:1px solid var(--rule)}
 
@@ -106,6 +106,14 @@ section{padding-block:96px 0}
 .block{display:grid;align-items:baseline;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding-bottom:72px}
 .block>.lbl{padding-top:2px}
 .note{color:var(--soft);font-size:15px;margin-top:14px;max-width:640px}
+.rq{color:var(--soft);margin:0 0 4px}
+.rub{margin:0}
+.rub>div{padding:14px 0;border-top:1px solid var(--rule)}
+.rub>div:first-child{border-top:0;padding-top:6px}
+.rub dt{font-weight:500}
+.rub dd{margin:2px 0 0}
+.row ol.frames{margin:.2em 0 .8em;padding-left:1.6em}
+.row ol.frames li{margin-bottom:2px;padding-left:.2em}
 
 .close{padding-block:120px 96px}
 .closer{margin:0 0 28px;font-size:clamp(34px,5.6vw,86px);font-weight:500;letter-spacing:-.045em;line-height:.95;text-align:left}
@@ -129,7 +137,6 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
  .fnav a{display:inline-block;padding-block:6px}
  .about{margin:12vh 0;grid-template-columns:minmax(0,1fr)}
  .statement{grid-column:1}
- .statement .lbl{display:block;width:auto;padding:0 0 12px}
  .finfo{grid-template-columns:minmax(0,1fr)}
  .wk,.as{gap:0}
  .wk .when,.as .when,.row>.k{justify-self:start;text-align:left;padding-top:14px}
@@ -176,7 +183,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div class="hero g">
  <h1 class="big" id="big" aria-label="UX Design I"><span id="bigt">UXI</span></h1>
  <div class="tags"><span class="lbl">UX Design I</span><span class="lbl">Concordia University, Spring 2027</span></div>
- <div class="about"><p class="statement"><span class="lbl">The course</span>Over fourteen Mondays you take one app idea from a real problem to a brand, a set of screens, a tested prototype, a web page and a final presentation.</p></div>
+ <div class="about"><p class="statement">Over fourteen Mondays you take one app idea from a real problem to a brand, a set of screens, a tested prototype, a web page and a final presentation.</p></div>
  <div class="under">
   <span class="lbl">Links</span>
   <ul class="quick" id="quick"></ul>
@@ -202,7 +209,6 @@ a,button{-webkit-tap-highlight-color:transparent}
  <div class="block"><span class="lbl">Weights</span><p id="weights"></p></div>
  <div class="block"><span class="lbl">Rubric</span><div><div class="scroll"><table class="tbl" id="scale"></table></div><p class="note" id="scale-note"></p></div></div>
  <div class="block"><span class="lbl">Turning work in</span><div id="how"></div></div>
- <div class="block"><span class="lbl">Class night</span><div class="scroll"><table class="tbl" id="night"></table></div></div>
 </section>
 </main>
 
@@ -228,6 +234,12 @@ const md=s=>esc(cap(s))
  .replace(/\*(.+?)\*/g,"<em>$1</em>")
  .replace(/&lt;([\w.+-]+@[\w.-]+)&gt;/g,'<a href="mailto:$1">$1</a>')
  .replace(/\b(Assignments?) (\d{1,2})(?: and (\d{1,2}))?\b/g,(m,w,a,b)=>b?`${w} <a href="#a${a}">${a}</a> and <a href="#a${b}">${b}</a>`:`<a href="#a${a}">${w} ${a}</a>`);
+// "...frames: (1) a, (2) b, (3) c. Rest" -> intro, numbered list, rest
+const frames=t=>{const at=[];for(let k=1,f=0;(f=t.indexOf(`(${k}) `,f))>-1;k++)at.push(f);if(at.length<2)return md(t);
+ const tail=t.slice(at.at(-1)),m=tail.match(/\.(\s|&#32;|$)/),end=m?at.at(-1)+m.index:t.length;
+ const items=at.map((f,i)=>t.slice(f+String(i+1).length+3,i<at.length-1?at[i+1]:end).replace(/,?\s*(and\s*)?$/,"").trim());
+ const rest=t.slice(end+1).replace(/^&#32;/,"").trim();
+ return `<p>${md(t.slice(0,at[0]).trim())}</p><ol class="frames">${items.map(x=>`<li>${md(x)}</li>`).join("")}</ol>${rest?`<p>${md(rest)}</p>`:""}`};
 const safeUrl=u=>typeof u==="string"&&/^https:\/\/[^\s"'<>]+$/.test(u)?u:null;
 const parse=d=>{const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd)};
 const short=d=>{const x=parse(d);return MON[x.getMonth()]+" "+x.getDate()};
@@ -296,14 +308,15 @@ function render(C,L){
 
  // assignment list
  $("al").innerHTML=A.map(a=>`<li class="as" id="a${a.n}">
-  <span class="when">Due ${short(a.due)}, ${esc(a.weight)}</span>
+  <span class="when">Due ${short(a.due)}</span>
   <button aria-expanded="false"><sup>${a.n}</sup>${esc(a.title)}</button>
   <div class="sheet">
-   ${[["Purpose",md(a.purpose)],["Syllabus outcomes",md(a.outcomes)],["Due",`${esc(a.dueText)}. Handed out ${esc(out[a.n]||"")}. Weight ${esc(a.weight)}.`],
+   ${[["Purpose",md(a.purpose)],["Due",`${esc(a.dueText)}. Handed out ${esc(out[a.n]||"")}.`],["Weight",esc(a.weight)],
      ["What you make",md(a.make)+(a.starter?`<p style="margin-top:.8em"><strong>Starter list:</strong> ${md(a.starter)}</p>`:"")],
      ["Steps",`<ol>${a.steps.map(s=>`<li>${md(s)}</li>`).join("")}</ol>`],
-     ["Turn in",md(a.turnIn)+`<p class="note" style="margin-top:.6em">Slide counts are for reference, not a strict requirement.</p>`],
-     ["Rubric",`<div class="scroll"><table class="tbl"><thead><tr><th>Area</th><th>What earns a 4</th></tr></thead><tbody>${a.rubric.map(r=>`<tr><td>${esc(r.area)}</td><td>${md(r.four)}</td></tr>`).join("")}</tbody></table></div>`]]
+     ["Turn in",frames(a.turnIn)+`<p class="note" style="margin-top:.6em">Slide counts are for reference, not a strict requirement.</p>`],
+     ["Rubric",`<p class="rq">What earns a 4 out of 4</p><dl class="rub">${a.rubric.map(r=>`<div><dt>${esc(r.area)}</dt><dd>${md(r.four)}</dd></div>`).join("")}</dl>`],
+     ["Syllabus outcomes",md(a.outcomes)]]
      .map(([k,v])=>`<div class="row"><span class="k lbl">${k}</span><div>${v}</div></div>`).join("")}
   </div></li>`).join("");
  const toggle=(li,open)=>{li.classList.toggle("open",open);li.querySelector("button").setAttribute("aria-expanded",open)};
@@ -315,7 +328,6 @@ function render(C,L){
  $("scale").innerHTML=`<thead><tr><th>Score</th><th>Meaning</th><th class="r">Percent</th></tr></thead><tbody>${C.rubricScale.map(r=>`<tr><td>${esc(r.score)}</td><td>${esc(r.meaning)}</td><td class="r">${esc(r.percent)}</td></tr>`).join("")}</tbody>`;
  $("scale-note").textContent=C.rubricNote;
  $("how").innerHTML=C.howItWorks.filter(h=>h.label!=="Rubric").map(h=>`<p><strong>${esc(h.label)}:</strong> ${md(h.text)}</p>`).join("");
- $("night").innerHTML=`<tbody>${C.classNight.map(s=>{const m=s.match(/^(\d+:\d+)\s+(.*)/);return `<tr><td style="width:5em">${esc(m?m[1]:"")}</td><td>${md(m?m[2]:s)}</td></tr>`}).join("")}</tbody>`;
  $("contact").innerHTML=`E: <a href="mailto:${email}">${email}</a><br>H: Mondays, 6 to 10 PM<br>A: Concordia University, St. Paul${safeUrl(L.slack)?`<br>${ext(safeUrl(L.slack),"Class Slack")}`:""}`;
 
  // #a3 opens a sheet, #week-5 selects a week
