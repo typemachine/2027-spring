@@ -285,7 +285,10 @@ function fit(){big.style.fontSize="100px";const w=big.clientWidth,s=bigt.getBoun
 fit();addEventListener("resize",fit);
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);
  const t=id?document.getElementById(id):document.body;if(!t||/^(a\d|week-)/.test(id))return;e.preventDefault();
- t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});history.replaceState(null,"",id?"#"+id:location.pathname)});document.fonts&&document.fonts.ready.then(fit);
+ // scroll this page only (it may sit inside a viewer's frame), then note the section in the address if the page is allowed to
+ const y=id?t.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(t).scrollMarginTop||0):0;
+ scrollTo({top:Math.max(0,y),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ try{history.replaceState(null,"",id?"#"+id:location.pathname)}catch(_){}});document.fonts&&document.fonts.ready.then(fit);
 
 Promise.all(["data/course.json","data/links.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})))
 .then(([C,L])=>render(C,L)).catch(()=>{$("wl").innerHTML="<li>The schedule didn't load. Refresh the page, or use the syllabus in MyCourses.</li>"});
