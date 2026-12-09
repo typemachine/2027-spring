@@ -62,16 +62,17 @@ section{padding-block:96px 0}
 .head .hm{margin:0;font-size:clamp(30px,3.4vw,48px);font-weight:600;line-height:1}
 
 /* week list, after the OH team list */
-.weeks{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px}
+.weeks{display:block}
 .wl{list-style:none;margin:0;padding:0}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;margin-top:48px;padding:22px 0 18px;border-top:1px solid var(--rule)}
 .ph:first-child{margin-top:0}
 .ph .hm{grid-column:2}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;align-items:baseline}
-.wk .when{justify-self:end;text-align:right;white-space:nowrap;font-size:14px;color:var(--soft);transition:color .15s ease-out}
+.wk .when{white-space:nowrap;font-size:14px;color:var(--soft);transition:color .15s ease-out,opacity calc(var(--out)*var(--slow)) ease-out}
 .wk .nm{font-size:clamp(30px,4.2vw,64px);font-weight:500;letter-spacing:-.045em;line-height:1.04;color:var(--mute);transition:color .15s ease-out;padding:2px 0}
-.wk.on .nm,.wk.on .when{color:var(--ink)}
-.wk .more{display:none}
+.wk.on .nm,.wk.on .when,.wk.sel .nm{color:var(--ink)}
+.wk .more{display:none;grid-column:2;max-width:68ch;font-size:15px}
+.wk.sel .more{display:block;padding:12px 0 32px}
 .panel{position:sticky;top:24px;align-self:start;font-size:14px;line-height:1.45}
 .panel h3{font-size:22px;font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:10px 0 16px}
 .panel dl,.more dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px}
@@ -83,20 +84,20 @@ section{padding-block:96px 0}
 /* assignment list, after LEOLEO */
 .al{list-style:none;margin:0;padding:0}
 .as{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;align-items:baseline}
-.as .lc{position:relative;justify-self:end;text-align:right}
+.lr .lc{position:relative;justify-self:end;text-align:right}
 .as .when{font-size:14px;color:var(--soft);white-space:nowrap;transition:opacity calc(var(--out)*var(--slow)) ease-out}
 /* hover preview: tuned with the slider panel in the preview build */
-.al{--rise:6px;--dur:180ms;--ease:cubic-bezier(.23,1,.32,1);--swap:80ms;--out:120ms;--delay:0ms;--slow:1}
+.pl{--rise:6px;--dur:180ms;--ease:cubic-bezier(.23,1,.32,1);--swap:80ms;--out:120ms;--delay:0ms;--slow:1}
 .pv{position:absolute;right:0;top:0;width:max-content;max-width:min(26ch,30vw);text-align:left;font-size:15px;line-height:21px;
  opacity:0;transform:translateY(var(--rise));pointer-events:none;
  transition:opacity calc(var(--out)*var(--slow)) ease-out,transform calc(var(--out)*var(--slow)) ease-out}
 .pv p{margin:0}
 .pv .pvm{margin-top:8px;font-size:14px;line-height:20px;color:var(--soft)}
-.as.hov .pv{opacity:1;transform:none;transition:opacity calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow)),transform calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow))}
-.al.warm .pv{transform:none;transition:opacity calc(var(--swap)*var(--slow)) linear}
-.al.warm .as.hov .pv{transition:opacity calc(var(--swap)*var(--slow)) linear}
+.lr.hov .pv{opacity:1;transform:none;transition:opacity calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow)),transform calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow))}
+.pl.warm .pv{transform:none;transition:opacity calc(var(--swap)*var(--slow)) linear}
+.pl.warm .lr.hov .pv{transition:opacity calc(var(--swap)*var(--slow)) linear}
 /* the preview takes the date's place, its first line on the title's baseline */
-.al.pv-on .as .when{opacity:0}
+.pl.pv-on .lr .when{opacity:0}
 .as button{font-size:clamp(30px,4.2vw,64px);font-weight:400;letter-spacing:-.04em;line-height:1.06;padding:2px 0;transition:color .15s ease-out}
 .as button sup{font-size:.28em;letter-spacing:0;vertical-align:top;position:relative;top:.5em;margin-right:.4em;font-weight:500}
 .sheet{grid-column:1/-1;display:none;padding:22px 0 56px}
@@ -153,10 +154,10 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
  .finfo{grid-template-columns:minmax(0,1fr)}
  .wk,.as{gap:0}
  .wk .when,.as .when,.row>.k{justify-self:start;text-align:left;padding-top:14px}
- .as .lc{justify-self:start;text-align:left}
+ .lr .lc{justify-self:start;text-align:left}
  .pv{display:none}
  .ph .hm{grid-column:1}
- .wk.sel .more{display:block;padding:10px 0 22px;font-size:15px}
+ .wk.sel .more{display:block;grid-column:1;padding:10px 0 22px;font-size:15px}
  .more dl,.panel dl{grid-template-columns:84px minmax(0,1fr)}
  .under{padding-bottom:48px}
  section{padding-top:72px}
@@ -187,7 +188,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pill{transition:transform .15s ease-out}
 .pill:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}
- .al .pv,.al.warm .pv{transform:none!important;transition:opacity calc(var(--dur)*var(--slow)) linear!important}}
+ .pl .pv,.pl.warm .pv{transform:none!important;transition:opacity calc(var(--dur)*var(--slow)) linear!important}}
 </style>
 </head>
 <body>
@@ -211,14 +212,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 <section id="schedule" class="g">
  <div class="head"><h2>Class curriculum</h2></div>
  <div class="weeks">
-  <ol class="wl" id="wl"></ol>
-  <aside class="panel" id="panel" aria-live="polite"></aside>
+  <ol class="wl pl" id="wl"></ol>
  </div>
 </section>
 
 <section id="assignments" class="g">
  <div class="head"><h2>Assignments</h2></div>
- <ol class="al" id="al"></ol>
+ <ol class="al pl" id="al"></ol>
 </section>
 
 <section id="grading" class="g">
@@ -304,28 +304,55 @@ function render(C,L){
   return (w.noClass?"":L1?ext(L1,"Open the lecture in Figma","lect"):`<span class="lect off">Lecture link goes up before class</span>`)+
    `<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`};
 
+ // short preview for a week: the lecture's first idea (or what to do), then what's due and handed out
+ const brief=w=>{const lec=w.items.find(x=>x.label==="Lecture")||w.items.find(x=>/^Do/.test(x.label))||w.items.find(x=>x.label==="In class");
+  let head=lec?cap(lec.text.split(/;\s|\.\s/)[0].replace(/\.$/,"")):"";
+  if(head.length>110)head=head.slice(0,head.lastIndexOf(" ",104)).replace(/[,(]+$/,"")+"…";
+  const due=dueOn(w.date),hand=outOn(w.date),m=[];
+  if(due.length)m.push("Due: "+due.map(a=>"Assignment "+a.n).join(", "));
+  if(hand.length)m.push("Handed out: "+hand.map(a=>"Assignment "+a.n).join(", "));
+  return `<p>${esc(head)}</p>${m.length?`<p class="pvm">${m.map(esc).join("<br>")}</p>`:""}`};
+
+ // hover preview, shared by both lists: the first row fades and rises, later rows swap with a quick plain fade
+ const canHover=matchMedia("(hover:hover) and (pointer:fine)");
+ const ms=(el,v)=>parseFloat(getComputedStyle(el).getPropertyValue(v))||0;
+ const previews=(list,isOpen)=>{let hov=null,cool;
+  // keep the last rows' previews from running far past the list into the next section
+  const place=li=>{const pv=li.querySelector(".pv");pv.style.top="";const room=list.getBoundingClientRect().bottom+64-pv.getBoundingClientRect().bottom;if(room<0)pv.style.top=(pv.offsetTop+room)+"px"};
+  const hover=li=>{if(!canHover.matches)return;
+   if(li&&hov&&li!==hov)list.classList.add("warm");
+   if(hov&&hov!==li)hov.classList.remove("hov");
+   hov=li;const show=li&&!isOpen(li);
+   if(li){place(li);li.classList.toggle("hov",show)}
+   list.classList.toggle("pv-on",!!show)};
+  list.addEventListener("mouseover",e=>{const li=e.target.closest(".lr");if(li&&li!==hov){clearTimeout(cool);hover(li)}});
+  list.addEventListener("mouseleave",()=>{if(!hov)return;hov.classList.remove("hov");hov=null;list.classList.remove("pv-on");
+   clearTimeout(cool);cool=setTimeout(()=>list.classList.remove("warm"),ms(list,"--out")*ms(list,"--slow")+40)});
+  return hover};
+
  // week list
  let html="",ph=0;
  W.forEach((w,i)=>{
   if(w.phase&&w.phase!==ph){ph=w.phase;const p=C.phases.find(x=>x.n===ph);html+=`<li class="ph"><h2 class="hm">Phase ${ph}, ${esc(p.name)}</h2></li>`}
-  html+=`<li class="wk${w.noClass?" off":""}${i===cur?" cur":""}" data-i="${i}" id="${w.week?"week-"+w.week:"off-"+w.date}">
-   <span class="when">${w.week?"":"No class, "}${short(w.date)}</span>
-   <button class="nm" aria-controls="panel">${esc(w.noClass?w.theme.replace(/, no class$/i,""):w.theme)}</button>
+  html+=`<li class="wk lr${w.noClass?" off":""}${i===cur?" cur":""}" data-i="${i}" id="${w.week?"week-"+w.week:"off-"+w.date}">
+   <div class="lc"><span class="when">${short(w.date)}</span><div class="pv" aria-hidden="true">${brief(w)}</div></div>
+   <button class="nm" aria-expanded="false">${esc(w.noClass?"No class: "+w.theme.replace(/, no class$/i,""):w.theme)}</button>
    <div class="more">${detail(w)}</div></li>`});
  $("wl").innerHTML=html;
  const items=[...document.querySelectorAll(".wk")];
  let pinned=cur;
- const show=i=>{items.forEach(el=>el.classList.toggle("on",+el.dataset.i===i));const w=W[i];
-  $("panel").innerHTML=`<span class="lbl">${short(w.date)}</span><h3>${esc(w.theme)}</h3>${detail(w)}`};
+ const show=i=>items.forEach(el=>el.classList.toggle("on",+el.dataset.i===i));
+ const hoverW=previews($("wl"),li=>li.classList.contains("sel"));
  items.forEach(el=>{const i=+el.dataset.i,b=el.querySelector(".nm");
   el.addEventListener("mouseenter",()=>show(i));
   b.addEventListener("focus",()=>show(i));
-  b.addEventListener("click",()=>{pinned=i;show(i);const was=el.classList.contains("sel");items.forEach(x=>x.classList.remove("sel"));if(!was)el.classList.add("sel")})});
+  b.addEventListener("click",()=>{pinned=i;show(i);const was=el.classList.contains("sel");items.forEach(x=>{x.classList.remove("sel");x.querySelector(".nm").setAttribute("aria-expanded","false")});
+   if(!was){el.classList.add("sel");b.setAttribute("aria-expanded","true")}hoverW(el)})});
  $("wl").addEventListener("mouseleave",()=>show(pinned));
  show(cur);
 
  // assignment list
- $("al").innerHTML=A.map(a=>`<li class="as" id="a${a.n}">
+ $("al").innerHTML=A.map(a=>`<li class="as lr" id="a${a.n}">
   <div class="lc"><span class="when">Due ${short(a.due)}</span><div class="pv" aria-hidden="true"><p>${md(a.purpose)}</p><p class="pvm">Due ${esc(dueTxt(a))}<br>Weight ${esc(a.weight)}</p></div></div>
   <button aria-expanded="false"><sup>${a.n}</sup>${esc(a.title)}</button>
   <div class="sheet">
@@ -338,25 +365,9 @@ function render(C,L){
      .map(([k,v])=>`<div class="row"><span class="k lbl">${k}</span><div>${v}</div></div>`).join("")}
   </div></li>`).join("");
  const toggle=(li,open)=>{li.classList.toggle("open",open);li.querySelector("button").setAttribute("aria-expanded",open)};
- document.querySelectorAll(".as button").forEach(b=>b.addEventListener("click",()=>{const li=b.closest(".as");toggle(li,!li.classList.contains("open"));hover(li)}));
+ document.querySelectorAll(".as button").forEach(b=>b.addEventListener("click",()=>{const li=b.closest(".as");toggle(li,!li.classList.contains("open"));hoverA(li)}));
 
- // hover preview: first row fades and rises, later rows swap with a quick plain fade
- const al=$("al"),canHover=matchMedia("(hover:hover) and (pointer:fine)");let hov=null,cool;
- const ms=v=>parseFloat(getComputedStyle(al).getPropertyValue(v))||0;
- // keep the last rows' previews from running far past the list into the next section
- const place=li=>{const pv=li.querySelector(".pv");pv.style.top="";const room=al.getBoundingClientRect().bottom+64-pv.getBoundingClientRect().bottom;if(room<0)pv.style.top=(pv.offsetTop+room)+"px"};
- function hover(li){
-  if(!canHover.matches)return;
-  if(li&&hov&&li!==hov)al.classList.add("warm");
-  if(hov&&hov!==li)hov.classList.remove("hov");
-  hov=li;
-  const show=li&&!li.classList.contains("open");
-  if(li){place(li);li.classList.toggle("hov",show)}
-  al.classList.toggle("pv-on",!!show);
- }
- al.addEventListener("mouseover",e=>{const li=e.target.closest(".as");if(li&&li!==hov){clearTimeout(cool);hover(li)}});
- al.addEventListener("mouseleave",()=>{if(!hov)return;hov.classList.remove("hov");hov=null;al.classList.remove("pv-on");
-  clearTimeout(cool);cool=setTimeout(()=>al.classList.remove("warm"),ms("--out")*ms("--slow")+40)});
+ const hoverA=previews($("al"),li=>li.classList.contains("open"));
 
  // grading
  {const att=C.grading.find(g=>/attendance/i.test(g.item));
