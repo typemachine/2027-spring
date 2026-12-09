@@ -55,6 +55,7 @@ nav.top a{text-decoration:none}
 .statement{grid-column:2;margin:0;max-width:27ch;font-size:clamp(26px,3.2vw,48px);font-weight:500;letter-spacing:-.03em;line-height:1.08;text-wrap:pretty}
 .big{font-weight:600;letter-spacing:-.07em;line-height:.74;white-space:nowrap;margin:0 0 0 -.04em;font-size:60vw;padding-top:.04em}
 .under{display:grid;align-items:baseline;grid-template-columns:1fr 2fr;gap:24px;padding-block:28px 72px;border-bottom:1px solid var(--rule)}
+.under .quick{grid-column:2}
 
 /* section heads */
 section{padding-block:96px 0}
@@ -160,6 +161,7 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
  .weeks{grid-template-columns:minmax(0,1fr)}
  .panel{display:none}
  .wk,.as,.ph,.row,.block,.under,footer{grid-template-columns:minmax(0,1fr)}
+ .under .quick{grid-column:1}
  .pill{height:44px;padding:0 18px}
  .fnav a{display:inline-block;padding-block:6px}
  .about{margin:12vh 0;grid-template-columns:minmax(0,1fr)}
@@ -217,7 +219,6 @@ a,button{-webkit-tap-highlight-color:transparent}
  <div class="tags"><span class="lbl">UX Design I</span><span class="lbl">Concordia University, Spring 2027</span></div>
  <div class="about"><p class="statement">Over fourteen Mondays you take one app idea from a real problem to a brand, a set of screens, a tested prototype, a web page and a final presentation.</p></div>
  <div class="under">
-  <span class="lbl">Links</span>
   <ul class="quick" id="quick"></ul>
  </div>
 </div>
