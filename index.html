@@ -100,7 +100,7 @@ section{padding-block:96px 0}
 .wk.hov .pv{pointer-events:auto}
 .wk .pv a:hover{text-decoration:underline;text-underline-offset:.2em}
 .wk .pv .lect{margin-bottom:12px}
-.wk .pv a{color:inherit;text-decoration:none}
+.wk .pv a{text-decoration:none}
 .pv .pvm{margin-top:8px;font-size:14px;line-height:20px;color:var(--soft)}
 .lr.hov .pv{opacity:1;transform:none;transition:opacity calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow)),transform calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow))}
 .pl.warm .pv{transform:none;transition:opacity calc(var(--swap)*var(--slow)) linear}
@@ -313,8 +313,8 @@ function render(C,L){
  // detail for one week
  // pv: the hover preview, which shows Due, Lecture and Assignment only
  const detail=(w,pv)=>{const L1=lect(w),due=dueOn(w.date),hand=outOn(w.date);
-  const rows=[],asg=a=>`<a href="#a${a.n}">${a.n}. ${esc(a.title)}</a>`;
-  if(due.length)rows.push(["Due 6 PM",due.map(asg).join("<br>")]);
+  const rows=[],asg=a=>`<a href="#a${a.n}">${esc(a.title)}</a>`;
+  if(due.length)rows.push(["Due",due.map(asg).join("<br>")]);
   else{const d=w.items.find(x=>x.label==="Due");if(d)rows.push(["Due",md(d.text)])}
   const out=hand.length?[pv?"Assignment":"Handed out",hand.map(asg).join("<br>")]:null;
   if(out&&!pv)rows.push(out);
