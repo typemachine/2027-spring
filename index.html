@@ -66,11 +66,10 @@ section{padding-block:96px 0}
 /* week list, after the OH team list */
 .weeks{display:block}
 .wl,.pw{list-style:none;margin:0;padding:0}
-.phase{margin-top:48px}
+.phase{margin-top:48px;border-top:1px solid var(--rule)}
 .phase:first-child{margin-top:0}
-/* the phase name locks to the top of the browser; the next phase pushes it off */
-.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding:22px 0 18px;border-top:1px solid var(--rule);position:sticky;top:0;z-index:3;background:var(--bg)}
-.ph.stuck{border-top-color:transparent;box-shadow:0 1px 0 var(--rule)}
+/* the phase name locks to the top of the browser with no backing or rule, so the weeks run under it; the next phase pushes it off */
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding:22px 0 18px;position:sticky;top:0;z-index:3;pointer-events:none}
 .pw .wk{scroll-margin-top:calc(clamp(30px,3.4vw,48px) + 64px)}
 .ph .hm{grid-column:2}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) 340px;gap:20px;align-items:baseline}
@@ -359,10 +358,6 @@ function render(C,L){
    <div class="more">${detail(w)}</div></li>`});
  if(ph)html+=`</ol></li>`;
  $("wl").innerHTML=html;
- // a hairline under a phase name only while it's locked to the top
- {const heads=[...document.querySelectorAll(".ph")];let raf=0;
-  const mark=()=>{raf=0;heads.forEach(h=>{const g=h.parentElement.getBoundingClientRect(),t=h.getBoundingClientRect().top;h.classList.toggle("stuck",t<=0.5&&g.bottom>h.offsetHeight+1)})};
-  addEventListener("scroll",()=>{raf||(raf=requestAnimationFrame(mark))},{passive:true});mark()}
  const items=[...document.querySelectorAll(".wk")];
  let pinned=cur;
  const show=i=>items.forEach(el=>el.classList.toggle("on",+el.dataset.i===i));
