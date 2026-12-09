@@ -106,6 +106,9 @@ section{padding-block:96px 0}
 .as button sup{font-size:.28em;letter-spacing:0;vertical-align:top;position:relative;top:.5em;margin-right:.4em;font-weight:500}
 .sheet{grid-column:1/-1;display:none;padding:22px 0 56px}
 .as.open .sheet{display:block}
+/* opening a sheet or a week: the same fade and rise as the hover preview; never on page load */
+@keyframes rise{from{opacity:0;transform:translateY(var(--rise,6px))}}
+.live .as.open .sheet,.live .wk.sel .more{animation:rise var(--dur,180ms) var(--ease,cubic-bezier(.23,1,.32,1)) both}
 
 /* ruled rows, after the OH awards table */
 .rows{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px}
@@ -191,7 +194,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 [id]{scroll-margin-top:24px}
 .pill{transition:transform .15s ease-out}
 .pill:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill:active{transform:none}
+ @keyframes rise{from{opacity:0}}
  .pl .pv,.pl.warm .pv{transform:none!important;transition:opacity calc(var(--dur)*var(--slow)) linear!important}}
 </style>
 </head>
@@ -377,6 +381,8 @@ function render(C,L){
   if(m){const li=$(h);if(li){toggle(li,true);li.scrollIntoView({block:"start"})}}
   m=h.match(/^week-(\d{1,2})$/);if(m){const i=W.findIndex(w=>w.week===+m[1]);if(i>=0){pinned=i;show(i);items[i]&&items[i].classList.add("sel")}}}
  addEventListener("hashchange",route);route();
+ // motion only for what people open after the page is up
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add("live")));
 }
 }
 </script>
