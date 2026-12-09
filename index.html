@@ -14,7 +14,9 @@
    parenthetical section labels, an indented statement, ruled tables. From LEOLEO: the oversized
    regular-weight list. OH sets PP Neue Montreal; Host Grotesk is the closest free face.
    One grotesk, near-black on off-white, no colour. */
-:root{color-scheme:light;--bg:#fcfcfc;--ink:#080807;--mute:#90908c;--soft:#62625e;--rule:#dcddde;--accent:#c8361b;--eyebrow:#73736f;--card:#f1f1ef;--measure:600px}
+:root{color-scheme:light;--bg:#fcfcfc;--ink:#080807;--mute:#90908c;--soft:#62625e;--rule:#dcddde;--accent:#c8361b;--eyebrow:#73736f;--card:#f1f1ef;--measure:600px;
+ /* type scale: every size on the page is one of these steps */
+ --t-label:12px;--t-small:14px;--t-body:16px;--t-sub:clamp(22px,2.2vw,30px);--t-h3:clamp(30px,3.4vw,48px);--t-list:clamp(30px,4.2vw,64px);--t-closer:clamp(34px,5.6vw,86px);--t-h2:clamp(40px,7.4vw,112px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Host Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none}
@@ -26,33 +28,33 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .g{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 /* one eyebrow style for every small uppercase label; nav links use it in ink because they're links */
-.lbl,.caps,.tbl th{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;line-height:1.4;color:var(--eyebrow)}
+.lbl,.caps,.tbl th{font-size:var(--t-label);font-weight:500;text-transform:uppercase;letter-spacing:.05em;line-height:1.4;color:var(--eyebrow)}
 .lbl{white-space:nowrap}
 nav.top.caps{color:var(--ink)}
 
 /* header */
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:24px;padding-block:24px;position:relative;z-index:4}
-.mark{font-size:clamp(30px,3.4vw,48px);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none}
+.mark{font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none}
 /* section and phase headings match the ART 383 wordmark */
-.hm{margin:0;font-size:clamp(30px,3.4vw,48px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.hm{margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1}
 nav.top{display:flex;gap:0 .5em;padding-top:10px}
 nav.top a{text-decoration:none}
-.pill{justify-self:end;display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.pill{justify-self:end;display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:var(--t-small);font-weight:500;text-decoration:none;white-space:nowrap}
 .pill i{width:7px;height:7px;border:1.5px solid currentColor;border-radius:50%}
 .mark,nav.top a,.fnav a,.closer a{color:inherit}
 .ext{display:inline-block;width:.62em;height:.62em;margin-left:.3em;vertical-align:.02em;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.quick{list-style:none;margin:0;padding:0;font-size:clamp(20px,2vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.25}
+.quick{list-style:none;margin:0;padding:0;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.25}
 .quick li{padding:6px 0}
 .quick a{text-decoration:none}
 .quick .off{color:var(--mute)}
-.quick .off small{font-size:14px;letter-spacing:0;font-weight:400;color:var(--soft);margin-left:.6em}
+.quick .off small{font-size:var(--t-small);letter-spacing:0;font-weight:400;color:var(--soft);margin-left:.6em}
 
 /* hero */
 .hero{padding-block:1vw 0}
 .tags{display:flex;flex-wrap:wrap;gap:4px 28px;padding-top:18px}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;margin:16vh 0 18vh}
-.statement{grid-column:2;margin:0;max-width:27ch;font-size:clamp(26px,3.2vw,48px);font-weight:500;letter-spacing:-.03em;line-height:1.08;text-wrap:pretty}
+.statement{grid-column:2;margin:0;max-width:27ch;font-size:var(--t-h3);font-weight:500;letter-spacing:-.03em;line-height:1.08;text-wrap:pretty}
 /* the giant letters overflow upward into the header, so they sit under it and never catch clicks */
 .big{pointer-events:none;font-weight:600;letter-spacing:-.07em;line-height:.74;white-space:nowrap;margin:0 0 0 -.04em;font-size:60vw;padding-top:.04em}
 .under{display:grid;align-items:baseline;grid-template-columns:1fr 2fr;gap:24px;padding-block:28px 72px;border-bottom:1px solid var(--rule)}
@@ -61,8 +63,7 @@ nav.top a{text-decoration:none}
 /* section heads */
 section{padding-block:96px 0}
 .head{padding-bottom:56px}
-.head h2{margin:0;font-size:clamp(40px,7.4vw,112px);font-weight:500;letter-spacing:-.045em;line-height:.95}
-.head .hm{margin:0;font-size:clamp(30px,3.4vw,48px);font-weight:600;line-height:1}
+.head h2{margin:0;font-size:var(--t-h2);font-weight:500;letter-spacing:-.045em;line-height:.95}
 
 /* week list, after the OH team list */
 .weeks{display:block}
@@ -76,10 +77,10 @@ section{padding-block:96px 0}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) 340px;gap:20px;align-items:baseline}
 /* week preview sits in a right-hand column, where the old side panel was, on the title's baseline */
 .wk .rc{position:relative;padding-left:20px;grid-column:3;grid-row:1}
-.wk .bl{font-size:14px;white-space:nowrap}
-.wk .when{white-space:nowrap;font-size:14px;color:var(--soft);transition:color .15s ease-out,opacity calc(var(--out)*var(--slow)) ease-out}
+.wk .bl{font-size:var(--t-small);white-space:nowrap}
+.wk .when{white-space:nowrap;font-size:var(--t-small);font-variant-numeric:tabular-nums;color:var(--soft);transition:color .15s ease-out,opacity calc(var(--out)*var(--slow)) ease-out}
 /* titles run across the hover column too, so a long one stays on one line; any that still wrap break evenly */
-.wk .nm{grid-column:2/-1;grid-row:1;text-wrap:balance;font-size:clamp(30px,4.2vw,64px);font-weight:500;letter-spacing:-.045em;line-height:1.04;color:var(--mute);transition:color .15s ease-out;padding:2px 0}
+.wk .nm{grid-column:2/-1;grid-row:1;text-wrap:balance;font-size:var(--t-list);font-weight:500;letter-spacing:-.045em;line-height:1.04;color:var(--mute);transition:color .15s ease-out;padding:2px 0}
 .wk.on .nm,.wk.on .when,.wk.sel .nm{color:var(--ink)}
 .wk .more{display:none;grid-column:1/-1}
 /* the open week uses the assignment sheet's ruled rows: label under the date, text under the title */
@@ -87,11 +88,9 @@ section{padding-block:96px 0}
 .more .row{grid-column:1/-1;grid-template-columns:subgrid}
 .more .row>div{grid-column:2/-1}
 .more .lect{display:block;margin:0 0 .5em}
-.panel{position:sticky;top:24px;align-self:start;font-size:14px;line-height:1.45}
-.panel h3{font-size:22px;font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:10px 0 16px}
-.panel dl,.more dl,.pv dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px}
-.panel dt,.more dt,.pv dt{color:var(--soft)}
-.panel dd,.more dd,.pv dd{margin:0}
+.pv dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px}
+.pv dt{color:var(--soft)}
+.pv dd{margin:0}
 .lect{display:inline-block;margin:0 0 18px;font-weight:500}
 .lect.off{color:var(--soft);font-weight:400}
 
@@ -99,16 +98,16 @@ section{padding-block:96px 0}
 .al{list-style:none;margin:0;padding:0}
 .as{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;align-items:baseline}
 .lr .lc{position:relative;justify-self:end;text-align:right}
-.as .when{font-size:14px;color:var(--soft);white-space:nowrap;transition:opacity calc(var(--out)*var(--slow)) ease-out}
+.as .when{font-size:var(--t-small);font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap;transition:opacity calc(var(--out)*var(--slow)) ease-out}
 /* hover preview: Tim's values from the tuning panel, Dec 8 (style rise) */
 .pl{--rise:24px;--dur:580ms;--ease:cubic-bezier(.33,1,.68,1);--swap:40ms;--out:250ms;--delay:30ms;--slow:1}
-.pv{position:absolute;right:0;top:0;width:min(26ch,30vw);text-align:left;font-size:15px;line-height:21px;
+.pv{position:absolute;right:0;top:0;width:min(26ch,30vw);text-align:left;font-size:var(--t-small);line-height:1.5;
  opacity:0;transform:translateY(var(--rise));pointer-events:none;
  transition:opacity calc(var(--out)*var(--slow)) ease-out,transform calc(var(--out)*var(--slow)) ease-out}
 .pv p{margin:0}
 /* a week previews its whole plan, as the old side panel did */
 /* the card floats over everything, the locked phase name included, and widens leftward over the titles */
-.wk .pv{left:auto;right:0;top:-32px;width:min(360px,46vw);font-size:14px;padding:32px;background:var(--card);border-radius:4px;z-index:5}
+.wk .pv{left:auto;right:0;top:-32px;width:min(360px,46vw);padding:32px;background:var(--card);border-radius:4px;z-index:5}
 .wk.hov .pv{pointer-events:auto}
 .wk .pv a:hover{text-decoration:underline;text-underline-offset:.2em}
 .wk .pv .lect{margin-bottom:12px}
@@ -119,7 +118,7 @@ section{padding-block:96px 0}
 .pl.warm .pv{transition:opacity calc(var(--swap)*var(--slow)) linear,transform 0s linear calc(var(--swap)*var(--slow))}
 .pl.warm .lr.hov .pv{transition:opacity calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow)),transform calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow))}
 /* the preview takes the date's place, its first line on the title's baseline */
-.as button{font-size:clamp(30px,4.2vw,64px);font-weight:400;letter-spacing:-.04em;line-height:1.06;padding:2px 0;transition:color .15s ease-out}
+.as button{font-size:var(--t-list);font-weight:400;letter-spacing:-.045em;line-height:1.04;padding:2px 0;transition:color .15s ease-out}
 .as button sup{font-size:.28em;letter-spacing:0;vertical-align:top;position:relative;top:.5em;margin-right:.4em;font-weight:500}
 .sheet{grid-column:1/-1;display:none;padding:22px 0 56px}
 .as.open .sheet{display:block}
@@ -135,7 +134,7 @@ section{padding-block:96px 0}
 .row>div{max-width:68ch}
 .row ol{margin:0;padding-left:1.2em}
 .row li{margin-bottom:6px}
-.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:var(--t-body)}
 .tbl th{text-align:left;padding:0 12px 12px 0;border-bottom:1px solid var(--rule)}
 .tbl td{padding:13px 12px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .tbl .r{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -143,7 +142,7 @@ section{padding-block:96px 0}
 .scroll{overflow-x:auto}
 .block{display:grid;align-items:baseline;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding-bottom:72px}
 .block>.lbl{padding-top:2px}
-.note{color:var(--soft);font-size:15px;margin-top:14px;max-width:640px}
+.note{color:var(--soft);font-size:var(--t-small);margin-top:14px;max-width:640px}
 /* Turning work in is a touch narrower than the note box, so its larger text ends where the grey note text does */
 #how{max-width:var(--measure)}
 .rq{color:var(--soft);margin:0 0 4px}
@@ -156,12 +155,12 @@ section{padding-block:96px 0}
 .row ol.frames li{margin-bottom:2px;padding-left:.2em}
 
 .close{padding-block:120px 96px}
-.closer{margin:0 0 28px;font-size:clamp(34px,5.6vw,86px);font-weight:500;letter-spacing:-.045em;line-height:.95;text-align:left}
+.closer{margin:0 0 28px;font-size:var(--t-closer);font-weight:500;letter-spacing:-.045em;line-height:.95;text-align:left}
 .closer span{display:block}
 .closer a{text-decoration:none}
 .closer span+span{text-align:right}
-footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px 24px;font-size:14px;border-top:1px solid var(--rule)}
-.fnav{list-style:none;margin:10px 0 0;padding:0;font-size:clamp(22px,2.2vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px 24px;font-size:var(--t-small);border-top:1px solid var(--rule)}
+.fnav{list-style:none;margin:10px 0 0;padding:0;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.1}
 .fnav a{text-decoration:none}
 .finfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 .finfo p{margin:8px 0 0}
@@ -171,7 +170,6 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
  nav.top{grid-column:1/-1;order:3;padding-top:0;flex-wrap:wrap}
  nav.top a{display:inline-block;padding-block:10px}
  .weeks{grid-template-columns:minmax(0,1fr)}
- .panel{display:none}
  .wk,.as,.ph,.row,.block,.under,footer{grid-template-columns:minmax(0,1fr)}
  .under .quick{grid-column:1}
  .pill{height:44px;padding:0 18px}
@@ -187,7 +185,6 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
  .ph .hm{grid-column:1}
  .wk.sel .more{display:block;grid-column:1;padding:10px 0 22px}
  .more .row>div{grid-column:auto}
- .more dl,.panel dl{grid-template-columns:84px minmax(0,1fr)}
  .under{padding-bottom:48px}
  section{padding-top:72px}
  .head{padding-bottom:36px}
