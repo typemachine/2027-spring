@@ -81,10 +81,12 @@ section{padding-block:96px 0}
 /* titles run across the hover column too, so a long one stays on one line; any that still wrap break evenly */
 .wk .nm{grid-column:2/-1;grid-row:1;text-wrap:balance;font-size:clamp(30px,4.2vw,64px);font-weight:500;letter-spacing:-.045em;line-height:1.04;color:var(--mute);transition:color .15s ease-out;padding:2px 0}
 .wk.on .nm,.wk.on .when,.wk.sel .nm{color:var(--ink)}
-.wk .more{display:none;grid-column:2/-1;font-size:15px}
-/* the open week keeps one reading width with the other text blocks: its text column is --measure wide, the label sits outside it */
-.more dd{max-width:var(--measure)}
-.wk.sel .more{display:block;padding:12px 0 32px}
+.wk .more{display:none;grid-column:1/-1}
+/* the open week uses the assignment sheet's ruled rows: label under the date, text under the title */
+.wk.sel .more{display:grid;grid-template-columns:subgrid;padding:22px 0 56px}
+.more .row{grid-column:1/-1;grid-template-columns:subgrid}
+.more .row>div{grid-column:2/-1}
+.more .lect{display:block;margin:0 0 .5em}
 .panel{position:sticky;top:24px;align-self:start;font-size:14px;line-height:1.45}
 .panel h3{font-size:22px;font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:10px 0 16px}
 .panel dl,.more dl,.pv dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px}
@@ -183,7 +185,8 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
  .pv,.wk .rc{display:none}
  .wk .nm{grid-column:1;grid-row:auto}
  .ph .hm{grid-column:1}
- .wk.sel .more{display:block;grid-column:1;padding:10px 0 22px;font-size:15px}
+ .wk.sel .more{display:block;grid-column:1;padding:10px 0 22px}
+ .more .row>div{grid-column:auto}
  .more dl,.panel dl{grid-template-columns:84px minmax(0,1fr)}
  .under{padding-bottom:48px}
  section{padding-top:72px}
@@ -333,8 +336,11 @@ function render(C,L){
   if(out&&!pv)rows.push(out);
   w.items.filter(x=>!/^Due$|^Handed out$/.test(x.label)&&!(pv&&/^(In class|Figma|Lecture)$/i.test(x.label))).forEach(x=>rows.push([esc(x.label),md(x.text)]));
   if(out&&pv)rows.push(out);
-  let h=(w.noClass?"":L1?ext(L1,"Open the lecture in Figma","lect"):`<span class="lect off">Lecture link goes up before class</span>`)+
-   `<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  const lk=w.noClass?"":L1?ext(L1,"Open the lecture in Figma","lect"):`<span class="lect off">Lecture link goes up before class</span>`;
+  // the click-open view: the assignment sheet's ruled rows, with the lecture link at the top of the Lecture row
+  if(!pv){if(lk){const i=rows.findIndex(([k])=>k==="Lecture");if(i>=0)rows[i]=["Lecture",lk+rows[i][1]];else rows.splice(rows.length&&rows[0][0]==="Due"?(out?2:1):0,0,["Lecture",lk])}
+   return rows.map(([k,v])=>`<div class="row"><span class="k lbl">${k}</span><div>${v}</div></div>`).join("")}
+  let h=lk+`<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
   return pv?h.replace(/<a /g,'<a tabindex="-1" '):h};
 
  // hover preview, shared by both lists: the first row fades and rises, later rows swap with a quick plain fade
