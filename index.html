@@ -109,8 +109,9 @@ section{padding-block:96px 0}
 .wk .pv .lect{margin-bottom:12px}
 .wk .pv a{text-decoration:none}
 .lr.hov .pv{opacity:1;transform:none;transition:opacity calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow)),transform calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow))}
-.pl.warm .pv{transform:none;transition:opacity calc(var(--swap)*var(--slow)) linear}
-.pl.warm .lr.hov .pv{transition:opacity calc(var(--swap)*var(--slow)) linear}
+/* moving row to row: the old card fades out in the swap time (then drops back down out of sight), and the new one plays the same rise and fade as the first hover */
+.pl.warm .pv{transition:opacity calc(var(--swap)*var(--slow)) linear,transform 0s linear calc(var(--swap)*var(--slow))}
+.pl.warm .lr.hov .pv{transition:opacity calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow)),transform calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow))}
 /* the preview takes the date's place, its first line on the title's baseline */
 .as button{font-size:clamp(30px,4.2vw,64px);font-weight:400;letter-spacing:-.04em;line-height:1.06;padding:2px 0;transition:color .15s ease-out}
 .as button sup{font-size:.28em;letter-spacing:0;vertical-align:top;position:relative;top:.5em;margin-right:.4em;font-weight:500}
