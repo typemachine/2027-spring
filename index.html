@@ -319,14 +319,14 @@ function render(C,L){
  let cur=W.findIndex(w=>parse(w.date)>=today&&!w.noClass);if(cur<0)cur=W.length-1;
 
  // detail for one week
- // pv: the hover preview, which shows Due, Lecture and Assignment only
+ // pv: the hover preview, which shows what's due and what's next, and leaves the lecture notes to the click-open view
  const detail=(w,pv)=>{const L1=lect(w),due=dueOn(w.date),hand=outOn(w.date);
   const rows=[],asg=a=>`<a href="#a${a.n}">${esc(a.title)}</a>`;
   if(due.length)rows.push(["Due",due.map(asg).join("<br>")]);
   else{const d=w.items.find(x=>x.label==="Due");if(d)rows.push(["Due",md(d.text)])}
-  const out=hand.length?[pv?"Assignment":"Handed out",hand.map(asg).join("<br>")]:null;
+  const out=hand.length?[pv?(hand.length>1?"Next assignments":"Next assignment"):"Handed out",hand.map(asg).join("<br>")]:null;
   if(out&&!pv)rows.push(out);
-  w.items.filter(x=>!/^Due$|^Handed out$/.test(x.label)&&!(pv&&/^(In class|Figma)$/i.test(x.label))).forEach(x=>rows.push([esc(x.label),md(x.text)]));
+  w.items.filter(x=>!/^Due$|^Handed out$/.test(x.label)&&!(pv&&/^(In class|Figma|Lecture)$/i.test(x.label))).forEach(x=>rows.push([esc(x.label),md(x.text)]));
   if(out&&pv)rows.push(out);
   let h=(w.noClass?"":L1?ext(L1,"Open the lecture in Figma","lect"):`<span class="lect off">Lecture link goes up before class</span>`)+
    `<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
