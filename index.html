@@ -196,6 +196,9 @@ section{padding-block:96px 0}
 .row ol.frames{margin:.2em 0 .8em;padding-left:1.6em}
 .row ol.frames li{margin-bottom:2px;padding-left:.2em}
 
+/* the closing line and footer share one grainy field behind them */
+.foot{position:relative;isolation:isolate}
+.foot>.grain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated}
 .close{padding-block:120px 96px}
 .closer{margin:0 0 28px;font-size:var(--t-closer);font-weight:500;letter-spacing:-.045em;line-height:.95;text-align:left}
 .closer span{display:block}
@@ -303,6 +306,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 </section>
 </main>
 
+<div class="foot">
 <div class="close g">
  <p class="closer"><span>Questions about the work?</span><span><a id="ask" href="#">Email before Monday</a></span></p>
 </div>
@@ -310,6 +314,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <footer class="g">
  <div><ul class="fnav"><li><a href="#">Top</a></li><li><a href="#curriculum">Curriculum</a></li><li><a href="#assignments">Assignments</a></li><li><a href="#grading">Grading</a></li></ul></div>
 </footer>
+</div>
 
 <script>
 {
@@ -586,6 +591,73 @@ document.fonts.ready.then(()=>{try{
  new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(cv);
  still.addEventListener?.("change",()=>draw(performance.now()));
  requestAnimationFrame(loop)}catch(err){cv.remove();bigt.style.color=""}});
+})();
+</script>
+<script>
+// Heavy grain behind the closing line and footer: a slow drifting field, drawn as scattered ink pixels.
+// It thins out around the text so the words stay clear, and fades in from the top of the section.
+// Runs only while on screen. Reduced motion gets one still frame.
+(()=>{
+const S={density:.5,contrast:2.4,scale:520,speed:.04,warp:.7,lift:.45,topFade:.35,clear:.92,clearPad:56,ink:.9,opacity:1,grainPx:2,fps:12};
+const host=document.querySelector(".foot");
+if(!host||!window.ResizeObserver||!window.IntersectionObserver)return;
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+const cv=document.createElement("canvas");cv.className="grain";cv.setAttribute("aria-hidden","true");
+const ctx=cv.getContext("2d");if(!ctx)return;
+const mC=document.createElement("canvas"),mctx=mC.getContext("2d",{willReadFrequently:true});
+const P=new Uint8Array(512);{const p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)P[i]=p[i&255]}
+const R=new Float32Array(256).map(()=>Math.random()*2-1);
+const sm=t=>t*t*(3-2*t),lerp=(a,b,t)=>a+(b-a)*t,clamp=v=>v<0?0:v>1?1:v;
+function noise(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),u=sm(x-X),v=sm(y-Y),w=sm(z-Z);
+ const h=(i,j,k)=>R[P[P[P[(X+i)&255]+((Y+j)&255)]+((Z+k)&255)]];
+ return lerp(lerp(lerp(h(0,0,0),h(1,0,0),u),lerp(h(0,1,0),h(1,1,0),u),v),lerp(lerp(h(0,0,1),h(1,0,1),u),lerp(h(0,1,1),h(1,1,1),u),v),w)}
+const fbm=(x,y,z)=>noise(x,y,z)*.6+noise(x*2.03,y*2.03,z*1.3+5.2)*.28+noise(x*4.1,y*4.1,z*1.7+9.7)*.12;
+const colour=c=>{const k=document.createElement("canvas").getContext("2d");k.fillStyle=c;k.fillRect(0,0,1,1);return[...k.getImageData(0,0,1,1).data].slice(0,3)};
+const G=8;let L=null;
+
+function layout(){
+ const r=host.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(!w||!h)return;
+ const k=1/Math.max(1,S.grainPx),iw=Math.ceil(w*k),ih=Math.ceil(h*k);
+ for(const c of [cv,mC]){c.width=iw;c.height=ih}
+ // where the words are: tight boxes around each line of text, softened, so the grain gives them room
+ mctx.setTransform(1,0,0,1,0,0);mctx.clearRect(0,0,iw,ih);
+ const boxes=[];host.querySelectorAll(".closer span,.fnav a").forEach(el=>{const rg=document.createRange();rg.selectNodeContents(el);for(const b of rg.getClientRects())boxes.push(b)});
+ const pad=S.clearPad;mctx.filter=pad>1?`blur(${pad*k*.6}px)`:"none";mctx.fillStyle="#000";
+ for(const b of boxes)mctx.fillRect((b.left-r.left-pad*.4)*k,(b.top-r.top-pad*.4)*k,(b.width+pad*.8)*k,(b.height+pad*.8)*k);
+ mctx.filter="none";
+ const md=mctx.getImageData(0,0,iw,ih).data,clr=new Float32Array(iw*ih);for(let i=0;i<clr.length;i++)clr[i]=md[i*4+3]/255;
+ const nx=Math.ceil(iw/G)+2,ny=Math.ceil(ih/G)+2,cs=getComputedStyle(document.documentElement);
+ L={iw,ih,k,clr,nx,ny,f:new Float32Array(nx*ny),ink:colour(cs.getPropertyValue("--ink").trim()||"#000"),img:ctx.createImageData(iw,ih)};
+ draw(performance.now())}
+
+function draw(now){
+ if(!L)return;
+ const t=still.matches?11:now/1000,{iw,ih,k,clr,nx,ny,f,img}=L,d=img.data,z=t*S.speed,sc=S.scale*k,wp=S.warp;
+ // the field, on a coarse grid: noise bent by another noise, so it drifts and folds rather than slides
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=i*G/sc,y=j*G/sc,qx=noise(x+3.1,y+7.7,z*.7),qy=noise(x+11.3,y+1.9,z*.7);
+  f[j*nx+i]=fbm(x+wp*qx,y+wp*qy,z)}
+ const[ir,ig,ib]=L.ink,a=Math.round(255*S.ink),fade=S.topFade*ih,base=S.density-1;
+ for(let y=0;y<ih;y++){const fy=y/G,j=fy|0,v=fy-j,lift=S.lift*(y/ih-.5),top=fade>0?sm(clamp(y/fade)):1;
+  for(let x=0;x<iw;x++){const fx=x/G,i=fx|0,u=fx-i,n=j*nx+i;
+   const val=(f[n]*(1-u)+f[n+1]*u)*(1-v)+(f[n+nx]*(1-u)+f[n+nx+1]*u)*v;
+   const p=clamp((val*.5+.5+base+lift)*S.contrast+.5)*top*(1-S.clear*clr[y*iw+x]);
+   const q=(y*iw+x)*4;
+   if(Math.random()<p*p){d[q]=ir;d[q+1]=ig;d[q+2]=ib;d[q+3]=a}else d[q+3]=0}}
+ ctx.putImageData(img,0,0);cv.style.opacity=S.opacity}
+
+const recolour=()=>{if(L){L.ink=colour(getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()||"#000");draw(performance.now())}};
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",recolour);
+new MutationObserver(recolour).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","style"]});
+let visible=false,last=0,run=true;
+const loop=now=>{requestAnimationFrame(loop);if(!run||!visible||document.hidden||still.matches||now-last<1000/S.fps)return;last=now;draw(now)};
+// for the preview's tuning panel
+window.footGrain={S,layout,draw:()=>draw(performance.now()),play:on=>{run=on}};
+document.fonts.ready.then(()=>{try{
+ host.prepend(cv);layout();
+ let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(layout,80)}).observe(host);
+ new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(cv);
+ still.addEventListener?.("change",()=>draw(performance.now()));
+ requestAnimationFrame(loop)}catch(err){cv.remove()}});
 })();
 </script>
 </body>
