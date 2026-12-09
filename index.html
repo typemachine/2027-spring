@@ -67,7 +67,10 @@ section{padding-block:96px 0}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;margin-top:48px;padding:22px 0 18px;border-top:1px solid var(--rule)}
 .ph:first-child{margin-top:0}
 .ph .hm{grid-column:2}
-.wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;align-items:baseline}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) 340px;gap:20px;align-items:baseline}
+/* week preview sits in a right-hand column, where the old side panel was, on the title's baseline */
+.wk .rc{position:relative;padding-left:20px}
+.wk .bl{font-size:14px;white-space:nowrap}
 .wk .when{white-space:nowrap;font-size:14px;color:var(--soft);transition:color .15s ease-out,opacity calc(var(--out)*var(--slow)) ease-out}
 .wk .nm{font-size:clamp(30px,4.2vw,64px);font-weight:500;letter-spacing:-.045em;line-height:1.04;color:var(--mute);transition:color .15s ease-out;padding:2px 0}
 .wk.on .nm,.wk.on .when,.wk.sel .nm{color:var(--ink)}
@@ -93,7 +96,7 @@ section{padding-block:96px 0}
  transition:opacity calc(var(--out)*var(--slow)) ease-out,transform calc(var(--out)*var(--slow)) ease-out}
 .pv p{margin:0}
 /* a week previews its whole plan, as the old side panel did */
-.wk .pv{width:min(340px,28vw);font-size:14px}
+.wk .pv{left:20px;right:0;width:auto;font-size:14px}
 .wk .pv .lect{margin-bottom:12px}
 .wk .pv a{color:inherit;text-decoration:none}
 .pv .pvm{margin-top:8px;font-size:14px;line-height:20px;color:var(--soft)}
@@ -101,7 +104,7 @@ section{padding-block:96px 0}
 .pl.warm .pv{transform:none;transition:opacity calc(var(--swap)*var(--slow)) linear}
 .pl.warm .lr.hov .pv{transition:opacity calc(var(--swap)*var(--slow)) linear}
 /* the preview takes the date's place, its first line on the title's baseline */
-.pl.pv-on .lr .when{opacity:0}
+.pl.pv-on .as .when{opacity:0}
 .as button{font-size:clamp(30px,4.2vw,64px);font-weight:400;letter-spacing:-.04em;line-height:1.06;padding:2px 0;transition:color .15s ease-out}
 .as button sup{font-size:.28em;letter-spacing:0;vertical-align:top;position:relative;top:.5em;margin-right:.4em;font-weight:500}
 .sheet{grid-column:1/-1;display:none;padding:22px 0 56px}
@@ -162,7 +165,7 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
  .wk,.as{gap:0}
  .wk .when,.as .when,.row>.k{justify-self:start;text-align:left;padding-top:14px}
  .lr .lc{justify-self:start;text-align:left}
- .pv{display:none}
+ .pv,.wk .rc{display:none}
  .ph .hm{grid-column:1}
  .wk.sel .more{display:block;grid-column:1;padding:10px 0 22px;font-size:15px}
  .more dl,.panel dl{grid-template-columns:84px minmax(0,1fr)}
@@ -183,7 +186,7 @@ nav.top a:hover{text-decoration:underline}
 .fnav a:hover{text-decoration:underline}
 }
 /* touch: no hover to reveal names, so keep them readable and mark the next class */
-@media(hover:none),(pointer:coarse){.pv{display:none}}
+@media(hover:none),(pointer:coarse){.pv,.wk .rc{display:none}}
 @media(hover:none){
  .wk .nm{color:var(--ink)}
  .wk.off .nm{color:var(--soft)}
@@ -334,8 +337,9 @@ function render(C,L){
  W.forEach((w,i)=>{
   if(w.phase&&w.phase!==ph){ph=w.phase;const p=C.phases.find(x=>x.n===ph);html+=`<li class="ph"><h2 class="hm">Phase ${ph}, ${esc(p.name)}</h2></li>`}
   html+=`<li class="wk lr${w.noClass?" off":""}${i===cur?" cur":""}" data-i="${i}" id="${w.week?"week-"+w.week:"off-"+w.date}">
-   <div class="lc"><span class="when">${short(w.date)}</span><div class="pv" aria-hidden="true">${detail(w)}</div></div>
+   <div class="lc"><span class="when">${short(w.date)}</span></div>
    <button class="nm" aria-expanded="false">${esc(w.noClass?"No class: "+w.theme.replace(/, no class$/i,""):w.theme)}</button>
+   <div class="rc" aria-hidden="true"><span class="bl">&#8203;</span><div class="pv">${detail(w)}</div></div>
    <div class="more">${detail(w)}</div></li>`});
  $("wl").innerHTML=html;
  const items=[...document.querySelectorAll(".wk")];
