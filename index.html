@@ -26,8 +26,8 @@
  --bg:oklch(0.991 0.002 106.6);--card:oklch(0.958 0.003 106.6);--rule:oklch(0.897 0.004 106.6);
  --mute:oklch(0.652 0.006 106.6);--eyebrow:oklch(0.554 0.006 106.6);--soft:oklch(0.495 0.006 106.6);--ink:oklch(0.134 0.003 106.6);
  --accent:oklch(0.553 0.187 32.6);--select:oklch(0.553 0.187 32.6 / .16);
- /* the header's glass: how much page colour tints it, the blur, the colour boost behind it, and the hairline under it */
- --glass-tint:72%;--glass-blur:16px;--glass-sat:1.4;--glass-line:60%}
+ /* the header's glass: how much page colour tints it, the blur, the colour boost behind it, and how far it feathers out below the header */
+ --glass-tint:72%;--glass-blur:16px;--glass-sat:1.4;--glass-fade:32px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
  --bg:oklch(0.165 0.004 106.6);--card:oklch(0.215 0.004 106.6);--rule:oklch(0.29 0.005 106.6);
  --mute:oklch(0.5 0.006 106.6);--eyebrow:oklch(0.62 0.006 106.6);--soft:oklch(0.7 0.006 106.6);--ink:oklch(0.95 0.004 106.6);
@@ -56,10 +56,11 @@ nav.top.caps{color:var(--ink)}
 /* the header locks to the top with nothing behind it */
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:24px;padding-block:24px;position:sticky;top:0;z-index:6;isolation:isolate}
 /* glass behind the header, faded in once the page scrolls, so the giant letters stay clear at the top */
-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .2s ease-out;
+/* it runs past the header's bottom edge and a mask feathers it out, so the blur softens away instead of stopping on a line */
+header::before{content:"";position:absolute;inset:0 0 calc(-1*var(--glass-fade));z-index:-1;
+ -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - var(--glass-fade)*1.5),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - var(--glass-fade)*1.5),transparent);pointer-events:none;opacity:0;transition:opacity .2s ease-out;
  background:color-mix(in oklch,var(--bg) var(--glass-tint),transparent);
- -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
- box-shadow:0 1px 0 color-mix(in oklch,var(--rule) var(--glass-line),transparent)}
+ -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
 header.glass::before{opacity:1}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header::before{background:var(--bg)}}
 .mark{font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none}
