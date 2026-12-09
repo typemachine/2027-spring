@@ -27,7 +27,7 @@
  --mute:oklch(0.652 0.006 106.6);--eyebrow:oklch(0.554 0.006 106.6);--soft:oklch(0.495 0.006 106.6);--ink:oklch(0.134 0.003 106.6);
  --accent:oklch(0.553 0.187 32.6);--select:oklch(0.553 0.187 32.6 / .16);
  /* the header's glass: how much page colour tints it, the blur, the colour boost behind it, and how far it feathers out below the header */
- --glass-tint:72%;--glass-blur:16px;--glass-sat:1.4;--glass-fade:32px}
+ --glass-tint:72%;--glass-blur:16px;--glass-sat:1.4;--glass-fade:72px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
  --bg:oklch(0.165 0.004 106.6);--card:oklch(0.215 0.004 106.6);--rule:oklch(0.29 0.005 106.6);
  --mute:oklch(0.5 0.006 106.6);--eyebrow:oklch(0.62 0.006 106.6);--soft:oklch(0.7 0.006 106.6);--ink:oklch(0.95 0.004 106.6);
@@ -56,13 +56,24 @@ nav.top.caps{color:var(--ink)}
 /* the header locks to the top with nothing behind it */
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:24px;padding-block:24px;position:sticky;top:0;z-index:6;isolation:isolate}
 /* glass behind the header, faded in once the page scrolls, so the giant letters stay clear at the top */
-/* it runs past the header's bottom edge and a mask feathers it out, so the blur softens away instead of stopping on a line */
-header::before{content:"";position:absolute;inset:0 0 calc(-1*var(--glass-fade));z-index:-1;
- -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - var(--glass-fade)*1.5),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - var(--glass-fade)*1.5),transparent);pointer-events:none;opacity:0;transition:opacity .2s ease-out;
- background:color-mix(in oklch,var(--bg) var(--glass-tint),transparent);
- -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
-header.glass::before{opacity:1}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header::before{background:var(--bg)}}
+/* the glass is a stack of blur layers that runs past the header's bottom edge: the strongest blur stops first and
+   each lighter one reaches a little further, so the blur thins out gradually instead of ending on a visible line.
+   It fades in once the page scrolls, so the giant letters stay clear at the top. */
+.haze{position:absolute;left:0;right:0;top:0;height:calc(100% + var(--glass-fade));z-index:-1;pointer-events:none}
+.haze::before,.haze i{position:absolute;inset:0;opacity:0;transition:opacity .2s ease-out}
+.haze::before{content:"";background:color-mix(in oklch,var(--bg) var(--glass-tint),transparent);
+ --m:linear-gradient(to bottom,#000 calc(100% - var(--glass-fade)*1.4),rgb(0 0 0/.74) calc(100% - var(--glass-fade)*1.05),rgb(0 0 0/.45) calc(100% - var(--glass-fade)*.7),rgb(0 0 0/.18) calc(100% - var(--glass-fade)*.35),transparent);
+ -webkit-mask-image:var(--m);mask-image:var(--m)}
+.haze i{--b:calc(var(--glass-blur)*var(--k));-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b));
+ --m:linear-gradient(to bottom,#000 calc(100% - var(--glass-fade)*var(--s)),transparent calc(100% - var(--glass-fade)*var(--e)));
+ -webkit-mask-image:var(--m);mask-image:var(--m)}
+.haze i:nth-child(1){--k:.0625;--s:.3;--e:0}
+.haze i:nth-child(2){--k:.125;--s:.55;--e:.2}
+.haze i:nth-child(3){--k:.25;--s:.8;--e:.4}
+.haze i:nth-child(4){--k:.5;--s:1.05;--e:.6}
+.haze i:nth-child(5){--k:1;--s:1.3;--e:.8;-webkit-backdrop-filter:blur(var(--b)) saturate(var(--glass-sat));backdrop-filter:blur(var(--b)) saturate(var(--glass-sat))}
+header.glass .haze::before,header.glass .haze i{opacity:1}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.haze::before{background:var(--bg)}}
 .mark{font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none}
 /* section and phase headings match the ART 383 wordmark */
 .hm{margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1}
@@ -260,6 +271,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 </head>
 <body>
 <header class="g">
+ <div class="haze" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
  <a class="mark" href="#">ART 383</a>
  <nav class="top caps" aria-label="Sections"><a href="#curriculum">Curriculum,</a> <a href="#assignments">Assignments,</a> <a href="#grading">Grading</a></nav>
  <a class="pill" id="pill" href="mailto:drabandt@csp.edu"><span id="pilltext">drabandt@csp.edu</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
