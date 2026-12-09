@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0e0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0e0f0e" media="(prefers-color-scheme: dark)">
 <title>ART 383 Spring 2027</title>
 <meta name="description" content="ART 383 UX Design I at Concordia University, Spring 2027: schedule, lectures, assignments and grading.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,23 +19,24 @@
 :root{--measure:600px;
  /* type scale: every size on the page is one of these steps */
  --t-label:12px;--t-small:14px;--t-body:16px;--t-sub:clamp(22px,2.2vw,30px);--t-h3:clamp(30px,3.4vw,48px);--t-list:clamp(30px,4.2vw,64px);--t-closer:clamp(34px,5.6vw,86px);--t-h2:clamp(40px,7.4vw,112px)}
-/* colour: one warm grey family (hue 106.6) plus the red link accent, in oklch.
-   Contrast on the page ground: ink 19:1, soft 5.9:1, eyebrow 4.6:1, mute 3.1:1 (only the big titles), accent 5.1:1.
-   Dark mode mirrors the greys and re-picks the red for the dark ground at the same hue: ink 16.7:1, soft 7.2:1, eyebrow 5.3:1, mute 3.2:1, accent 6.4:1. */
+/* colour: Tim's two palettes from the palette panel, Dec 8. Light is a warm grey family (hue 106.6), dark a faintly green one (hue 140.5),
+   both with the red link accent, in oklch.
+   Contrast on the page ground, light: ink 19.5:1, soft 6:1, mute 4.8:1, eyebrow 4.5:1, accent 5.1:1.
+   Dark: ink 16.7:1, soft 7.2:1, eyebrow 5.3:1, mute 3.2:1 (only the big titles), accent 6.5:1. */
 :root{color-scheme:light;
  --bg:oklch(0.991 0.002 106.6);--card:oklch(0.958 0.003 106.6);--rule:oklch(0.897 0.004 106.6);
- --mute:oklch(0.652 0.006 106.6);--eyebrow:oklch(0.554 0.006 106.6);--soft:oklch(0.495 0.006 106.6);--ink:oklch(0.134 0.003 106.6);
+ --mute:oklch(0.546 0.006 106.6);--eyebrow:oklch(0.564 0.006 106.6);--soft:oklch(0.495 0.006 106.6);--ink:oklch(0.134 0.006 106.6);
  --accent:oklch(0.553 0.187 32.6);--select:oklch(0.553 0.187 32.6 / .16);
  /* the header's glass: how much page colour tints it, the blur, the colour boost behind it, and how far it feathers out below the header */
- --glass-tint:72%;--glass-blur:16px;--glass-sat:1.4;--glass-fade:72px}
+ --glass-tint:33%;--glass-blur:13px;--glass-sat:1.35;--glass-fade:72px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
- --bg:oklch(0.165 0.004 106.6);--card:oklch(0.215 0.004 106.6);--rule:oklch(0.29 0.005 106.6);
- --mute:oklch(0.5 0.006 106.6);--eyebrow:oklch(0.62 0.006 106.6);--soft:oklch(0.7 0.006 106.6);--ink:oklch(0.95 0.004 106.6);
- --accent:oklch(0.69 0.185 32.6);--select:oklch(0.69 0.185 32.6 / .3)}}
+ --bg:oklch(0.165 0.002 140.5);--card:oklch(0.215 0.003 140.5);--rule:oklch(0.29 0.004 140.5);
+ --mute:oklch(0.5 0.006 140.5);--eyebrow:oklch(0.62 0.006 140.5);--soft:oklch(0.7 0.006 140.5);--ink:oklch(0.95 0.006 140.5);
+ --accent:oklch(0.69 0.161 32.6);--select:oklch(0.69 0.161 32.6 / .3)}}
 :root[data-theme="dark"]{color-scheme:dark;
- --bg:oklch(0.165 0.004 106.6);--card:oklch(0.215 0.004 106.6);--rule:oklch(0.29 0.005 106.6);
- --mute:oklch(0.5 0.006 106.6);--eyebrow:oklch(0.62 0.006 106.6);--soft:oklch(0.7 0.006 106.6);--ink:oklch(0.95 0.004 106.6);
- --accent:oklch(0.69 0.185 32.6);--select:oklch(0.69 0.185 32.6 / .3)}
+ --bg:oklch(0.165 0.002 140.5);--card:oklch(0.215 0.003 140.5);--rule:oklch(0.29 0.004 140.5);
+ --mute:oklch(0.5 0.006 140.5);--eyebrow:oklch(0.62 0.006 140.5);--soft:oklch(0.7 0.006 140.5);--ink:oklch(0.95 0.006 140.5);
+ --accent:oklch(0.69 0.161 32.6);--select:oklch(0.69 0.161 32.6 / .3)}
 ::selection{background:var(--select)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -594,11 +595,11 @@ document.fonts.ready.then(()=>{try{
 })();
 </script>
 <script>
-// Heavy grain behind the closing line and footer: a slow drifting field, drawn as scattered ink pixels.
+// Heavy grain behind the closing line and footer (Tim's tuned values, Dec 8): a slow drifting field, drawn as scattered ink pixels.
 // It thins out around the text so the words stay clear, and fades in from the top of the section.
 // Runs only while on screen. Reduced motion gets one still frame.
 (()=>{
-const S={density:.5,contrast:2.4,scale:520,speed:.04,warp:.7,lift:.45,topFade:.35,clear:.92,clearPad:56,ink:.9,opacity:1,grainPx:2,fps:12};
+const S={density:.68,contrast:2.4,scale:120,speed:.24,warp:.7,lift:.61,topFade:.9,clear:.25,clearPad:56,ink:.9,opacity:.25,grainPx:2,fps:18};
 const host=document.querySelector(".foot");
 if(!host||!window.ResizeObserver||!window.IntersectionObserver)return;
 const still=matchMedia("(prefers-reduced-motion: reduce)");
