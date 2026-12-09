@@ -1,9 +1,10 @@
 {
- "note": "Links the class site shows. Fill in a URL to turn its button on. Lecture links are keyed by week number. Every link must be view-only for students.",
+ "note": "Links the class site shows. Fill in a URL to turn its button on. Lecture links are keyed by week number. Every link must be view-only for students. Key visuals are keyed by the week's date (YYYY-MM-DD), so no-class weeks get one too; each is a square image file in img/weeks/ or an https link.",
  "syllabus": "https://docs.google.com/document/d/1cwJoWPC7atmaxk3mteYSfGKUSorkxNYh_OhqU-ooRTM/edit",
  "mycourses": null,
  "slack": null,
  "figmaSlides": null,
  "email": "drabandt@csp.edu",
- "lectures": {}
+ "lectures": {},
+ "keyVisuals": {}
 }

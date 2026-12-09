@@ -13,7 +13,12 @@ draws everything from two files:
   edit it by hand; re-import it.
 - `data/links.json`: the syllabus, MyCourses, Slack and Figma slides links,
   the turn-in email and one Figma lecture link per week (`lectures`, keyed by
-  week number). This is the only file the weekly run changes by hand.
+  week number), plus each week's key visual (`keyVisuals`, keyed by the week's
+  date, YYYY-MM-DD). This is the only file the weekly run changes by hand.
+- Key visuals: one square generated image per week, shown in the week hover
+  card. Tim makes the whole semester's set in one batch so they match, so the
+  weekly run never generates one. When the set exists, save the files in
+  `img/weeks/` named by date (`2027-01-11.webp`) and list each in `keyVisuals`.
 
 The page works out "this week" from today's date, so no flag needs moving.
 

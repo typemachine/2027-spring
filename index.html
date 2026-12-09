@@ -128,9 +128,10 @@ section{padding-block:96px 0}
 .more .row{grid-column:1/-1;grid-template-columns:subgrid}
 .more .row>div{grid-column:2/-1}
 .more .lect{display:block;margin:0 0 .5em}
-.pv dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px}
-.pv dt{color:var(--soft)}
-.pv dd{margin:0}
+/* the opened week's lecture link is a ghost button */
+.ghost{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;margin:0 0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--ink) 28%,transparent);
+ color:var(--ink);font-size:var(--t-small);font-weight:500;text-decoration:none;white-space:nowrap;transition:box-shadow .15s ease-out}
+.ghost .ext{margin-left:0}
 .lect{display:inline-block;margin:0 0 18px;font-weight:500}
 .lect.off{color:var(--soft);font-weight:400}
 .dd{color:var(--soft)}
@@ -141,24 +142,18 @@ section{padding-block:96px 0}
 .lr .lc{position:relative;justify-self:end;text-align:right}
 .as .when{font-size:var(--t-small);font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap;transition:opacity calc(var(--out)*var(--slow)) ease-out,color .15s ease-out}
 .as.open .when{color:var(--ink)}
-/* hover preview: Tim's values from the tuning panel, Dec 8 (style rise) */
+/* timing the date column's fades still use */
 .pl{--rise:24px;--dur:580ms;--ease:cubic-bezier(.33,1,.68,1);--swap:40ms;--out:250ms;--delay:30ms;--slow:1}
-.pv{position:absolute;right:0;top:0;width:min(26ch,30vw);text-align:left;font-size:var(--t-small);line-height:1.5;
- opacity:0;transform:translateY(var(--rise));pointer-events:none;
- transition:opacity calc(var(--out)*var(--slow)) ease-out,transform calc(var(--out)*var(--slow)) ease-out}
-.pv p{margin:0}
-/* a week previews its whole plan, as the old side panel did */
-/* the card floats over everything, the locked phase name included, and widens leftward over the titles */
-.wk .pv{left:auto;right:0;top:-32px;width:min(360px,46vw);padding:32px;background:var(--card);border-radius:4px;z-index:5}
-.wk.hov .pv{pointer-events:auto}
-.wk .pv a:hover{text-decoration:underline;text-underline-offset:.2em}
-.wk .pv .lect{margin-bottom:12px}
-.wk .pv dl{grid-template-columns:max-content minmax(0,1fr);column-gap:28px}
-.wk .pv a{text-decoration:none}
-.lr.hov .pv{opacity:1;transform:none;transition:opacity calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow)),transform calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow))}
-/* moving row to row: the old card fades out in the swap time (then drops back down out of sight), and the new one plays the same rise and fade as the first hover */
-.pl.warm .pv{transition:opacity calc(var(--swap)*var(--slow)) linear,transform 0s linear calc(var(--swap)*var(--slow))}
-.pl.warm .lr.hov .pv{transition:opacity calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow)),transform calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow))}
+/* week hover card: one card trails the cursor, 24px to its right, flipping left at the right edge; nothing in it is clickable */
+.wcard{position:fixed;left:0;top:0;z-index:30;width:min(280px,calc(100vw - 32px));padding:20px;background:var(--card);border-radius:4px;
+ font-size:var(--t-small);line-height:1.5;pointer-events:none;opacity:0;transition:opacity 120ms ease-out;will-change:transform}
+.wcard.on{opacity:1;transition:opacity 180ms ease-out}
+.wcard .kv{aspect-ratio:1;background:color-mix(in oklch,var(--rule) 70%,var(--card));overflow:hidden}
+.wcard .kv img{display:block;width:100%;height:100%;object-fit:cover}
+.wcard .kv+*{margin-top:18px}
+.wcard .blk+.blk{margin-top:14px}
+.wcard .lbl{display:block;margin-bottom:4px}
+.wcard p{margin:0}
 /* the preview takes the date's place, its first line on the title's baseline */
 .as button{font-size:var(--t-list);font-weight:500;letter-spacing:-.045em;line-height:1.04;padding:2px 0;transition:color .15s ease-out}
 .as button sup{font-size:max(var(--t-label),.28em);font-variant-numeric:tabular-nums;letter-spacing:0;vertical-align:top;position:relative;top:.5em;margin-right:.4em;font-weight:500}
@@ -226,7 +221,7 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
  .wk .nm,.as button,.mark,.hm{letter-spacing:-.03em}
  .wk .when,.as .when,.row>.k{justify-self:start;text-align:left;padding-top:14px}
  .lr .lc{justify-self:start;text-align:left}
- .pv,.wk .rc{display:none}
+ .wk .rc,.wcard{display:none}
  .wk .nm{grid-column:1;grid-row:auto}
  .ph .hm{grid-column:1}
  .wk .more{grid-column:1}
@@ -243,6 +238,7 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
 a:hover{text-decoration-color:currentColor}
 nav.top a:hover{text-decoration:underline}
 .pill:hover svg{transform:translateX(2px)}
+.ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .as:hover .when{color:var(--ink)}
 .quick a:hover{text-decoration:underline}
 .al:hover .as button{color:var(--mute)}
@@ -252,7 +248,7 @@ nav.top a:hover{text-decoration:underline}
 .fnav a:hover{text-decoration:underline}
 }
 /* touch: no hover to reveal names, so keep them readable and mark the next class */
-@media(hover:none),(pointer:coarse){.pv,.wk .rc{display:none}}
+@media(hover:none),(pointer:coarse){.wcard{display:none}}
 @media(hover:none){
  .wk .nm{color:var(--ink)}
  .wk.off .nm{color:var(--soft)}
@@ -266,7 +262,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill:active{transform:none}
  .live .sheet,.live .wk .more,.live .as.open .sheet,.live .wk.sel .more{transition:visibility 0s}
  .pill:hover svg{transform:none}
- .pl .pv,.pl.warm .pv{transform:none!important;transition:opacity calc(var(--dur)*var(--slow)) linear!important}}
+}
 </style>
 </head>
 <body>
@@ -372,46 +368,53 @@ function render(C,L){
  let cur=W.findIndex(w=>parse(w.date)>=today&&!w.noClass);if(cur<0)cur=W.length-1;
 
  // detail for one week
- // pv: the hover preview, which shows what's due and what's next, and leaves the lecture notes to the click-open view
- const detail=(w,pv)=>{const L1=lect(w),due=dueOn(w.date),hand=outOn(w.date);
-  const rows=[],asg=a=>`<a href="#a${a.n}">${esc(a.title)}</a>`,
-   // each assignment given out that week carries its due date after the name
-   nxt=a=>asg(a)+`<span class="dd">, due ${short(a.due)}</span>`;
+ // the click-open view: the assignment sheet's ruled rows, in the order Due, Lecture (ghost button on top), In-class, anything else, Assignments; no Figma row
+ const asg=a=>`<a href="#a${a.n}">${esc(a.title)}</a>`,nxt=a=>asg(a)+`<span class="dd">, due ${short(a.due)}</span>`;
+ const detail=w=>{const L1=lect(w),due=dueOn(w.date),hand=outOn(w.date),rows=[];
   if(due.length)rows.push(["Due",due.map(asg).join("<br>")]);
   else{const d=w.items.find(x=>x.label==="Due");if(d)rows.push(["Due",md(d.text)])}
-  const out=hand.length?[hand.length>1?"Next assignments":"Next assignment",hand.map(nxt).join("<br>")]:null;
-  const lk=w.noClass?"":L1?ext(L1,"Open the lecture in Figma","lect"):`<span class="lect off">Lecture link goes up before class</span>`;
-  // the click-open view: the assignment sheet's ruled rows, in the order Due, Lecture (link on top), In-class, anything else, Assignments; no Figma row
-  if(!pv){const item=l=>w.items.find(x=>x.label===l),lec=item("Lecture"),inc=item("In-class");
-   if(lk||lec)rows.push(["Lecture",lk+(lec?md(lec.text):"")]);
-   if(inc)rows.push(["In-class",md(inc.text)]);
-   w.items.filter(x=>!/^(Due|Assignments|Lecture|In-class|Figma)$/.test(x.label)).forEach(x=>rows.push([esc(x.label),md(x.text)]));
-   if(hand.length)rows.push([hand.length>1?"Assignments":"Assignment",hand.map(nxt).join("<br>")]);
-   return rows.map(([k,v])=>`<div class="row"><span class="k lbl">${k}</span><div>${v}</div></div>`).join("")}
-  w.items.filter(x=>!/^(Due|Assignments|In-class|Figma|Lecture)$/i.test(x.label)).forEach(x=>rows.push([esc(x.label),md(x.text)]));
-  if(out)rows.push(out);
-  let h=lk+`<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
-  return pv?h.replace(/<a /g,'<a tabindex="-1" '):h};
+  const lk=w.noClass?"":L1?`<a class="ghost" href="${esc(L1)}" target="_blank" rel="noopener">Open lecture in Figma${EXT}</a><br>`:`<span class="lect off">Lecture link goes up before class</span>`;
+  const item=l=>w.items.find(x=>x.label===l),lec=item("Lecture"),inc=item("In-class");
+  if(lk||lec)rows.push(["Lecture",lk+(lec?md(lec.text):"")]);
+  if(inc)rows.push(["In-class",md(inc.text)]);
+  w.items.filter(x=>!/^(Due|Assignments|Lecture|In-class|Figma)$/.test(x.label)).forEach(x=>rows.push([esc(x.label),md(x.text)]));
+  if(hand.length)rows.push([hand.length>1?"Assignments":"Assignment",hand.map(nxt).join("<br>")]);
+  return rows.map(([k,v])=>`<div class="row"><span class="k lbl">${k}</span><div>${v}</div></div>`).join("")};
 
- // hover preview, shared by both lists: the first row fades and rises, later rows swap with a quick plain fade
- const canHover=matchMedia("(hover:hover) and (pointer:fine)");
- const ms=(el,v)=>parseFloat(getComputedStyle(el).getPropertyValue(v))||0;
- const previews=(list,isOpen)=>{let hov=null,cool;
-  // keep the last rows' previews from running far past the list into the next section
-  const place=li=>{const pv=li.querySelector(".pv");pv.style.top="";const room=list.getBoundingClientRect().bottom+64-pv.getBoundingClientRect().bottom;if(room<0)pv.style.top=(pv.offsetTop+room)+"px"};
-  // the card opens a little right of the cursor and stays put, so the pointer can still reach its links; it never passes the site's right margin
-  const at=(li,x)=>{const pv=li.querySelector(".pv");if(!pv||x==null)return;const box=list.getBoundingClientRect(),host=pv.offsetParent;if(!host)return;
-   const left=Math.max(box.left,Math.min(x+24,box.right-pv.offsetWidth));pv.style.right="auto";pv.style.left=(left-host.getBoundingClientRect().left)+"px"};
-  const hover=(li,x)=>{if(!canHover.matches)return;
-   if(li&&hov&&li!==hov)list.classList.add("warm");
-   if(hov&&hov!==li)hov.classList.remove("hov");
-   hov=li;const show=li&&!isOpen(li);
-   if(li){place(li);at(li,x);li.classList.toggle("hov",show)}
-   list.classList.toggle("pv-on",!!show)};
-  list.addEventListener("mouseover",e=>{const li=e.target.closest(".lr");if(li&&li!==hov){clearTimeout(cool);hover(li,e.clientX)}});
-  list.addEventListener("mouseleave",()=>{if(!hov)return;hov.classList.remove("hov");hov=null;list.classList.remove("pv-on");
-   clearTimeout(cool);cool=setTimeout(()=>list.classList.remove("warm"),ms(list,"--out")*ms(list,"--slow")+40)});
-  return hover};
+ // the hover card: the week's key visual, then Due and Next assignment(s); a week with neither shows its Do line, no label.
+ // Plain text only, since the card follows the cursor and can't be clicked.
+ const plain=t=>esc(cap(String(t??"").replace(/\*\*?(.+?)\*\*?/g,"$1").replace(/<([\w.+-]+@[\w.-]+)>/g,"$1")));
+ const kv=w=>{const u=L.keyVisuals&&L.keyVisuals[w.date];return typeof u==="string"&&/^(https:\/\/[^\s"'<>]+|(?!.*\.\.)[\w\/.-]+\.(webp|avif|png|jpe?g))$/i.test(u)?`<img src="${esc(u)}" alt="" decoding="async">`:""};
+ const cardHtml=w=>{const due=dueOn(w.date),hand=outOn(w.date),blk=[],add=(k,v)=>blk.push(`<div class="blk">${k?`<span class="lbl">${k}</span>`:""}<p>${v}</p></div>`);
+  if(due.length)add("Due",due.map(a=>esc(a.title)).join("<br>"));
+  else{const d=w.items.find(x=>x.label==="Due");if(d)add("Due",plain(d.text))}
+  if(hand.length)add(hand.length>1?"Next assignments":"Next assignment",hand.map(a=>`${esc(a.title)}<span class="dd">, due ${short(a.due)}</span>`).join("<br>"));
+  if(!blk.length){const d=w.items.find(x=>/^Do\b/.test(x.label));if(d)add("",plain(d.text))}
+  return `<div class="kv">${kv(w)}</div>${blk.join("")}`};
+ const canHover=matchMedia("(hover:hover) and (pointer:fine)"),calm=matchMedia("(prefers-reduced-motion: reduce)");
+ const weekCard=(list,isOpen)=>{
+  const card=document.createElement("div");card.className="wcard";card.setAttribute("aria-hidden","true");document.body.appendChild(card);
+  const GAP=24,EDGE=16,LAG=45; // LAG: ms for the card to close most of the gap to the cursor, about a tenth of a second to settle
+  let hov=null,mx=0,my=0,x=0,y=0,raf=0,last=0,fresh=true;
+  const goal=()=>{const w=card.offsetWidth,h=card.offsetHeight,W=innerWidth,H=innerHeight;
+   let gx=mx+GAP;if(gx+w>W-EDGE)gx=mx-GAP-w;gx=Math.max(EDGE,gx);
+   const gy=Math.max(EDGE,Math.min(my,H-h-EDGE));return[gx,gy]};
+  const tick=now=>{raf=0;const[gx,gy]=goal(),dt=last?now-last:16;last=now;
+   const k=fresh||calm.matches?1:1-Math.exp(-dt/LAG);fresh=false;x+=(gx-x)*k;y+=(gy-y)*k;
+   card.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+   if(Math.abs(gx-x)>.3||Math.abs(gy-y)>.3)raf=requestAnimationFrame(tick);else last=0};
+  const move=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  const hide=()=>{card.classList.remove("on");fresh=true;hov=null};
+  const hover=(li,ev)=>{if(!canHover.matches)return;if(ev){mx=ev.clientX;my=ev.clientY}
+   if(!li||isOpen(li)){hide();return}
+   if(li!==hov){card.innerHTML=cardHtml(W[+li.dataset.i]);hov=li}
+   if(!card.classList.contains("on")){fresh=true;card.classList.add("on")}
+   move()};
+  list.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;hover(e.target.closest(".lr"),e)});
+  list.addEventListener("mouseleave",hide);
+  // the page moving under a still cursor brings a different week under it
+  addEventListener("scroll",()=>{if(!hov)return;const el=document.elementFromPoint(mx,my),li=el&&list.contains(el)?el.closest(".lr"):null;hover(li)},{passive:true});
+  return li=>hover(li)};
 
  // week list
  let html="",ph=0;
@@ -421,14 +424,14 @@ function render(C,L){
   html+=`<li class="wk lr${w.noClass?" off":""}${i===cur?" cur":""}" data-i="${i}" id="${w.week?"week-"+w.week:"off-"+w.date}">
    <div class="lc"><span class="when">${short(w.date)}</span></div>
    <button class="nm" aria-expanded="false">${esc(w.noClass?"No class: "+w.theme.replace(/, no class$/i,""):w.theme)}</button>
-   <div class="rc" aria-hidden="true"><span class="bl">&#8203;</span><div class="pv">${detail(w,true)}</div></div>
+   <div class="rc" aria-hidden="true"><span class="bl">&#8203;</span></div>
    <div class="more"><div class="mi">${detail(w)}</div></div></li>`});
  if(ph)html+=`</ol></li>`;
  $("wl").innerHTML=html;
  const items=[...document.querySelectorAll(".wk")];
  let pinned=cur;
  const show=i=>items.forEach(el=>el.classList.toggle("on",+el.dataset.i===i));
- const hoverW=previews($("wl"),li=>li.classList.contains("sel"));
+ const hoverW=weekCard($("wl"),li=>li.classList.contains("sel"));
  items.forEach(el=>{const i=+el.dataset.i,b=el.querySelector(".nm");
   el.addEventListener("mouseenter",()=>show(i));
   b.addEventListener("focus",()=>show(i));
