@@ -75,9 +75,9 @@ section{padding-block:96px 0}
 .wk.sel .more{display:block;padding:12px 0 32px}
 .panel{position:sticky;top:24px;align-self:start;font-size:14px;line-height:1.45}
 .panel h3{font-size:22px;font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:10px 0 16px}
-.panel dl,.more dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px}
-.panel dt,.more dt{color:var(--soft)}
-.panel dd,.more dd{margin:0}
+.panel dl,.more dl,.pv dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px}
+.panel dt,.more dt,.pv dt{color:var(--soft)}
+.panel dd,.more dd,.pv dd{margin:0}
 .lect{display:inline-block;margin:0 0 18px;font-weight:500}
 .lect.off{color:var(--soft);font-weight:400}
 
@@ -92,6 +92,10 @@ section{padding-block:96px 0}
  opacity:0;transform:translateY(var(--rise));pointer-events:none;
  transition:opacity calc(var(--out)*var(--slow)) ease-out,transform calc(var(--out)*var(--slow)) ease-out}
 .pv p{margin:0}
+/* a week previews its whole plan, as the old side panel did */
+.wk .pv{width:min(340px,28vw);font-size:14px}
+.wk .pv .lect{margin-bottom:12px}
+.wk .pv a{color:inherit;text-decoration:none}
 .pv .pvm{margin-top:8px;font-size:14px;line-height:20px;color:var(--soft)}
 .lr.hov .pv{opacity:1;transform:none;transition:opacity calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow)),transform calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow))}
 .pl.warm .pv{transform:none;transition:opacity calc(var(--swap)*var(--slow)) linear}
@@ -304,15 +308,6 @@ function render(C,L){
   return (w.noClass?"":L1?ext(L1,"Open the lecture in Figma","lect"):`<span class="lect off">Lecture link goes up before class</span>`)+
    `<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`};
 
- // short preview for a week: the lecture's first idea (or what to do), then what's due and handed out
- const brief=w=>{const lec=w.items.find(x=>x.label==="Lecture")||w.items.find(x=>/^Do/.test(x.label))||w.items.find(x=>x.label==="In class");
-  let head=lec?cap(lec.text.split(/;\s|\.\s/)[0].replace(/\.$/,"")):"";
-  if(head.length>110)head=head.slice(0,head.lastIndexOf(" ",104)).replace(/[,(]+$/,"")+"…";
-  const due=dueOn(w.date),hand=outOn(w.date),m=[];
-  if(due.length)m.push("Due: "+due.map(a=>"Assignment "+a.n).join(", "));
-  if(hand.length)m.push("Handed out: "+hand.map(a=>"Assignment "+a.n).join(", "));
-  return `<p>${esc(head)}</p>${m.length?`<p class="pvm">${m.map(esc).join("<br>")}</p>`:""}`};
-
  // hover preview, shared by both lists: the first row fades and rises, later rows swap with a quick plain fade
  const canHover=matchMedia("(hover:hover) and (pointer:fine)");
  const ms=(el,v)=>parseFloat(getComputedStyle(el).getPropertyValue(v))||0;
@@ -335,7 +330,7 @@ function render(C,L){
  W.forEach((w,i)=>{
   if(w.phase&&w.phase!==ph){ph=w.phase;const p=C.phases.find(x=>x.n===ph);html+=`<li class="ph"><h2 class="hm">Phase ${ph}, ${esc(p.name)}</h2></li>`}
   html+=`<li class="wk lr${w.noClass?" off":""}${i===cur?" cur":""}" data-i="${i}" id="${w.week?"week-"+w.week:"off-"+w.date}">
-   <div class="lc"><span class="when">${short(w.date)}</span><div class="pv" aria-hidden="true">${brief(w)}</div></div>
+   <div class="lc"><span class="when">${short(w.date)}</span><div class="pv" aria-hidden="true">${detail(w)}</div></div>
    <button class="nm" aria-expanded="false">${esc(w.noClass?"No class: "+w.theme.replace(/, no class$/i,""):w.theme)}</button>
    <div class="more">${detail(w)}</div></li>`});
  $("wl").innerHTML=html;
