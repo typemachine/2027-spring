@@ -101,7 +101,8 @@ section{padding-block:96px 0}
  transition:opacity calc(var(--out)*var(--slow)) ease-out,transform calc(var(--out)*var(--slow)) ease-out}
 .pv p{margin:0}
 /* a week previews its whole plan, as the old side panel did */
-.wk .pv{left:-12px;right:0;top:-32px;width:auto;font-size:14px;padding:32px;background:var(--card);border-radius:4px;z-index:2}
+/* the card floats over everything, the locked phase name included, and widens leftward over the titles */
+.wk .pv{left:auto;right:0;top:-32px;width:min(560px,46vw);font-size:14px;padding:32px;background:var(--card);border-radius:4px;z-index:5}
 .wk.hov .pv{pointer-events:auto}
 .wk .pv a:hover{text-decoration:underline;text-underline-offset:.2em}
 .wk .pv .lect{margin-bottom:12px}
@@ -213,7 +214,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <body>
 <header class="g">
  <a class="mark" href="#">ART 383</a>
- <nav class="top caps" aria-label="Sections"><a href="#schedule">Schedule,</a> <a href="#assignments">Assignments,</a> <a href="#grading">Grading</a></nav>
+ <nav class="top caps" aria-label="Sections"><a href="#curriculum">Curriculum,</a> <a href="#assignments">Assignments,</a> <a href="#grading">Grading</a></nav>
  <a class="pill" id="pill" href="mailto:drabandt@csp.edu"><span id="pilltext">drabandt@csp.edu</span> <i></i></a>
 </header>
 
@@ -227,7 +228,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <main>
-<section id="schedule" class="g">
+<section id="curriculum" class="g">
  <div class="head"><h2>Class curriculum</h2></div>
  <div class="weeks">
   <ol class="wl pl" id="wl"></ol>
@@ -252,7 +253,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer class="g">
- <div><span class="lbl">Navigation</span><ul class="fnav"><li><a href="#">Top</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#assignments">Assignments</a></li><li><a href="#grading">Grading</a></li></ul></div>
+ <div><span class="lbl">Navigation</span><ul class="fnav"><li><a href="#">Top</a></li><li><a href="#curriculum">Curriculum</a></li><li><a href="#assignments">Assignments</a></li><li><a href="#grading">Grading</a></li></ul></div>
  <div class="finfo">
   <div><span class="lbl">Info</span><p id="contact"></p></div>
   <div><span class="lbl">Note</span><p>The syllabus in MyCourses is the official record if anything here differs.</p></div>
