@@ -68,12 +68,16 @@ def numbered(body, after):
     return out
 
 
+# the plan's labels, renamed to the site's wording (tools/wording.json bans the old ones)
+LABELS = {"Handed out": "Assignments", "In class": "In-class"}
+
+
 def bullets(body):
     out = []
     for ln in body:
         m = re.match(r"- \*\*(.+?):\*\*\s*(.*)", ln.strip())
         if m:
-            out.append({"label": m.group(1), "text": m.group(2)})
+            out.append({"label": LABELS.get(m.group(1), m.group(1)), "text": m.group(2)})
     return out
 
 

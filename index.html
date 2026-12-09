@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0c" media="(prefers-color-scheme: dark)">
 <title>ART 383 Spring 2027</title>
 <meta name="description" content="ART 383 UX Design I at Concordia University, Spring 2027: schedule, lectures, assignments and grading.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,14 +15,30 @@
    From OH: right-aligned labels beside big names, inactive names gray, a detail panel on the right,
    parenthetical section labels, an indented statement, ruled tables. From LEOLEO: the oversized
    regular-weight list. OH sets PP Neue Montreal; Host Grotesk is the closest free face.
-   One grotesk, near-black on off-white, no colour. */
-:root{color-scheme:light;--bg:#fcfcfc;--ink:#080807;--mute:#90908c;--soft:#62625e;--rule:#dcddde;--accent:#c8361b;--eyebrow:#73736f;--card:#f1f1ef;--measure:600px;
+   One grotesk, near-black on off-white (light grey on near-black in dark mode), red only for links. */
+:root{--measure:600px;
  /* type scale: every size on the page is one of these steps */
  --t-label:12px;--t-small:14px;--t-body:16px;--t-sub:clamp(22px,2.2vw,30px);--t-h3:clamp(30px,3.4vw,48px);--t-list:clamp(30px,4.2vw,64px);--t-closer:clamp(34px,5.6vw,86px);--t-h2:clamp(40px,7.4vw,112px)}
+/* colour: one warm grey family (hue 106.6) plus the red link accent, in oklch.
+   Contrast on the page ground: ink 19:1, soft 5.9:1, eyebrow 4.6:1, mute 3.1:1 (only the big titles), accent 5.1:1.
+   Dark mode mirrors the greys and re-picks the red for the dark ground at the same hue: ink 16.7:1, soft 7.2:1, eyebrow 5.3:1, mute 3.2:1, accent 6.4:1. */
+:root{color-scheme:light;
+ --bg:oklch(0.991 0.002 106.6);--card:oklch(0.958 0.003 106.6);--rule:oklch(0.897 0.004 106.6);
+ --mute:oklch(0.652 0.006 106.6);--eyebrow:oklch(0.554 0.006 106.6);--soft:oklch(0.495 0.006 106.6);--ink:oklch(0.134 0.003 106.6);
+ --accent:oklch(0.553 0.187 32.6);--select:oklch(0.553 0.187 32.6 / .16)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+ --bg:oklch(0.165 0.004 106.6);--card:oklch(0.215 0.004 106.6);--rule:oklch(0.29 0.005 106.6);
+ --mute:oklch(0.5 0.006 106.6);--eyebrow:oklch(0.62 0.006 106.6);--soft:oklch(0.7 0.006 106.6);--ink:oklch(0.95 0.004 106.6);
+ --accent:oklch(0.69 0.185 32.6);--select:oklch(0.69 0.185 32.6 / .3)}}
+:root[data-theme="dark"]{color-scheme:dark;
+ --bg:oklch(0.165 0.004 106.6);--card:oklch(0.215 0.004 106.6);--rule:oklch(0.29 0.005 106.6);
+ --mute:oklch(0.5 0.006 106.6);--eyebrow:oklch(0.62 0.006 106.6);--soft:oklch(0.7 0.006 106.6);--ink:oklch(0.95 0.004 106.6);
+ --accent:oklch(0.69 0.185 32.6);--select:oklch(0.69 0.185 32.6 / .3)}
+::selection{background:var(--select)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Host Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none}
-a{color:var(--accent);text-decoration-thickness:.09em;text-underline-offset:.2em;text-decoration-skip-ink:auto;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color .15s ease-out}
+a{color:var(--accent);text-decoration-thickness:.09em;text-underline-offset:.2em;text-decoration-skip-ink:auto;text-decoration-color:color-mix(in oklch,currentColor 35%,transparent);transition:text-decoration-color .15s ease-out}
 h1,h2,h3{text-wrap:balance}
 p,li,dd{text-wrap:pretty}
 p{margin:0 0 .8em}
@@ -122,7 +140,7 @@ section{padding-block:96px 0}
 .pl.warm .lr.hov .pv{transition:opacity calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow)),transform calc(var(--dur)*var(--slow)) var(--ease) calc(var(--delay)*var(--slow))}
 /* the preview takes the date's place, its first line on the title's baseline */
 .as button{font-size:var(--t-list);font-weight:500;letter-spacing:-.045em;line-height:1.04;padding:2px 0;transition:color .15s ease-out}
-.as button sup{font-size:.28em;letter-spacing:0;vertical-align:top;position:relative;top:.5em;margin-right:.4em;font-weight:500}
+.as button sup{font-size:max(var(--t-label),.28em);font-variant-numeric:tabular-nums;letter-spacing:0;vertical-align:top;position:relative;top:.5em;margin-right:.4em;font-weight:500}
 .sheet{grid-column:1/-1;display:grid;grid-template-rows:0fr;visibility:hidden}
 .as.open .sheet{grid-template-rows:1fr;visibility:visible}
 .si{min-height:0;overflow:hidden}
@@ -184,6 +202,7 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
  .about{margin:12vh 0;grid-template-columns:minmax(0,1fr)}
  .statement{grid-column:1}
  .wk,.as{gap:0}
+ .wk .nm,.as button,.mark,.hm{letter-spacing:-.03em}
  .wk .when,.as .when,.row>.k{justify-self:start;text-align:left;padding-top:14px}
  .lr .lc{justify-self:start;text-align:left}
  .pv,.wk .rc{display:none}
@@ -334,20 +353,20 @@ function render(C,L){
  // pv: the hover preview, which shows what's due and what's next, and leaves the lecture notes to the click-open view
  const detail=(w,pv)=>{const L1=lect(w),due=dueOn(w.date),hand=outOn(w.date);
   const rows=[],asg=a=>`<a href="#a${a.n}">${esc(a.title)}</a>`,
-   // handed-out assignments carry their due date after the name
+   // each assignment given out that week carries its due date after the name
    nxt=a=>asg(a)+`<span class="dd">, due ${short(a.due)}</span>`;
   if(due.length)rows.push(["Due",due.map(asg).join("<br>")]);
   else{const d=w.items.find(x=>x.label==="Due");if(d)rows.push(["Due",md(d.text)])}
   const out=hand.length?[hand.length>1?"Next assignments":"Next assignment",hand.map(nxt).join("<br>")]:null;
   const lk=w.noClass?"":L1?ext(L1,"Open the lecture in Figma","lect"):`<span class="lect off">Lecture link goes up before class</span>`;
   // the click-open view: the assignment sheet's ruled rows, in the order Due, Lecture (link on top), In-class, anything else, Assignments; no Figma row
-  if(!pv){const item=l=>w.items.find(x=>x.label===l),lec=item("Lecture"),inc=item("In class");
+  if(!pv){const item=l=>w.items.find(x=>x.label===l),lec=item("Lecture"),inc=item("In-class");
    if(lk||lec)rows.push(["Lecture",lk+(lec?md(lec.text):"")]);
    if(inc)rows.push(["In-class",md(inc.text)]);
-   w.items.filter(x=>!/^(Due|Handed out|Lecture|In class|Figma)$/.test(x.label)).forEach(x=>rows.push([esc(x.label),md(x.text)]));
+   w.items.filter(x=>!/^(Due|Assignments|Lecture|In-class|Figma)$/.test(x.label)).forEach(x=>rows.push([esc(x.label),md(x.text)]));
    if(hand.length)rows.push([hand.length>1?"Assignments":"Assignment",hand.map(nxt).join("<br>")]);
    return rows.map(([k,v])=>`<div class="row"><span class="k lbl">${k}</span><div>${v}</div></div>`).join("")}
-  w.items.filter(x=>!/^(Due|Handed out|In class|Figma|Lecture)$/i.test(x.label)).forEach(x=>rows.push([esc(x.label),md(x.text)]));
+  w.items.filter(x=>!/^(Due|Assignments|In-class|Figma|Lecture)$/i.test(x.label)).forEach(x=>rows.push([esc(x.label),md(x.text)]));
   if(out)rows.push(out);
   let h=lk+`<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
   return pv?h.replace(/<a /g,'<a tabindex="-1" '):h};
@@ -401,7 +420,7 @@ function render(C,L){
   <div class="lc"><span class="when">Due ${short(a.due)}</span></div>
   <button aria-expanded="false"><sup>${a.n}</sup>${esc(a.title)}</button>
   <div class="sheet"><div class="si">
-   ${[["Purpose",md(a.purpose)],["Due",`${esc(dueTxt(a))}. Handed out ${esc(out[a.n]||"")}.`],["Weight",esc(a.weight)],
+   ${[["Purpose",md(a.purpose)],["Due",`${esc(dueTxt(a))}. Assigned ${esc(out[a.n]||"")}.`],["Weight",esc(a.weight)],
      ["What you make",md(a.make)+(a.starter?`<p style="margin-top:.8em"><strong>Starter list:</strong> ${md(a.starter)}</p>`:"")],
      ["Steps",`<ol>${a.steps.map(s=>`<li>${md(s)}</li>`).join("")}</ol>`],
      ["Turn in",frames(a.turnIn)+`<p class="note" style="margin-top:.6em">Slide counts are for reference, not a strict requirement.</p>`],

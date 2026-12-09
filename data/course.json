@@ -500,7 +500,7 @@
      "text": "the semester in one line (one idea becomes a brand, an app, a web page and social posts); how product design differs from brand work; finding problems worth solving; writing interview questions that don't lead."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "start your list of daily frustrations. In pairs, draft and check your Assignment 2 interview questions."
     },
     {
@@ -508,7 +508,7 @@
      "text": "set up your account, learn the interface, frames and shapes."
     },
     {
-     "label": "Handed out",
+     "label": "Assignments",
      "text": "Assignments 1 and 2."
     },
     {
@@ -546,7 +546,7 @@
      "text": "turning interview notes into findings; how to evaluate competitors; the gap between what people say and what they do; slide design basics: hierarchy, white space and one idea per slide."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "in small groups, share three things you heard. Search the app stores, Mobbin and Product Hunt for competitors and start your comparison."
     },
     {
@@ -571,7 +571,7 @@
      "text": "building personas from what people actually told you; needs maps; writing a value proposition; ways to structure a pitch, such as Guy Kawasaki's 10/20/30 rule, Sequoia's pitch deck outline and the Y Combinator seed deck. Your pitch deck also becomes the opening of your final presentation in Assignment 14, so build it to last."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "sort your interview notes in Figma into goals, frustrations and habits. Draft one persona and your value proposition."
     },
     {
@@ -579,7 +579,7 @@
      "text": "styles and color basics."
     },
     {
-     "label": "Handed out",
+     "label": "Assignments",
      "text": "Assignments 3 and 4."
     },
     {
@@ -600,7 +600,7 @@
      "text": "what good personas look like, with examples of how product teams design and lay them out; what makes good type composition, from scale and contrast to spacing and alignment; a few well-known startup pitch decks, such as Airbnb's first deck, and what makes them easy to follow."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "share your personas and needs map in groups of three. Then rehearse your pitch with a partner, timed at three minutes, and trade feedback."
     },
     {
@@ -625,7 +625,7 @@
      "text": "taste as a set of choices, including what you leave out; naming an app; brand personality; what a UI mood board holds. Tonight the lecture comes after the pitches."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "three-minute pitches, two minutes of feedback each. After tonight your concept is locked. Then a naming sprint and logo sketches on paper."
     },
     {
@@ -633,7 +633,7 @@
      "text": "image fills, cropping and the pen tool."
     },
     {
-     "label": "Handed out",
+     "label": "Assignments",
      "text": "Assignment 5."
     },
     {
@@ -658,7 +658,7 @@
      "text": "typography, from anatomy (x-height, ascenders and descenders, counters) to classification (serif, sans serif, monospace), weight and width, line height, line length, tracking and pairing; type scales; color and contrast; grids and spacing scales; naming things so a system stays usable in Figma."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "first taste critique (everyone brings two or three interfaces). Mood board pin-up critique: we pin the printed boards on the wall and walk the room. Start your styles and variables."
     },
     {
@@ -666,7 +666,7 @@
      "text": "text styles, color variables and layout grids."
     },
     {
-     "label": "Handed out",
+     "label": "Assignments",
      "text": "Assignment 6."
     },
     {
@@ -687,7 +687,7 @@
      "text": "information architecture; sitemaps and user flows; visual hierarchy, or deciding what people see first on each screen; why we sketch on paper before Figma."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "taste critique. Design system critique. Build your sitemap in FigJam and sketch your core flow."
     },
     {
@@ -695,7 +695,7 @@
      "text": "FigJam for sitemaps and flows."
     },
     {
-     "label": "Handed out",
+     "label": "Assignments",
      "text": "Assignment 7."
     },
     {
@@ -733,7 +733,7 @@
      "text": "from sketch to mid-fi; trying three or four options before you commit; when and how to make a component and slots."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "taste critique. Quick critique of your Assignment 7 sitemap and core flow. Build your mid-fi screens."
     },
     {
@@ -741,7 +741,7 @@
      "text": "auto layout, slots and components."
     },
     {
-     "label": "Handed out",
+     "label": "Assignments",
      "text": "Assignment 8."
     },
     {
@@ -762,7 +762,7 @@
      "text": "applying a system to screens; icons and labels; designing states (empty, loading, error)."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "taste critique. Mid-fi critique of the version you picked. Start hi-fi."
     },
     {
@@ -770,7 +770,7 @@
      "text": "variants and instance swaps."
     },
     {
-     "label": "Handed out",
+     "label": "Assignments",
      "text": "Assignment 9."
     },
     {
@@ -804,7 +804,7 @@
      "text": "critiquing a screen for alignment, spacing and hierarchy; showing your reasoning with before and after; calm interfaces."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "taste critique. Full hi-fi critique as a class. Start refining."
     },
     {
@@ -812,7 +812,7 @@
      "text": "checking spacing and organizing your file."
     },
     {
-     "label": "Handed out",
+     "label": "Assignments",
      "text": "Assignment 10."
     },
     {
@@ -833,7 +833,7 @@
      "text": "prototyping a core flow; motion that helps people understand; what to observe when you run a usability test."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "taste critique. Build your prototype. Practice a test round with a classmate."
     },
     {
@@ -841,7 +841,7 @@
      "text": "prototype connections, smart animate and interactive components."
     },
     {
-     "label": "Handed out",
+     "label": "Assignments",
      "text": "Assignment 11."
     },
     {
@@ -862,7 +862,7 @@
      "text": "what makes a great marketing page; responsive layouts; writing short copy."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "taste critique. Each student shares one test finding and the fix. Outline and start your web page."
     },
     {
@@ -870,7 +870,7 @@
      "text": "responsive frames and constraints."
     },
     {
-     "label": "Handed out",
+     "label": "Assignments",
      "text": "Assignments 12 and 14."
     },
     {
@@ -891,7 +891,7 @@
      "text": "showing up as a brand on social; art direction and photography for social posts; export sizes; ways to structure a portfolio case study, since there's more than one good way."
     },
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "taste critique. Web page critique. Build social posts. Quick check of your final presentation outline."
     },
     {
@@ -899,7 +899,7 @@
      "text": "exporting assets at the right sizes."
     },
     {
-     "label": "Handed out",
+     "label": "Assignments",
      "text": "Assignment 13."
     },
     {
@@ -916,7 +916,7 @@
    "noClass": false,
    "items": [
     {
-     "label": "In class",
+     "label": "In-class",
      "text": "eight-minute presentations, with questions after each."
     },
     {

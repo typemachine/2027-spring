@@ -1,0 +1,21 @@
+{
+  "_about": "Words that must never appear on the class page. Each pattern is a case-insensitive regular expression, with the wording to use instead. tools/check_wording.py reads this file; add to it whenever a term is retired.",
+  "banned": [
+    {
+      "pattern": "\\bhand(ed|ing)?[ -]?outs?\\b",
+      "use": "assignment (or \"assigned\" for the date it's given)"
+    },
+    {
+      "pattern": "\\bFigma template\\b|\\bfigmaTemplate\\b",
+      "use": "Figma slides"
+    },
+    {
+      "pattern": "\\\"In class\\\"",
+      "use": "In-class"
+    },
+    {
+      "pattern": "\\bbriefs?\\b",
+      "use": "assignment"
+    }
+  ]
+}

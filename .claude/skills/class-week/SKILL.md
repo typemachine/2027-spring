@@ -42,7 +42,11 @@ Ask only for what's missing:
 4. **Mirror it in Notion.** Add the same link to that week's row in the
    Concordia: Class Calendar database (Year 2027), so /asst and /prep see it.
 5. **Check the page.** `python3 -c "import json;[json.load(open(f)) for f in ('data/course.json','data/links.json')]"`
-   must pass. Open `index.html` through a local server and look at that week.
+   must pass, and so must `python3 tools/check_wording.py`, which fails on
+   retired wording listed in `tools/wording.json`, such as calling
+   assignments anything but "assignment". Fix the words, never the list, unless Tim
+   retires or allows a term. Open `index.html` through a local server and look
+   at that week.
 6. **Show Tim, then publish.** Tell him in two or three lines what changed
    (weeks, links, any course.json changes). The repo is public and Pages serves
    `main`, so a push is publishing: commit and push to `main` only after his
@@ -54,6 +58,7 @@ Ask only for what's missing:
 - Student-facing words follow `AGENTS.md` in the project folder: due dates are
   6 PM on a class Monday, work is turned in by email to drabandt@csp.edu, one
   frame is 1920 x 1080, and no "AI:" lines.
-- MyCourses and the syllabus stay the official record; the page's footer says so.
+- MyCourses and the syllabus stay the official record.
+- When Tim retires a word, add it to `tools/wording.json` in the same change.
 - Don't change `index.html`'s design in a weekly run. Design changes are their
   own ask.
