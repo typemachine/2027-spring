@@ -25,7 +25,9 @@
 :root{color-scheme:light;
  --bg:oklch(0.991 0.002 106.6);--card:oklch(0.958 0.003 106.6);--rule:oklch(0.897 0.004 106.6);
  --mute:oklch(0.652 0.006 106.6);--eyebrow:oklch(0.554 0.006 106.6);--soft:oklch(0.495 0.006 106.6);--ink:oklch(0.134 0.003 106.6);
- --accent:oklch(0.553 0.187 32.6);--select:oklch(0.553 0.187 32.6 / .16)}
+ --accent:oklch(0.553 0.187 32.6);--select:oklch(0.553 0.187 32.6 / .16);
+ /* the header's glass: how much page colour tints it, the blur, the colour boost behind it, and the hairline under it */
+ --glass-tint:72%;--glass-blur:16px;--glass-sat:1.4;--glass-line:60%}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
  --bg:oklch(0.165 0.004 106.6);--card:oklch(0.215 0.004 106.6);--rule:oklch(0.29 0.005 106.6);
  --mute:oklch(0.5 0.006 106.6);--eyebrow:oklch(0.62 0.006 106.6);--soft:oklch(0.7 0.006 106.6);--ink:oklch(0.95 0.004 106.6);
@@ -52,7 +54,14 @@ nav.top.caps{color:var(--ink)}
 
 /* header */
 /* the header locks to the top with nothing behind it */
-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:24px;padding-block:24px;position:sticky;top:0;z-index:6}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:24px;padding-block:24px;position:sticky;top:0;z-index:6;isolation:isolate}
+/* glass behind the header, faded in once the page scrolls, so the giant letters stay clear at the top */
+header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .2s ease-out;
+ background:color-mix(in oklch,var(--bg) var(--glass-tint),transparent);
+ -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+ box-shadow:0 1px 0 color-mix(in oklch,var(--rule) var(--glass-line),transparent)}
+header.glass::before{opacity:1}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header::before{background:var(--bg)}}
 .mark{font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none}
 /* section and phase headings match the ART 383 wordmark */
 .hm{margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1}
@@ -449,7 +458,10 @@ function render(C,L){
  // locked header: its height sets where phase names lock and where links scroll to; phones don't lock it
  {const hd=document.querySelector("header"),root=document.documentElement;
   const size=()=>{const on=getComputedStyle(hd).position==="sticky";root.style.setProperty("--hdr",on?hd.offsetHeight+"px":"0px")};
-  addEventListener("resize",size);new ResizeObserver(size).observe(hd);size()}
+  addEventListener("resize",size);new ResizeObserver(size).observe(hd);size();
+  // glass only once the page has moved and only while the header is locked
+  const glass=()=>hd.classList.toggle("glass",scrollY>8&&getComputedStyle(hd).position==="sticky");
+  addEventListener("scroll",glass,{passive:true});addEventListener("resize",glass);glass()}
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add("live")));
 }
 }
