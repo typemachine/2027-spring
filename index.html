@@ -94,8 +94,8 @@ section{padding-block:96px 0}
 .as{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;align-items:baseline}
 .lr .lc{position:relative;justify-self:end;text-align:right}
 .as .when{font-size:14px;color:var(--soft);white-space:nowrap;transition:opacity calc(var(--out)*var(--slow)) ease-out}
-/* hover preview: tuned with the slider panel in the preview build */
-.pl{--rise:6px;--dur:180ms;--ease:cubic-bezier(.23,1,.32,1);--swap:80ms;--out:120ms;--delay:0ms;--slow:1}
+/* hover preview: Tim's values from the tuning panel, Dec 8 (style rise) */
+.pl{--rise:24px;--dur:580ms;--ease:cubic-bezier(.33,1,.68,1);--swap:40ms;--out:250ms;--delay:30ms;--slow:1}
 .pv{position:absolute;right:0;top:0;width:min(26ch,30vw);text-align:left;font-size:15px;line-height:21px;
  opacity:0;transform:translateY(var(--rise));pointer-events:none;
  transition:opacity calc(var(--out)*var(--slow)) ease-out,transform calc(var(--out)*var(--slow)) ease-out}
@@ -116,8 +116,8 @@ section{padding-block:96px 0}
 .sheet{grid-column:1/-1;display:none;padding:22px 0 56px}
 .as.open .sheet{display:block}
 /* opening a sheet or a week: the same fade and rise as the hover preview; never on page load */
-@keyframes rise{from{opacity:0;transform:translateY(var(--rise,6px))}}
-.live .as.open .sheet,.live .wk.sel .more{animation:rise var(--dur,180ms) var(--ease,cubic-bezier(.23,1,.32,1)) both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.live .as.open .sheet,.live .wk.sel .more{animation:rise 180ms cubic-bezier(.23,1,.32,1) both}
 
 /* ruled rows, after the OH awards table */
 .rows{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px}
