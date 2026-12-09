@@ -92,6 +92,7 @@ section{padding-block:96px 0}
 .pv dd{margin:0}
 .lect{display:inline-block;margin:0 0 18px;font-weight:500}
 .lect.off{color:var(--soft);font-weight:400}
+.dd{color:var(--soft)}
 
 /* assignment list, after LEOLEO */
 .al{list-style:none;margin:0;padding:0}
@@ -324,17 +325,19 @@ function render(C,L){
  // detail for one week
  // pv: the hover preview, which shows what's due and what's next, and leaves the lecture notes to the click-open view
  const detail=(w,pv)=>{const L1=lect(w),due=dueOn(w.date),hand=outOn(w.date);
-  const rows=[],asg=a=>`<a href="#a${a.n}">${esc(a.title)}</a>`;
+  const rows=[],asg=a=>`<a href="#a${a.n}">${esc(a.title)}</a>`,
+   // handed-out assignments carry their due date after the name
+   nxt=a=>asg(a)+`<span class="dd">, due ${short(a.due)}</span>`;
   if(due.length)rows.push(["Due",due.map(asg).join("<br>")]);
   else{const d=w.items.find(x=>x.label==="Due");if(d)rows.push(["Due",md(d.text)])}
-  const out=hand.length?[hand.length>1?"Next assignments":"Next assignment",hand.map(asg).join("<br>")]:null;
+  const out=hand.length?[hand.length>1?"Next assignments":"Next assignment",hand.map(nxt).join("<br>")]:null;
   const lk=w.noClass?"":L1?ext(L1,"Open the lecture in Figma","lect"):`<span class="lect off">Lecture link goes up before class</span>`;
   // the click-open view: the assignment sheet's ruled rows, in the order Due, Lecture (link on top), In-class, anything else, Assignments; no Figma row
   if(!pv){const item=l=>w.items.find(x=>x.label===l),lec=item("Lecture"),inc=item("In class");
    if(lk||lec)rows.push(["Lecture",lk+(lec?md(lec.text):"")]);
    if(inc)rows.push(["In-class",md(inc.text)]);
    w.items.filter(x=>!/^(Due|Handed out|Lecture|In class|Figma)$/.test(x.label)).forEach(x=>rows.push([esc(x.label),md(x.text)]));
-   if(hand.length)rows.push([hand.length>1?"Assignments":"Assignment",hand.map(asg).join("<br>")]);
+   if(hand.length)rows.push([hand.length>1?"Assignments":"Assignment",hand.map(nxt).join("<br>")]);
    return rows.map(([k,v])=>`<div class="row"><span class="k lbl">${k}</span><div>${v}</div></div>`).join("")}
   w.items.filter(x=>!/^(Due|Handed out|In class|Figma|Lecture)$/i.test(x.label)).forEach(x=>rows.push([esc(x.label),md(x.text)]));
   if(out)rows.push(out);
