@@ -108,7 +108,7 @@ section{padding-block:96px 0}
 .pv p{margin:0}
 /* a week previews its whole plan, as the old side panel did */
 /* the card floats over everything, the locked phase name included, and widens leftward over the titles */
-.wk .pv{left:auto;right:0;top:-32px;width:min(560px,46vw);font-size:14px;padding:32px;background:var(--card);border-radius:4px;z-index:5}
+.wk .pv{left:auto;right:0;top:-32px;width:min(360px,46vw);font-size:14px;padding:32px;background:var(--card);border-radius:4px;z-index:5}
 .wk.hov .pv{pointer-events:auto}
 .wk .pv a:hover{text-decoration:underline;text-underline-offset:.2em}
 .wk .pv .lect{margin-bottom:12px}
@@ -349,13 +349,16 @@ function render(C,L){
  const previews=(list,isOpen)=>{let hov=null,cool;
   // keep the last rows' previews from running far past the list into the next section
   const place=li=>{const pv=li.querySelector(".pv");pv.style.top="";const room=list.getBoundingClientRect().bottom+64-pv.getBoundingClientRect().bottom;if(room<0)pv.style.top=(pv.offsetTop+room)+"px"};
-  const hover=li=>{if(!canHover.matches)return;
+  // the card opens a little right of the cursor and stays put, so the pointer can still reach its links; it never passes the site's right margin
+  const at=(li,x)=>{const pv=li.querySelector(".pv");if(!pv||x==null)return;const box=list.getBoundingClientRect(),host=pv.offsetParent;if(!host)return;
+   const left=Math.max(box.left,Math.min(x+24,box.right-pv.offsetWidth));pv.style.right="auto";pv.style.left=(left-host.getBoundingClientRect().left)+"px"};
+  const hover=(li,x)=>{if(!canHover.matches)return;
    if(li&&hov&&li!==hov)list.classList.add("warm");
    if(hov&&hov!==li)hov.classList.remove("hov");
    hov=li;const show=li&&!isOpen(li);
-   if(li){place(li);li.classList.toggle("hov",show)}
+   if(li){place(li);at(li,x);li.classList.toggle("hov",show)}
    list.classList.toggle("pv-on",!!show)};
-  list.addEventListener("mouseover",e=>{const li=e.target.closest(".lr");if(li&&li!==hov){clearTimeout(cool);hover(li)}});
+  list.addEventListener("mouseover",e=>{const li=e.target.closest(".lr");if(li&&li!==hov){clearTimeout(cool);hover(li,e.clientX)}});
   list.addEventListener("mouseleave",()=>{if(!hov)return;hov.classList.remove("hov");hov=null;list.classList.remove("pv-on");
    clearTimeout(cool);cool=setTimeout(()=>list.classList.remove("warm"),ms(list,"--out")*ms(list,"--slow")+40)});
   return hover};
