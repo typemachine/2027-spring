@@ -151,8 +151,10 @@ section{padding-block:96px 0}
  font-size:var(--t-small);line-height:1.5;pointer-events:none;opacity:0;transition:opacity 120ms ease-out;will-change:transform}
 /* the hover card is light glass: mostly card colour, with the titles behind blurred through it, using the header's glass blur and colour boost */
 @supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- .wcard{background:color-mix(in oklch,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+ .wcard{background:color-mix(in oklch,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
   box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--ink) 7%,transparent)}
+ /* the image placeholder is glass too, so the effect shows across the whole card until the key visuals arrive */
+ .wcard .kv{background:color-mix(in oklch,var(--rule) 45%,transparent)}
 }
 .wcard.on{opacity:1;transition:opacity 180ms ease-out}
 .wcard .kv{aspect-ratio:1;background:color-mix(in oklch,var(--rule) 70%,var(--card));overflow:hidden}
