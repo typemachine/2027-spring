@@ -626,7 +626,7 @@ document.fonts.ready.then(()=>{try{
 // It thins out around the text so the words stay clear, and fades in from the top of the section.
 // Runs only while on screen. Reduced motion gets one still frame.
 (()=>{
-const S={density:.68,contrast:2.4,scale:120,speed:.24,warp:.7,lift:.61,topFade:.9,clear:.25,clearPad:56,ink:.9,opacity:.25,grainPx:2,fps:18};
+const S={density:.6,contrast:2.4,scale:120,speed:.055,warp:.7,lift:.61,topFade:.9,clear:.25,clearPad:56,ink:.48,opacity:.1,grainPx:2,fps:18};
 const host=document.querySelector(".foot");
 if(!host||!window.ResizeObserver||!window.IntersectionObserver)return;
 const still=matchMedia("(prefers-reduced-motion: reduce)");
