@@ -500,7 +500,8 @@ function render(C,L){
 // If anything here fails, the plain text stays visible. Reduced motion gets one still frame.
 (()=>{
 const S={warp:14,waves:1.4,speed:.08,blur:5,breathe:17,breathePeriod:11,threshold:196,swing:18,swingPeriod:13,
- cols:5,rows:3,drift:.25,blurryPct:37,blurryAmt:5,weightVar:30,swapMin:3,swapMax:8,morph:2,soft:12,grain:.09,px:2,fps:12};
+ cols:5,rows:3,drift:.25,blurryPct:37,blurryAmt:5,weightVar:30,swapMin:3,swapMax:8,morph:2,soft:12,grain:.09,px:2,fps:12,
+ push:36,pushSize:200,follow:90,attack:220,rest:1.5,release:900,pushFps:30};
 const big=document.getElementById("big"),bigt=document.getElementById("bigt");
 if(!big||!bigt||!window.ResizeObserver||!window.IntersectionObserver)return;
 const still=matchMedia("(prefers-reduced-motion: reduce)");
@@ -520,6 +521,9 @@ function noise(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),u=sm
  const h=(i,j,k)=>R[P[P[P[(X+i)&255]+((Y+j)&255)]+((Z+k)&255)]];
  return lerp(lerp(lerp(h(0,0,0),h(1,0,0),u),lerp(h(0,1,0),h(1,1,0),u),v),lerp(lerp(h(0,0,1),h(1,0,1),u),lerp(h(0,1,1),h(1,1,1),u),v),w)}
 const rnd=(a,b)=>a+Math.random()*(b-a);
+// the mouse pushes the letters away like a lens; it lets go when the mouse leaves or rests, and phones stay ambient
+const fine=matchMedia("(hover:hover) and (pointer:fine)");
+const M={x:0,y:0,sx:0,sy:0,i:0,on:false,moved:-1e9,t:0};
 const calm=()=>({ox:0,oy:0,blur:0,w:0});
 const target=()=>({ox:rnd(-1,1)*S.drift,oy:rnd(-1,1)*S.drift*.4,blur:Math.random()*100<S.blurryPct?rnd(.4,1)*S.blurryAmt:0,w:rnd(-1,1)*S.weightVar});
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -561,6 +565,13 @@ function draw(now){
    if(q>=1){tl.start=-1;tl.next=now+rnd(S.swapMin,S.swapMax)*1000}}}
  const A=S.warp*k,f=S.waves/(L.asc*k),z=t*S.speed;
  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const n=j*nx+i;dx[n]=A*noise(i*G*f,j*G*f,z);dy[n]=A*noise(i*G*f+37.1,j*G*f+11.7,z+19.3)}
+ const dt=M.t?Math.min(100,now-M.t):0;M.t=now;
+ const want=!still.matches&&M.on&&now-M.moved<S.rest*1000?1:0;
+ M.i+=(want-M.i)*(1-Math.exp(-dt/Math.max(1,want>M.i?S.attack:S.release)));
+ const fk=1-Math.exp(-dt/Math.max(1,S.follow));M.sx+=(M.x-M.sx)*fk;M.sy+=(M.y-M.sy)*fk;
+ if(M.i>.002){const mx=M.sx*k,my=M.sy*k,R=S.pushSize*k,Am=S.push*k*M.i/.286;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const ox=i*G-mx,oy=j*G-my,r=Math.hypot(ox,oy);
+   if(r>0&&r<R){const s=r/R,q=1-s*s,D=Am*s*q*q,n=j*nx+i;dx[n]-=ox/r*D;dy[n]-=oy/r*D}}}
  const im=mctx.createImageData(iw,ih),d=im.data;
  const g=(xx,yy)=>xx<0||yy<0||xx>=iw||yy>=ih?255:src[yy*iw+xx];
  for(let y=0;y<ih;y++){const fy=y/G,j=fy|0,v=fy-j,row=rowOf[y]*S.cols;
@@ -588,7 +599,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",recolour)
 new MutationObserver(recolour).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","style"]});
 // runs only while the wordmark is on screen and the tab is open
 let visible=false,last=0;
-const loop=now=>{requestAnimationFrame(loop);if(!visible||document.hidden||still.matches||now-last<1000/S.fps)return;last=now;draw(now)};
+const loop=now=>{requestAnimationFrame(loop);if(!visible||document.hidden||still.matches||now-last<1000/(M.on||M.i>.002?S.pushFps:S.fps))return;last=now;draw(now)};
 document.fonts.ready.then(()=>{try{
  hero.style.position="relative";hero.appendChild(cv);big.appendChild(probe);
  layout();if(!L){cv.remove();return}
@@ -596,6 +607,10 @@ document.fonts.ready.then(()=>{try{
  let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(layout,60)}).observe(big);
  new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(cv);
  still.addEventListener?.("change",()=>draw(performance.now()));
+ hero.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!fine.matches)return;const r=cv.getBoundingClientRect();
+  M.x=e.clientX-r.left;M.y=e.clientY-r.top;if(M.i<.02){M.sx=M.x;M.sy=M.y}M.on=true;M.moved=performance.now()});
+ hero.addEventListener("pointerleave",()=>{M.on=false});
+ window.heroPush={S,draw:()=>draw(performance.now())};
  requestAnimationFrame(loop)}catch(err){cv.remove();bigt.style.color=""}});
 })();
 </script>
