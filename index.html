@@ -415,7 +415,8 @@ function render(C,L){
   let hov=null,mx=0,my=0,x=0,y=0,raf=0,last=0,fresh=true;
   const goal=()=>{const w=card.offsetWidth,h=card.offsetHeight,W=innerWidth,H=innerHeight;
    let gx=mx+GAP;if(gx+w>W-EDGE)gx=mx-GAP-w;gx=Math.max(EDGE,gx);
-   const gy=Math.max(EDGE,Math.min(my,H-h-EDGE));return[gx,gy]};
+   // the card is centred on the cursor's height, held inside the window at the top and bottom
+   const gy=Math.max(EDGE,Math.min(my-h/2,H-h-EDGE));return[gx,gy]};
   const tick=now=>{raf=0;const[gx,gy]=goal(),dt=last?now-last:16;last=now;
    const k=fresh||calm.matches?1:1-Math.exp(-dt/LAG);fresh=false;x+=(gx-x)*k;y+=(gy-y)*k;
    card.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
