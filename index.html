@@ -111,7 +111,8 @@ section{padding-block:96px 0}
 .phase{margin-top:48px;border-top:1px solid var(--rule)}
 .phase:first-child{margin-top:0}
 /* the phase name locks to the top of the browser with no backing or rule, so the weeks run under it; the next phase pushes it off */
-.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding:22px 0 18px}
+/* more air around each phase name, most of it above, so the phase reads as a new start */
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding:56px 0 28px}
 .ph .hm{grid-column:2}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) 340px;gap:0 20px;align-items:baseline}
 /* week preview sits in a right-hand column, where the old side panel was, on the title's baseline */
