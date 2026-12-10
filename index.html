@@ -146,23 +146,6 @@ section{padding-block:96px 0}
 .as.open .when{color:var(--ink)}
 /* timing the date column's fades still use */
 .pl{--rise:24px;--dur:580ms;--ease:cubic-bezier(.33,1,.68,1);--swap:40ms;--out:250ms;--delay:30ms;--slow:1}
-/* week hover card: one card trails the cursor, 24px to its right, flipping left at the right edge; nothing in it is clickable */
-.wcard{position:fixed;left:0;top:0;z-index:30;width:min(280px,calc(100vw - 32px));padding:20px;background:var(--card);border-radius:4px;
- font-size:var(--t-small);line-height:1.5;pointer-events:none;opacity:0;transition:opacity 120ms ease-out;will-change:transform}
-/* the hover card is light glass: mostly card colour, with the titles behind blurred through it, using the header's glass blur and colour boost */
-@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- .wcard{background:color-mix(in oklch,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
-  box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--ink) 7%,transparent)}
- /* the image placeholder is glass too, so the effect shows across the whole card until the key visuals arrive */
- .wcard .kv{background:color-mix(in oklch,var(--rule) 45%,transparent)}
-}
-.wcard.on{opacity:1;transition:opacity 180ms ease-out}
-.wcard .kv{aspect-ratio:1;background:color-mix(in oklch,var(--rule) 70%,var(--card));overflow:hidden}
-.wcard .kv img{display:block;width:100%;height:100%;object-fit:cover}
-.wcard .kv+*{margin-top:18px}
-.wcard .blk+.blk{margin-top:14px}
-.wcard .lbl{display:block;margin-bottom:4px}
-.wcard p{margin:0}
 /* the preview takes the date's place, its first line on the title's baseline */
 .as button{font-size:var(--t-list);font-weight:500;letter-spacing:-.045em;line-height:1.04;padding:2px 0;transition:color .15s ease-out}
 .sheet{grid-column:1/-1;display:grid;grid-template-rows:0fr;visibility:hidden}
@@ -234,7 +217,7 @@ footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 
  /* a clear gap above each date, so every date sits with the title under it */
  .wk .when,.as .when{padding-top:22px}
  .lr .lc{justify-self:start;text-align:left}
- .wk .rc,.wcard{display:none}
+ .wk .rc{display:none}
  .wk .nm{grid-column:1;grid-row:auto}
  .ph .hm{grid-column:1}
  /* one column on phones: no subgrid inside the open week, so Safari measures its full height and nothing gets cut off */
@@ -263,7 +246,6 @@ nav.top a:hover{text-decoration:underline}
 .fnav a:hover{text-decoration:underline}
 }
 /* touch: no hover to reveal names, so keep them readable and mark the next class */
-@media(hover:none),(pointer:coarse){.wcard{display:none}}
 @media(hover:none){
  .wk .nm{color:var(--ink)}
  .wk.off .nm{color:var(--soft)}
@@ -398,41 +380,6 @@ function render(C,L){
   if(hand.length)rows.push([hand.length>1?"Assignments":"Assignment",hand.map(nxt).join("<br>")]);
   return rows.map(([k,v])=>`<div class="row"><span class="k lbl">${k}</span><div>${v}</div></div>`).join("")};
 
- // the hover card: the week's key visual, then Due and Next assignment(s); a week with neither shows its Do line, no label.
- // Plain text only, since the card follows the cursor and can't be clicked.
- const plain=t=>esc(cap(String(t??"").replace(/\*\*?(.+?)\*\*?/g,"$1").replace(/<([\w.+-]+@[\w.-]+)>/g,"$1")));
- const kv=w=>{const u=L.keyVisuals&&L.keyVisuals[w.date];return typeof u==="string"&&/^(https:\/\/[^\s"'<>]+|(?!.*\.\.)[\w\/.-]+\.(webp|avif|png|jpe?g))$/i.test(u)?`<img src="${esc(u)}" alt="" decoding="async">`:""};
- const cardHtml=w=>{const due=dueOn(w.date),hand=outOn(w.date),blk=[],add=(k,v)=>blk.push(`<div class="blk">${k?`<span class="lbl">${k}</span>`:""}<p>${v}</p></div>`);
-  if(due.length)add("Due",due.map(a=>esc(a.title)).join("<br>"));
-  else{const d=w.items.find(x=>x.label==="Due");if(d)add("Due",plain(d.text))}
-  if(hand.length)add(hand.length>1?"Next assignments":"Next assignment",hand.map(a=>`${esc(a.title)}<span class="dd">, due ${short(a.due)}</span>`).join("<br>"));
-  if(!blk.length){const d=w.items.find(x=>/^Do\b/.test(x.label));if(d)add("",plain(d.text))}
-  return `<div class="kv">${kv(w)}</div>${blk.join("")}`};
- const canHover=matchMedia("(hover:hover) and (pointer:fine)"),calm=matchMedia("(prefers-reduced-motion: reduce)");
- const weekCard=(list,isOpen)=>{
-  const card=document.createElement("div");card.className="wcard";card.setAttribute("aria-hidden","true");document.body.appendChild(card);
-  const GAP=24,EDGE=16,LAG=45; // LAG: ms for the card to close most of the gap to the cursor, about a tenth of a second to settle
-  let hov=null,mx=0,my=0,x=0,y=0,raf=0,last=0,fresh=true;
-  const goal=()=>{const w=card.offsetWidth,h=card.offsetHeight,W=innerWidth,H=innerHeight;
-   let gx=mx+GAP;if(gx+w>W-EDGE)gx=mx-GAP-w;gx=Math.max(EDGE,gx);
-   // the card is centred on the cursor's height, held inside the window at the top and bottom
-   const gy=Math.max(EDGE,Math.min(my-h/2,H-h-EDGE));return[gx,gy]};
-  const tick=now=>{raf=0;const[gx,gy]=goal(),dt=last?now-last:16;last=now;
-   const k=fresh||calm.matches?1:1-Math.exp(-dt/LAG);fresh=false;x+=(gx-x)*k;y+=(gy-y)*k;
-   card.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
-   if(Math.abs(gx-x)>.3||Math.abs(gy-y)>.3)raf=requestAnimationFrame(tick);else last=0};
-  const move=()=>{if(!raf)raf=requestAnimationFrame(tick)};
-  const hide=()=>{card.classList.remove("on");fresh=true;hov=null};
-  const hover=(li,ev)=>{if(!canHover.matches)return;if(ev){mx=ev.clientX;my=ev.clientY}
-   if(!li||isOpen(li)){hide();return}
-   if(li!==hov){card.innerHTML=cardHtml(W[+li.dataset.i]);hov=li}
-   if(!card.classList.contains("on")){fresh=true;card.classList.add("on")}
-   move()};
-  list.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;hover(e.target.closest(".lr"),e)});
-  list.addEventListener("mouseleave",hide);
-  // the page moving under a still cursor brings a different week under it
-  addEventListener("scroll",()=>{if(!hov)return;const el=document.elementFromPoint(mx,my),li=el&&list.contains(el)?el.closest(".lr"):null;hover(li)},{passive:true});
-  return li=>hover(li)};
 
  // week list
  let html="",ph=0;
@@ -449,12 +396,11 @@ function render(C,L){
  const items=[...document.querySelectorAll(".wk")];
  let pinned=cur;
  const show=i=>items.forEach(el=>el.classList.toggle("on",+el.dataset.i===i));
- const hoverW=weekCard($("wl"),li=>li.classList.contains("sel"));
  items.forEach(el=>{const i=+el.dataset.i,b=el.querySelector(".nm");
   el.addEventListener("mouseenter",()=>show(i));
   b.addEventListener("focus",()=>show(i));
   b.addEventListener("click",()=>{pinned=i;show(i);const was=el.classList.contains("sel");items.forEach(x=>{x.classList.remove("sel");x.querySelector(".nm").setAttribute("aria-expanded","false")});
-   if(!was){el.classList.add("sel");b.setAttribute("aria-expanded","true")}hoverW(el)})});
+   if(!was){el.classList.add("sel");b.setAttribute("aria-expanded","true")}})});
  $("wl").addEventListener("mouseleave",()=>show(pinned));
  show(cur);
 
