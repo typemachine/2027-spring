@@ -165,7 +165,6 @@ section{padding-block:96px 0}
 .wcard p{margin:0}
 /* the preview takes the date's place, its first line on the title's baseline */
 .as button{font-size:var(--t-list);font-weight:500;letter-spacing:-.045em;line-height:1.04;padding:2px 0;transition:color .15s ease-out}
-.as button sup{font-size:max(var(--t-label),.28em);font-variant-numeric:tabular-nums;letter-spacing:0;vertical-align:top;position:relative;top:.5em;margin-right:.4em;font-weight:500}
 .sheet{grid-column:1/-1;display:grid;grid-template-rows:0fr;visibility:hidden}
 .as.open .sheet{grid-template-rows:1fr;visibility:visible}
 .si{min-height:0;overflow:hidden}
@@ -461,7 +460,7 @@ function render(C,L){
  // assignment list
  $("al").innerHTML=A.map(a=>`<li class="as lr" id="a${a.n}">
   <div class="lc"><span class="when">Due ${short(a.due)}</span></div>
-  <button aria-expanded="false"><sup>${a.n}</sup>${esc(a.title)}</button>
+  <button aria-expanded="false">${esc(a.title)}</button>
   <div class="sheet"><div class="si">
    ${[["Purpose",md(a.purpose)],["Due",`${esc(dueTxt(a))}. Assigned ${esc(out[a.n]||"")}.`],["Weight",esc(a.weight)],
      ["What you make",md(a.make)+(a.starter?`<p style="margin-top:.8em"><strong>Starter list:</strong> ${md(a.starter)}</p>`:"")],
