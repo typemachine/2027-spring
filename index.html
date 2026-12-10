@@ -107,6 +107,8 @@ nav.top a::before{content:"";position:absolute;inset:-12px -3px}
 section{padding-block:96px 0}
 .head{padding-bottom:56px}
 .head h2{margin:0;font-size:var(--t-h2);font-weight:500;letter-spacing:-.045em;line-height:.95}
+/* optional one-line intro under a section head */
+.lede{margin:24px 0 0;max-width:34ch;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.2;text-wrap:pretty}
 
 /* week list, after the OH team list */
 .weeks{display:block}
@@ -178,6 +180,10 @@ section{padding-block:96px 0}
 .tbl td{padding:13px 12px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .tbl .r{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl a{text-decoration:none}
+/* weights: each phase opens with its total in a label row, and the next phase gets room above it */
+.wtbl tbody th{padding-top:40px;font-weight:500}
+.wtbl tbody:first-child th{padding-top:0}
+.wtbl .wn{color:var(--soft)}
 .scroll{overflow-x:auto}
 .block{display:grid;align-items:baseline;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding-bottom:72px}
 .note{color:var(--soft);font-size:var(--t-small);margin-top:14px;max-width:640px}
@@ -278,7 +284,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div class="hero g">
  <h1 class="big" id="big" aria-label="UX Design I"><span id="bigt">UXI</span></h1>
  <div class="tags"><span class="lbl">UX Design I</span><span class="lbl">Concordia University, Spring 2027</span></div>
- <div class="about"><p class="statement">Design isn’t just making things look good—it’s figuring out what people need and making it work. This semester, you’ll pick one problem worth solving and build an entire digital product: research, wireframes, brand system, interactive prototype, and a marketing website.</p></div>
+ <div class="about"><p class="statement">Design isn’t just making things look good. It’s figuring out what people need and making it work. This semester, you’ll pick one problem worth solving and build an entire digital product: research, wireframes, brand system, interactive prototype, and a marketing website.</p></div>
  <div class="under">
   <ul class="quick" id="quick"></ul>
  </div>
@@ -298,10 +304,24 @@ a,button{-webkit-tap-highlight-color:transparent}
 </section>
 
 <section id="grading" class="g">
- <div class="head"><h2>How work is graded</h2></div>
- <div class="block"><span class="lbl">Weights</span><p id="weights"></p></div>
- <div class="block"><span class="lbl">Rubric</span><div><div class="scroll"><table class="tbl" id="scale"></table></div><p class="note" id="scale-note"></p></div></div>
- <div class="block"><span class="lbl">Turning work in</span><div id="how"></div></div>
+ <div class="head"><h2>How work is graded</h2><p class="lede">Your grade comes down to showing up, iterating on your work, and backing up your design decisions.</p></div>
+ <div class="block"><span class="lbl">Weights</span><div class="scroll"><table class="tbl wtbl" id="weights"></table></div></div>
+ <div class="block"><span class="lbl">Rubric</span><div>
+  <p class="rq">Every assignment is graded on four things:</p>
+  <dl class="rub">
+   <div><dt>Process &amp; Thinking</dt><dd>Did you do the research, explore multiple directions, and explain why you made your choices?</dd></div>
+   <div><dt>Craft &amp; Execution</dt><dd>Is the typography, grid, color system, and Figma file clean, consistent, and built properly?</dd></div>
+   <div><dt>Usability</dt><dd>Does the product actually solve the user's problem without confusing them?</dd></div>
+   <div><dt>Critique &amp; Iteration</dt><dd>Did you take feedback from class and user testing and apply it to the next round?</dd></div>
+  </dl>
+  <div class="scroll" style="margin-top:40px"><table class="tbl" id="scale"></table></div><p class="note" id="scale-note"></p>
+ </div></div>
+ <div class="block"><span class="lbl">Turning work in</span><div id="how">
+  <p><strong>Deadlines:</strong> All work is due before class starts on Monday unless noted otherwise.</p>
+  <p><strong>File Naming &amp; Links:</strong> Name your files cleanly and submit working Figma links (set permissions to Anyone with the link can view).</p>
+  <p><strong>Tech Issues:</strong> Computer crashes and upload glitches aren't valid excuses for late work. If Blackboard or the upload link fails, email your files or Figma link to me before the deadline so it counts as on time.</p>
+  <p><strong>Storage:</strong> Never save your working files only on the CAC08 lab computers. They get wiped at random. Use Figma cloud, an external drive, or Dropbox.</p>
+ </div></div>
 </section>
 </main>
 
@@ -427,12 +447,13 @@ function render(C,L){
 
 
  // grading
- {const att=C.grading.find(g=>/attendance/i.test(g.item));
-  $("weights").textContent=`Each assignment's weight is listed with it above.${att?` Attendance counts for ${att.weight}.`:""}`}
+ {const pct=w=>parseFloat(w)||0,att=C.grading.find(g=>/attendance/i.test(g.item));
+  $("weights").innerHTML=C.phases.map(p=>{const as=C.assignments.filter(a=>a.phase===p.n);
+   return `<tbody><tr><th scope="rowgroup">Phase ${p.n}: ${esc(p.name)}</th><th class="r">${as.reduce((t,a)=>t+pct(a.weight),0)}%</th></tr>${as.map(a=>`<tr><td>${esc(a.title)}</td><td class="r">${esc(a.weight)}</td></tr>`).join("")}</tbody>`}).join("")
+   +(att?`<tbody><tr><th scope="rowgroup">Attendance</th><th class="r">${esc(att.weight)}</th></tr><tr><td class="wn" colspan="2">Show up to Monday studio sessions ready to work and critique.</td></tr></tbody>`:"")}
  $("scale").innerHTML=`<thead><tr><th>Score</th><th>Meaning</th><th class="r">Percent</th></tr></thead><tbody>${C.rubricScale.map(r=>`<tr><td>${esc(r.score)}</td><td>${esc(r.meaning)}</td><td class="r">${esc(r.percent)}</td></tr>`).join("")}</tbody>`;
  $("scale-note").textContent=C.rubricNote;
- $("how").innerHTML=C.howItWorks.filter(h=>h.label!=="Rubric").map(h=>`<p><strong>${esc(h.label)}:</strong> ${md(h.text)}</p>`).join("");
-
+ 
  // #a3 opens a sheet, #week-5 selects a week
  const land=el=>{if(!el||!document.documentElement.classList.contains("live"))return;el.classList.remove("land");void el.offsetWidth;el.classList.add("land")};
  function route(){const h=location.hash.slice(1);let m=h.match(/^a(\d{1,2})$/);
