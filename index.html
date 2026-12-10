@@ -9,6 +9,7 @@
 <title>ART 383 Spring 2027</title>
 <meta name="description" content="ART 383 UX Design I at Concordia University, Spring 2027: schedule, lectures, assignments and grading.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap">
 <style>
 /* Direction from Tim: his pen.dev file (captures of the OH Architecture studio page) and LEOLEO.
@@ -80,7 +81,9 @@ header.glass .haze::before,header.glass .haze i{opacity:1}
 /* section and phase headings match the ART 383 wordmark */
 .hm{margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1}
 nav.top{display:flex;gap:0 .5em}
-nav.top a{text-decoration:none}
+nav.top a{text-decoration:none;position:relative}
+/* the 12px nav labels are a small target: each one reaches 12px above and below, and a little to each side, short of its neighbour */
+nav.top a::before{content:"";position:absolute;inset:-12px -3px}
 .pill{justify-self:end;display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:var(--t-small);font-weight:500;text-decoration:none;white-space:nowrap}
 .pill svg{width:18px;height:18px;flex:none;transition:transform .15s ease-out}
 .mark,nav.top a,.fnav a,.closer a{color:inherit}
@@ -96,7 +99,7 @@ nav.top a{text-decoration:none}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;margin:16vh 0 18vh}
 .statement{grid-column:2;margin:0;max-width:27ch;font-size:var(--t-h3);font-weight:500;letter-spacing:-.03em;line-height:1.08;text-wrap:pretty}
 /* the giant letters overflow upward into the header, so they sit under it and never catch clicks */
-.big{pointer-events:none;font-weight:600;letter-spacing:-.07em;line-height:.74;white-space:nowrap;margin:0 0 0 -.04em;font-size:60vw;padding-top:.04em}
+.big{pointer-events:none;user-select:none;-webkit-user-select:none;font-weight:600;letter-spacing:-.07em;line-height:.74;white-space:nowrap;margin:0 0 0 -.04em;font-size:60vw;padding-top:.04em}
 .under{display:grid;align-items:baseline;grid-template-columns:1fr 2fr;gap:24px;padding-block:28px 72px;border-bottom:1px solid var(--rule)}
 .under .quick{grid-column:2}
 
@@ -133,7 +136,8 @@ section{padding-block:96px 0}
 .more .lect{display:block;margin:0 0 .5em}
 /* the opened week's lecture link is a ghost button */
 .ghost{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;margin:0 0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--ink) 28%,transparent);
- color:var(--ink);font-size:var(--t-small);font-weight:500;text-decoration:none;white-space:nowrap;transition:box-shadow .15s ease-out}
+ color:var(--ink);font-size:var(--t-small);font-weight:500;text-decoration:none;white-space:nowrap;transition:box-shadow .15s ease-out,transform .15s ease-out}
+.ghost:active{transform:scale(.97)}
 .ghost .ext{margin-left:0}
 .lect{display:inline-block;margin:0 0 18px;font-weight:500}
 .lect.off{color:var(--soft);font-weight:400}
@@ -197,7 +201,7 @@ section{padding-block:96px 0}
 .closer span:first-child{color:var(--mute)}
 .closer a{text-decoration:none}
 .closer span+span{text-align:right}
-footer{padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px 24px;align-items:baseline;font-size:var(--t-small)}
+footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px 24px;align-items:baseline;font-size:var(--t-small)}
 .fnav{list-style:none;margin:0;padding:0;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.1}
 .fnav a{text-decoration:none}
 
@@ -257,7 +261,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 [id]{scroll-margin-top:calc(var(--hdr,0px) + 24px)}
 .pill{transition:transform .15s ease-out}
 .pill:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill:active{transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill:active,.ghost:active{transform:none}
  .live .sheet,.live .wk .more,.live .as.open .sheet,.live .wk.sel .more{transition:visibility 0s}
  .pill:hover svg{transform:none}
 }
@@ -348,7 +352,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
  try{history.replaceState(null,"",id?"#"+id:location.pathname)}catch(_){}});document.fonts&&document.fonts.ready.then(fit);
 
 Promise.all(["data/course.json","data/links.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})))
-.then(([C,L])=>render(C,L)).catch(()=>{$("wl").innerHTML="<li>The schedule didn't load. Refresh the page, or use the syllabus in MyCourses.</li>"});
+.then(([C,L])=>render(C,L)).catch(()=>{$("wl").innerHTML="<li>The schedule didn’t load. Refresh the page, or use the syllabus in MyCourses.</li>"});
 
 function render(C,L){
  const A=C.assignments,W=C.weeks,out={};
@@ -443,6 +447,10 @@ function render(C,L){
   // glass only once the page has moved and only while the header is locked
   const glass=()=>hd.classList.toggle("glass",scrollY>8&&getComputedStyle(hd).position==="sticky");
   addEventListener("scroll",glass,{passive:true});addEventListener("resize",glass);glass()}
+ // curly quotes and apostrophes in every piece of page text; addresses and attributes are left alone
+ {const skip=/^(SCRIPT|STYLE|CODE|PRE|TEXTAREA)$/,w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>skip.test(n.parentNode.nodeName)?2:1});
+  for(let n;(n=w.nextNode());){const t=n.nodeValue;if(!/['"]/.test(t))continue;
+   n.nodeValue=t.replace(/(\w)'(?=\w)/g,"$1\u2019").replace(/(^|[\s(\[\u2014\u2013-])'/g,"$1\u2018").replace(/'/g,"\u2019").replace(/(^|[\s(\[\u2014\u2013-])"/g,"$1\u201C").replace(/"/g,"\u201D")}}
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add("live")));
 }
 }
