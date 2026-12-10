@@ -149,6 +149,11 @@ section{padding-block:96px 0}
 /* week hover card: one card trails the cursor, 24px to its right, flipping left at the right edge; nothing in it is clickable */
 .wcard{position:fixed;left:0;top:0;z-index:30;width:min(280px,calc(100vw - 32px));padding:20px;background:var(--card);border-radius:4px;
  font-size:var(--t-small);line-height:1.5;pointer-events:none;opacity:0;transition:opacity 120ms ease-out;will-change:transform}
+/* the hover card is light glass: mostly card colour, with the titles behind blurred through it, using the header's glass blur and colour boost */
+@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .wcard{background:color-mix(in oklch,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--ink) 7%,transparent)}
+}
 .wcard.on{opacity:1;transition:opacity 180ms ease-out}
 .wcard .kv{aspect-ratio:1;background:color-mix(in oklch,var(--rule) 70%,var(--card));overflow:hidden}
 .wcard .kv img{display:block;width:100%;height:100%;object-fit:cover}
@@ -501,7 +506,7 @@ function render(C,L){
 (()=>{
 const S={warp:14,waves:1.4,speed:.08,blur:5,breathe:17,breathePeriod:11,threshold:196,swing:18,swingPeriod:13,
  cols:5,rows:3,drift:.25,blurryPct:37,blurryAmt:5,weightVar:30,swapMin:3,swapMax:8,morph:2,soft:12,grain:.09,px:2,fps:12,
- push:36,pushSize:200,follow:90,attack:220,rest:1.5,release:900,pushFps:30};
+ push:53,pushSize:240,follow:45,attack:220,rest:2.5,release:700,pushFps:30};
 const big=document.getElementById("big"),bigt=document.getElementById("bigt");
 if(!big||!bigt||!window.ResizeObserver||!window.IntersectionObserver)return;
 const still=matchMedia("(prefers-reduced-motion: reduce)");
