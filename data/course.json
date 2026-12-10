@@ -32,10 +32,10 @@
    "steps": [
     "For two days, write down small frustrations: things you repeat, forget, wait for or work around.",
     "Pick two or three of those frustrations to turn into concepts. Choose ones you think other people share too, not only you.",
-    "For each one, make a 1920 x 1080 frame with the problem, who has it, what the app does, and one screen sketched out (add a photo of the sketch to your Figma presentation).",
+    "For each one, make a 1920px x 1080px frame with the problem, who has it, what the app does, and one screen sketched out (add a photo of the sketch to your Figma presentation).",
     "Find one or two apps that already try to solve it. Add them to the frame with a note on what they miss."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has three or four 1920 x 1080 frames: (1) your list of frustrations, with your picks marked, then one frame per concept. Each concept frame holds the problem, who has it, what the app does, a photo of your sketch and the similar apps.",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Put your work from steps 1 to 4 on 1920px x 1080px frames: your list of frustrations with your picks marked, then one frame per concept.",
    "rubric": [
     {
      "area": "Process",
@@ -67,9 +67,9 @@
     "Write five or six interview questions about the problem, not about your app. In class on Jan 11 we'll check your questions together.",
     "During MLK week (no class Jan 18), interview two or three people who have the problem, using the same questions. Take notes on what they say, in their words.",
     "Search the App Store, Google Play, Mobbin and Product Hunt for three to five apps that solve a similar problem. For each, note what it does well and where it falls short.",
-    "Revise your concept. List what you kept, what drove each decision and why."
+    "Revise your concept. List what you kept, what drove each decision and why. Was it proof from an interview? Logically sound input? A core need? An instinct?"
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has five 1920 x 1080 frames: (1) interview questions, (2) interview notes, (3) competitor comparison with screenshots, (4) revised concept, (5) a list of what you kept, what drove each decision and why. Was it proof from an interview? Logically sound input? A core need? An instinct?",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Put your work from steps 2 to 5 on five 1920px x 1080px frames, one each for your questions, interview notes, competitors, revised concept, and what you kept and why.",
    "rubric": [
     {
      "area": "Process",
@@ -102,7 +102,7 @@
     "Write the needs map: for each persona, three to five needs, written as \"needs to…\".",
     "Mark which need your app must meet first. Your core flow in Assignment 7 is built around this need."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has one 1920 x 1080 frame per persona (two or three frames) and one 1920 x 1080 frame for the needs map.",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Put each persona from step 2 on its own 1920px x 1080px frame, and your needs map from steps 3 and 4 on one more.",
    "rubric": [
     {
      "area": "Process",
@@ -132,10 +132,10 @@
    "steps": [
     "Write your value proposition in one sentence: who it's for, what it does, and why it's better than what they use now.",
     "Choose three to five core features. Each one should meet a need from your needs map.",
-    "Build the deck in Figma, about 8 to 10 frames at 1920 x 1080: problem, who it's for, what you heard in interviews, competitors, how your concept changed since Assignment 1, value proposition, core features, one sketched screen.",
+    "Build the deck in Figma, about 8 to 10 frames at 1920px x 1080px: problem, who it's for, what you heard in interviews, competitors, how your concept changed since Assignment 1, value proposition, core features, one sketched screen.",
     "Rehearse to three minutes."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your deck (8 to 10 frames at 1920 x 1080), and attach a PDF export. Pitch in class.",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your deck from step 3, and attach a PDF export. Pitch in class.",
    "rubric": [
     {
      "area": "Process",
@@ -168,7 +168,7 @@
     "Sketch logo ideas on paper, then build your strongest two in Figma.",
     "Build two mood boards that take your personality words in different directions: UI elements, icons, type styles and images. Pull from Mobbin, Dribbble or apps you use, and from more than one source. Pick the one that fits best."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has five 1920 x 1080 frames: (1) name list with your pick, (2) personality words, (3) logo sketches and your two built logos, (4) your chosen mood board, (5) the mood board you didn't pick. Also bring your chosen mood board printed at 11 x 17 to class on Feb 22 for the pin-up critique.",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Put your work from steps 1 to 4 on five 1920px x 1080px frames: names, personality words, logos, your chosen mood board and the one you didn't pick. Also bring your chosen mood board printed at 11 x 17 inches to class on Feb 22 for the pin-up critique.",
    "rubric": [
     {
      "area": "Process",
@@ -198,11 +198,11 @@
    "steps": [
     "Try at least three typefaces that fit your mood board, then pick one or two. Set a type scale of five to seven sizes, from caption to display.",
     "Try at least two color palettes, then build one out: primary, secondary and neutrals, each with light-to-dark levels. Check every text color with a contrast checker. Body text needs at least 4.5 to 1.",
-    "Set a mobile grid and a spacing scale (for example, 4, 8, 16, 24, 32).",
+    "Set a mobile grid and a spacing scale (for example, 4px, 8px, 16px, 24px, 32px).",
     "Make text styles, color variables and a layout grid in Figma. Name them so a classmate could use them.",
     "Show the system on one sample screen or card."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has three 1920 x 1080 frames: (1) type scale, with the typefaces you tried and didn't pick, (2) color palette with levels and contrast ratios, plus the palette you tried and dropped, (3) grid, spacing scale and your sample screen or card. Your styles and variables must be set up in the file. Put the three frames in a Figma section named \"Design system\" (a section is a labeled area that keeps related frames together).",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Put your work from steps 1 to 3 on three 1920px x 1080px frames, one each for type, color and grid, with your sample screen from step 5 on the grid frame. Your styles and variables from step 4 must be set up in the file. Put the three frames in a Figma section named \"Design system\" (a section is a labeled area that keeps related frames together).",
    "rubric": [
     {
      "area": "Process",
@@ -235,7 +235,7 @@
     "Sketch every screen in the core flow on paper. For the main screen, sketch two or three different versions.",
     "Photograph or scan your sketches and add them to FigJam next to the flow."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your FigJam file. The file has three 1920 x 1080 sections: (1) sitemap, (2) core flow, plus your second flow if you made one, (3) photos of your paper wireframes.",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your FigJam file. Put your sitemap, flows and wireframe photos from steps 1 to 4 in three 1920px x 1080px sections.",
    "rubric": [
     {
      "area": "Process",
@@ -268,7 +268,7 @@
     "Pick one version of the main screen and write two or three sentences on why. Which persona detail or need does it serve better than the others?",
     "Turn repeated parts (buttons, cards, nav) into components."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Place your screens on 1920 x 1080 frames: (1) your three or four versions of the main screen side by side, (2) your pick, with your two or three sentences on why, (3) the rest of your core-flow screens, (4) your components.&#32;",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Place the screens and components from steps 1 to 4 on 1920px x 1080px frames, with your versions of the main screen side by side and your pick next to its note.",
    "rubric": [
     {
      "area": "Process",
@@ -301,7 +301,7 @@
     "Pick one screen and design its empty, loading and error states: what it shows before there's any content, while it loads, and when something goes wrong.",
     "Compare each screen to your mood board. Change what doesn't match."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Place your core-flow screens on 1920 x 1080 frames, two or three screens per frame, plus one 1920 x 1080 frame showing one screen's empty, loading and error states. Keep your hi-fi screens in a section named \"Core flow\", in order, and the three states in a section named \"States\".",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Place your core-flow screens on 1920px x 1080px frames, two or three per frame, and the three states from step 3 on one more. Keep your hi-fi screens in a section named \"Core flow\", in order, and the three states in a section named \"States\".",
    "rubric": [
     {
      "area": "Process",
@@ -335,7 +335,7 @@
     "For each change, show a before and after with one line on what you changed and why.",
     "Clean up your file: name layers and pages so someone else could find their way."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has one 1920 x 1080 frame per change (before on the left, after on the right, one line on what you changed and why), plus one 1920 x 1080 frame of your updated styles and components. Keep the before-and-after frames in a section named \"Changes\" and your updated styles and components in a section named \"Design system\".",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Give each before and after from step 4 its own 1920px x 1080px frame (before on the left, after on the right), plus one frame of your updated styles and components from step 3. Keep the before-and-after frames in a section named \"Changes\" and your updated styles and components in a section named \"Design system\".",
    "rubric": [
     {
      "area": "Process",
@@ -369,7 +369,7 @@
     "List the problems from most to least serious. Fix the top three in your design.",
     "Write one line per fix: what went wrong, what you changed."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your revised prototype. The file also has three 1920 x 1080 frames: (1) your task and who tested, (2) your test notes, (3) problems ranked, with the fix for each. Keep the prototype's screens in a section named \"Core flow\", in the order the prototype runs, and the three frames in a section named \"Test\".",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your revised prototype. Add three 1920px x 1080px frames for steps 2 to 5: your task and who tested, your test notes, and the ranked problems with each fix. Keep the prototype's screens in a section named \"Core flow\", in the order the prototype runs, and the three frames in a section named \"Test\".",
    "rubric": [
     {
      "area": "Process",
@@ -399,11 +399,11 @@
    "steps": [
     "Outline the home page on paper or in a quick Figma frame: headline, what the app does, core features, a call to download, and proof (a quote from your tests works).",
     "Pick one inside page, such as features, pricing or about.",
-    "Design both pages at desktop (1440 px wide) and mobile (390 px wide), using your existing styles, variables and components.",
+    "Design both pages at desktop (1440px wide) and mobile (390px wide), using your existing styles, variables and components.",
     "Write the headline and copy.",
     "Use real screens from your app, placed in device frames (iPhone, Android, Generic)."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has four page frames (home and inside page, each at 1440 and 390 wide), plus two 1920 x 1080 frames: (1) your outline or sketch, (2) all four pages side by side. Give each page its own section, \"Home\" and \"Inside page\", each holding its desktop and mobile frames.",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Include the four page frames from step 3, plus two 1920px x 1080px frames: your outline from step 1 and all four pages side by side. Give each page its own section, \"Home\" and \"Inside page\", each holding its desktop and mobile frames.",
    "rubric": [
     {
      "area": "Process",
@@ -431,13 +431,13 @@
    "make": "two launch posts with art direction and photography that fit your brand, plus a list of final fixes across your app, web page and posts.",
    "starter": null,
    "steps": [
-    "Make two launch posts (square, 1080 by 1080) from your system.",
+    "Make two launch posts (square, 1080px x 1080px) from your system.",
     "Each post shows one thing: the problem, a feature or a screen. Choose photography, crops and color treatment that fit your personality words, and write a short caption for each.",
     "Review your app, web page and posts side by side. List what doesn't match.",
     "Fix that list. Update your styles or components where the fix should carry.",
-    "Export your posts as PNGs at 1080 x 1080."
+    "Export your posts as PNGs at 1080px x 1080px."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. The file has your two posts (1080 x 1080), one 1920 x 1080 frame showing the whole kit, and one 1920 x 1080 frame with your fix list. Keep the posts in a section named \"Social kit\". Attach your exported posts to the email as one zip file.",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your Figma file. Include your two posts from steps 1 and 2, one 1920px x 1080px frame showing the whole kit, and one with your fix list from steps 3 and 4. Keep the posts in a section named \"Social kit\". Attach the PNGs from step 5 to the email as one zip file.",
    "rubric": [
     {
      "area": "Process",
@@ -471,7 +471,7 @@
     "Write it to make sense to someone who wasn't in class: short captions on every slide.",
     "Rehearse to eight minutes, with time for questions."
    ],
-   "turnIn": "email <drabandt@csp.edu> by 6 PM on the due date with a view link to your deck (1920 x 1080 frames), and attach a PDF export. Present in class.",
+   "turnIn": "Email <drabandt@csp.edu> by 6 PM on the due date with a view link to your deck from steps 1 to 4 (1920px x 1080px frames), and attach a PDF export. Present in class.",
    "rubric": [
     {
      "area": "Process",
@@ -934,7 +934,7 @@
   },
   {
    "label": "What you turn in",
-   "text": "an email to <drabandt@csp.edu> by 6 PM on the due date, with a view link to your Figma file and a PDF attached where the sheet asks for one. Every frame you turn in is 1920 x 1080 unless the sheet names another size, and each sheet lists the frames and what goes on each."
+   "text": "an email to <drabandt@csp.edu> by 6 PM on the due date, with a view link to your Figma file and a PDF attached where the sheet asks for one. Every frame you turn in is 1920px x 1080px unless the sheet names another size, and each sheet lists the frames and what goes on each."
   },
   {
    "label": "Rubric",
