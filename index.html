@@ -18,43 +18,49 @@
    regular-weight list. OH sets PP Neue Montreal; Host Grotesk is the closest free face.
    One grotesk, near-black on off-white (light grey on near-black in dark mode), red only for links. */
 :root{--measure:600px;
- /* type scale: every size on the page is one of these steps */
- --t-label:12px;--t-small:14px;--t-body:16px;--t-sub:clamp(22px,2.2vw,30px);--t-h3:clamp(30px,3.4vw,48px);--t-list:clamp(30px,4.2vw,64px);--t-closer:clamp(34px,5.6vw,86px);--t-h2:clamp(40px,7.4vw,112px)}
+ /* type scale: every size on the page is one of these steps. Source: design-system/DESIGN.md */
+ --t-label:12px;--t-small:14px;--t-body:16px;--t-sub:clamp(22px,2.2vw,30px);--t-h3:clamp(30px,3.4vw,48px);--t-list:clamp(30px,4.2vw,64px);--t-closer:clamp(34px,5.6vw,86px);--t-h2:clamp(40px,7.4vw,112px);
+ /* leading and tracking per role, so a type change is one line */
+ --lh-label:1.4;--lh-small:1.5;--lh-body:1.5;--lh-sub:1.2;--lh-h3:1;--lh-statement:1.08;--lh-list:1.04;--lh-closer:.95;--lh-h2:.95;
+ --tr-label:.05em;--tr-small:0em;--tr-body:0em;--tr-sub:-.03em;--tr-h3:-.045em;--tr-statement:-.03em;--tr-list:-.045em;--tr-closer:-.045em;--tr-h2:-.045em;
+ /* under 900px the list titles, the wordmark and section-level heads track tighter */
+ --tr-phone:-.03em}
 /* colour: two palettes. Light is a warm grey family (hue 106.6), dark a faintly green one (hue 140.5),
    both with the red link accent, in oklch.
-   Contrast on the page ground, light: ink 19.5:1, soft 6:1, mute 4.8:1, eyebrow 4.7:1, accent 5.1:1.
-   Dark: ink 16.7:1, soft 7.2:1, eyebrow 5.3:1, mute 3.2:1 (only the big titles), accent 6.5:1. */
+   Roles are named by job: content-primary, content-secondary, content-label, content-inactive (big type only).
+   Contrast on the page ground, light: primary 19.5:1, secondary 6:1, inactive 4.8:1, label 4.7:1, accent 5.1:1.
+   Dark: primary 16.7:1, secondary 7.2:1, label 5.3:1, inactive 3.2:1 (only the big titles), accent 6.5:1. */
 :root{color-scheme:light;
- --bg:oklch(0.991 0.002 106.6);--card:oklch(0.958 0.003 106.6);--rule:oklch(0.897 0.004 106.6);
- --mute:oklch(0.546 0.006 106.6);--eyebrow:oklch(0.55 0.006 106.6);--soft:oklch(0.495 0.006 106.6);--ink:oklch(0.134 0.006 106.6);
+ --bg:oklch(0.991 0.002 106.6);--rule:oklch(0.897 0.004 106.6);
+ --content-inactive:oklch(0.546 0.006 106.6);--content-label:oklch(0.55 0.006 106.6);--content-secondary:oklch(0.495 0.006 106.6);--content-primary:oklch(0.134 0.006 106.6);
  --accent:oklch(0.553 0.187 32.6);--select:oklch(0.553 0.187 32.6 / .16);
  /* the header's glass: how much page colour tints it, the blur, and how far it feathers out below the header */
  --glass-tint:33%;--glass-blur:13px;--glass-fade:72px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
- --bg:oklch(0.165 0.002 140.5);--card:oklch(0.215 0.003 140.5);--rule:oklch(0.29 0.004 140.5);
- --mute:oklch(0.5 0.006 140.5);--eyebrow:oklch(0.62 0.006 140.5);--soft:oklch(0.7 0.006 140.5);--ink:oklch(0.95 0.006 140.5);
+ --bg:oklch(0.165 0.002 140.5);--rule:oklch(0.29 0.004 140.5);
+ --content-inactive:oklch(0.5 0.006 140.5);--content-label:oklch(0.62 0.006 140.5);--content-secondary:oklch(0.7 0.006 140.5);--content-primary:oklch(0.95 0.006 140.5);
  --accent:oklch(0.69 0.161 32.6);--select:oklch(0.69 0.161 32.6 / .3)}}
 :root[data-theme="dark"]{color-scheme:dark;
- --bg:oklch(0.165 0.002 140.5);--card:oklch(0.215 0.003 140.5);--rule:oklch(0.29 0.004 140.5);
- --mute:oklch(0.5 0.006 140.5);--eyebrow:oklch(0.62 0.006 140.5);--soft:oklch(0.7 0.006 140.5);--ink:oklch(0.95 0.006 140.5);
+ --bg:oklch(0.165 0.002 140.5);--rule:oklch(0.29 0.004 140.5);
+ --content-inactive:oklch(0.5 0.006 140.5);--content-label:oklch(0.62 0.006 140.5);--content-secondary:oklch(0.7 0.006 140.5);--content-primary:oklch(0.95 0.006 140.5);
  --accent:oklch(0.69 0.161 32.6);--select:oklch(0.69 0.161 32.6 / .3)}
 ::selection{background:var(--select)}
 *{box-sizing:border-box;min-width:0}
 /* no iOS text autosizing: it can grow text after an open panel has been measured, which cuts off its last lines */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Host Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none}
+body{margin:0;background:var(--bg);color:var(--content-primary);font:400 var(--t-body)/var(--lh-body) "Host Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none}
 a{color:var(--accent);text-decoration-thickness:.09em;text-underline-offset:.2em;text-decoration-skip-ink:auto;text-decoration-color:color-mix(in oklch,currentColor 35%,transparent);transition:text-decoration-color .15s ease-out}
 h1,h2,h3{text-wrap:balance}
 p,li,dd{text-wrap:pretty}
 p{margin:0 0 .8em}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+:focus-visible{outline:2px solid var(--content-primary);outline-offset:3px}
 .g{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 /* one eyebrow style for every small uppercase label; nav links use it in ink because they're links */
-.lbl,.caps,.tbl th{font-size:var(--t-label);font-weight:500;text-transform:uppercase;letter-spacing:.05em;line-height:1.4;color:var(--eyebrow)}
+.lbl,.caps,.tbl th{font-size:var(--t-label);font-weight:500;text-transform:uppercase;letter-spacing:var(--tr-label);line-height:var(--lh-label);color:var(--content-label)}
 .lbl{white-space:nowrap}
 /* nav links and the email button share one text style: 16px, medium, sentence case */
-nav.top.caps{color:var(--ink);font-size:16px;font-weight:500;text-transform:none;letter-spacing:0}
+nav.top.caps{color:var(--content-primary);font-size:var(--t-body);font-weight:500;text-transform:none;letter-spacing:var(--tr-body)}
 
 /* header */
 /* the header locks to the top with nothing behind it */
@@ -78,9 +84,9 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:
 .haze i:nth-child(5){--k:1;--s:1.3;--e:.8;-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b))}
 header.glass .haze::before,header.glass .haze i{opacity:1}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.haze::before{background:var(--bg)}}
-.mark{font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none;transition:color .15s ease-out}
+.mark{font-size:var(--t-h3);font-weight:600;letter-spacing:var(--tr-h3);line-height:var(--lh-h3);text-decoration:none;transition:color .15s ease-out}
 /* section and phase headings match the ART 383 wordmark */
-.hm{margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1}
+.hm{margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:var(--tr-h3);line-height:var(--lh-h3)}
 nav.top{display:flex;gap:0 16px}
 nav.top a{text-decoration:none}
 /* the 12px nav labels are a small target: each one reaches 12px above and below, and a little to each side, short of its neighbour */
@@ -90,25 +96,25 @@ nav.top a::before{content:"";position:absolute;inset:-12px -8px}
 nav.top a,.quick a,.fnav a{position:relative}
 nav.top a::after,.quick a::after,.fnav a::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--pb,0px) - 3px);pointer-events:none;height:1.5px;background:currentColor;opacity:0;transform:translateY(4px);transition:transform 220ms cubic-bezier(.23,1,.32,1),opacity 220ms ease-out}
 /* the button is one line box as tall as the button, so its text has a real baseline that ART 383 and the nav line up with */
-.pill{justify-self:end;display:inline-block;height:48px;line-height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}
+.pill{justify-self:end;display:inline-block;height:48px;line-height:48px;padding:0 20px;border-radius:999px;background:var(--content-primary);color:var(--bg);font-size:var(--t-body);font-weight:500;text-decoration:none;white-space:nowrap}
 .mark,nav.top a,.fnav a,.closer a{color:inherit}
 .ext{display:inline-block;width:.62em;height:.62em;margin-left:.3em;vertical-align:.02em;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.quick{list-style:none;margin:0;padding:0;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.25}
+.quick{list-style:none;margin:0;padding:0;font-size:var(--t-sub);font-weight:500;letter-spacing:var(--tr-sub);line-height:var(--lh-sub)}
 .quick li{padding:6px 0}
 .quick a{text-decoration:none}
 
 /* hero */
 .hero{padding-block:1vw 0}
-.tags{display:flex;flex-wrap:wrap;gap:4px 28px;padding-top:18px}
+.tags{display:flex;flex-wrap:wrap;gap:4px 28px;padding-top:16px}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;margin:16vh 0 18vh}
-.statement{grid-column:2;margin:0;max-width:27ch;font-size:var(--t-h3);font-weight:500;letter-spacing:-.03em;line-height:1.08;text-wrap:pretty}
+.statement{grid-column:2;margin:0;max-width:27ch;font-size:var(--t-h3);font-weight:500;letter-spacing:var(--tr-statement);line-height:var(--lh-statement);text-wrap:pretty}
 /* next class: what students come for each Monday, right under the title, in the same label and column as the ruled rows */
 .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;align-items:baseline;margin-top:48px;padding-top:20px;border-top:1px solid var(--rule)}
 .next[hidden]{display:none}
 .nx>*{margin:0}
-.nx-when{font-size:var(--t-small);color:var(--soft);font-variant-numeric:tabular-nums}
-.nx-t{margin-top:8px;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
+.nx-when{font-size:var(--t-small);color:var(--content-secondary);font-variant-numeric:tabular-nums}
+.nx-t{margin-top:8px;font-size:var(--t-sub);font-weight:500;letter-spacing:var(--tr-sub);line-height:var(--lh-sub);text-wrap:balance}
 .nx-rows{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:6px 16px;margin-top:20px}
 .nx-rows dd{margin:0}
 .nx-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:20px}
@@ -121,9 +127,9 @@ nav.top a::after,.quick a::after,.fnav a::after{content:"";position:absolute;lef
 /* section heads */
 section{padding-block:96px 0}
 .head{padding-bottom:56px}
-.head h2{margin:0;font-size:var(--t-h2);font-weight:500;letter-spacing:-.045em;line-height:.95}
+.head h2{margin:0;font-size:var(--t-h2);font-weight:500;letter-spacing:var(--tr-h2);line-height:var(--lh-h2)}
 /* optional one-line intro under a section head */
-.lede{margin:24px 0 0;max-width:34ch;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.2;text-wrap:pretty}
+.lede{margin:24px 0 0;max-width:34ch;font-size:var(--t-sub);font-weight:500;letter-spacing:var(--tr-sub);line-height:var(--lh-sub);text-wrap:pretty}
 
 /* week list, after the OH team list */
 /* a rule closes the curriculum before Assignments */
@@ -134,43 +140,41 @@ section{padding-block:96px 0}
 /* more air around each phase name, most of it above, so the phase reads as a new start */
 .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding:56px 0 28px}
 /* phase names sit at the subhead size in the mid grey, so they mark a group without competing with the weeks */
-.ph .hm{grid-column:2;font-size:var(--t-sub);letter-spacing:-.03em;color:var(--mute)}
+.ph .hm{grid-column:2;font-size:var(--t-sub);letter-spacing:var(--tr-sub);color:var(--content-inactive)}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) 340px;gap:0 20px;align-items:baseline}
 /* week preview sits in a right-hand column, where the old side panel was, on the title's baseline */
 .wk .rc{position:relative;padding-left:20px;grid-column:3;grid-row:1}
 .wk .bl{font-size:var(--t-small);white-space:nowrap}
-.wk .when{white-space:nowrap;font-size:var(--t-small);font-variant-numeric:tabular-nums;color:var(--soft);transition:color .15s ease-out,opacity calc(var(--out)*var(--slow)) ease-out}
+.wk .when{white-space:nowrap;font-size:var(--t-small);font-variant-numeric:tabular-nums;color:var(--content-secondary);transition:color .15s ease-out}
 /* titles run across the hover column too, so a long one stays on one line; any that still wrap break evenly */
-.wk .nm{grid-column:2/-1;grid-row:1;text-wrap:balance;font-size:var(--t-list);font-weight:500;letter-spacing:-.045em;line-height:1.04;color:var(--mute);transition:color .15s ease-out;padding:2px 0}
-.wk.on .nm,.wk.on .when,.wk.sel .nm{color:var(--ink)}
+.wk .nm{grid-column:2/-1;grid-row:1;text-wrap:balance;font-size:var(--t-list);font-weight:500;letter-spacing:var(--tr-list);line-height:var(--lh-list);color:var(--content-inactive);transition:color .15s ease-out;padding:2px 0}
+.wk.on .nm,.wk.on .when,.wk.sel .nm{color:var(--content-primary)}
 .wk .more{grid-column:1/-1;display:grid;grid-template-columns:subgrid;grid-template-rows:0fr;visibility:hidden}
 /* the open week uses the assignment sheet's ruled rows: label under the date, text under the title */
 .wk.sel .more{grid-template-rows:1fr;visibility:visible}
 .mi{grid-column:1/-1;display:grid;grid-template-columns:subgrid;min-height:0;overflow:hidden}
-.mi>:first-child,.si>:first-child{margin-top:42px}
+.mi>:first-child,.si>:first-child{margin-top:40px}
 .mi>:last-child,.si>:last-child{margin-bottom:56px}
 .more .row{grid-column:1/-1;grid-template-columns:subgrid}
 .more .row>div{grid-column:2/-1}
 .more .lect{display:block;margin:0 0 .5em}
 /* the opened week's lecture link is a ghost button */
-.ghost{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;margin:0 0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--ink) 28%,transparent);
- color:var(--ink);font-size:var(--t-small);font-weight:500;text-decoration:none;white-space:nowrap;transition:box-shadow .15s ease-out,transform .15s ease-out}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;margin:0 0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--content-primary) 28%,transparent);
+ color:var(--content-primary);font-size:var(--t-small);font-weight:500;text-decoration:none;white-space:nowrap;transition:box-shadow .15s ease-out,transform .15s ease-out}
 .ghost:active{transform:scale(.97)}
 .ghost .ext{margin-left:0}
-.lect{display:inline-block;margin:0 0 18px;font-weight:500}
-.lect.off{color:var(--soft);font-weight:400}
-.dd{color:var(--soft)}
+.lect{display:inline-block;margin:0 0 16px;font-weight:500}
+.lect.off{color:var(--content-secondary);font-weight:400}
+.dd{color:var(--content-secondary)}
 
 /* assignment list, after LEOLEO */
 .al{list-style:none;margin:0;padding:0}
 .as{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:0 20px;align-items:baseline}
 .lr .lc{position:relative;justify-self:end;text-align:right}
-.as .when{font-size:var(--t-small);font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap;transition:opacity calc(var(--out)*var(--slow)) ease-out,color .15s ease-out}
-.as.open .when{color:var(--ink)}
-/* timing the date column's fades still use */
-.pl{--rise:24px;--dur:580ms;--ease:cubic-bezier(.33,1,.68,1);--swap:40ms;--out:250ms;--delay:30ms;--slow:1}
+.as .when{font-size:var(--t-small);font-variant-numeric:tabular-nums;color:var(--content-secondary);white-space:nowrap;transition:color .15s ease-out}
+.as.open .when{color:var(--content-primary)}
 /* the preview takes the date's place, its first line on the title's baseline */
-.as button{font-size:var(--t-list);font-weight:500;letter-spacing:-.045em;line-height:1.04;padding:2px 0;transition:color .15s ease-out}
+.as button{font-size:var(--t-list);font-weight:500;letter-spacing:var(--tr-list);line-height:var(--lh-list);padding:2px 0;transition:color .15s ease-out}
 .sheet{grid-column:1/-1;align-self:start;display:grid;grid-template-rows:0fr;visibility:hidden}
 .as.open .sheet{grid-template-rows:1fr;visibility:visible}
 .si{min-height:0;overflow:hidden}
@@ -180,7 +184,7 @@ section{padding-block:96px 0}
 .si,.mi{opacity:0;transition:opacity 120ms ease-out}
 .as.open .si,.wk.sel .mi{opacity:1;transition:opacity 240ms ease-out 40ms}
 /* a link that lands on a week or an assignment brings its title up from grey */
-@keyframes land{from{color:var(--mute)}}
+@keyframes land{from{color:var(--content-inactive)}}
 .land{animation:land .7s ease-out}
 
 /* ruled rows, after the OH awards table */
@@ -193,19 +197,22 @@ section{padding-block:96px 0}
 .row li{margin-bottom:6px}
 .tbl{width:100%;border-collapse:collapse;font-size:var(--t-body)}
 .tbl th{text-align:left;padding:0 12px 12px 0;border-bottom:1px solid var(--rule)}
-.tbl td{padding:13px 12px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl td{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .tbl .r{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl a{text-decoration-line:underline;text-decoration-color:transparent}
 /* weights: each phase opens with its total in a label row, and the next phase gets room above it */
 .wtbl tbody th{padding-top:40px;font-weight:500}
 .wtbl tbody:first-child th{padding-top:0}
-.wtbl .wn{color:var(--soft)}
+.wtbl .wn{color:var(--content-secondary)}
 .scroll{overflow-x:auto}
+.scroll.mt{margin-top:40px}
+.starter{margin-top:.8em}
+.note.slides{margin-top:.6em}
 .block{display:grid;align-items:baseline;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding-bottom:72px}
-.note{color:var(--soft);font-size:var(--t-small);margin-top:14px;max-width:640px}
+.note{color:var(--content-secondary);font-size:var(--t-small);margin-top:14px;max-width:640px}
 /* Turning work in is a touch narrower than the note box, so its larger text ends where the grey note text does */
 #how{max-width:var(--measure)}
-.rq{color:var(--soft);margin:0 0 4px}
+.rq{color:var(--content-secondary);margin:0 0 4px}
 .rub{margin:0}
 .rub>div{padding:14px 0;border-top:1px solid var(--rule)}
 .rub>div:first-child{border-top:0;padding-top:6px}
@@ -218,13 +225,13 @@ section{padding-block:96px 0}
 .foot{position:relative;isolation:isolate}
 .foot>.grain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated}
 .close{padding-block:120px 96px}
-.closer{margin:0 0 28px;font-size:var(--t-closer);font-weight:500;letter-spacing:-.045em;line-height:.95;text-align:left}
+.closer{margin:0 0 28px;font-size:var(--t-closer);font-weight:500;letter-spacing:var(--tr-closer);line-height:var(--lh-closer);text-align:left}
 .closer span{display:block}
-.closer span:first-child{color:var(--mute)}
+.closer span:first-child{color:var(--content-inactive)}
 .closer a{text-decoration:none;transition:color .15s ease-out}
 .closer span+span{text-align:right}
 footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px 24px;align-items:baseline;font-size:var(--t-small)}
-.fnav{list-style:none;margin:0;padding:0;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.fnav{list-style:none;margin:0;padding:0;font-size:var(--t-sub);font-weight:500;letter-spacing:var(--tr-sub);line-height:var(--lh-sub)}
 .fnav a{text-decoration:none}
 
 @media(max-width:900px){
@@ -234,14 +241,14 @@ footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:g
  .weeks{grid-template-columns:minmax(0,1fr)}
  .wk,.as,.ph,.row,.block,.under,footer{grid-template-columns:minmax(0,1fr)}
  .under .quick{grid-column:1}
- .pill{height:44px;line-height:44px;padding:0 18px}
+ .pill{height:44px;line-height:44px;padding:0 16px}
  .fnav a{display:inline-block;padding-block:6px;--pb:6px}
  /* phones: a shorter hero, so the next class and the schedule come sooner */
- .about{margin:56px 0 64px;grid-template-columns:minmax(0,1fr)}
- .statement{grid-column:1;max-width:none;font-size:var(--t-sub);line-height:1.2}
+ .about{margin:56px 0 56px;grid-template-columns:minmax(0,1fr)}
+ .statement{grid-column:1;max-width:none;font-size:var(--t-sub);line-height:var(--lh-sub)}
  .next{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:36px}
  .wk,.as{gap:0}
- .wk .nm,.as button,.mark,.hm{letter-spacing:-.03em}
+ .wk .nm,.as button,.mark,.hm{letter-spacing:var(--tr-phone)}
  .wk .when,.as .when,.row>.k{justify-self:start;text-align:left;padding-top:14px}
  /* ruled rows on phones: the label sits close to its text, and each row gets more room before the next rule */
  .row{row-gap:8px;padding:24px 0}
@@ -259,7 +266,7 @@ footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:g
  .mi,.more .row{grid-template-columns:minmax(0,1fr)}
  .more .row>div{grid-column:1}
  .mi>:first-child,.si>:first-child{margin-top:10px}
- .mi>:last-child{margin-bottom:32px}
+ .mi>:last-child{margin-bottom:36px}
  /* phones: an open sheet is a plain block, so Safari never cuts its last rows short */
  .as.open .sheet,.wk.sel .more{display:block}
  .under{padding-bottom:48px}
@@ -274,25 +281,25 @@ a:hover{text-decoration-color:currentColor}
 .mark:hover{color:var(--accent)}
 nav.top a:hover::after,.quick a:hover::after,.fnav a:hover::after{opacity:1;transform:none}
 /* the email button lightens a step, so it reads as pressable before the press */
-.pill:hover{background:color-mix(in oklch,var(--ink) 84%,var(--bg))}
-.ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
-.as:hover .when{color:var(--ink)}
-.al:hover .as button{color:var(--mute)}
-.al:hover .as button:hover,.as.open button{color:var(--ink)!important}
+.pill:hover{background:color-mix(in oklch,var(--content-primary) 84%,var(--bg))}
+.ghost:hover{box-shadow:inset 0 0 0 1px var(--content-primary)}
+.as:hover .when{color:var(--content-primary)}
+.al:hover .as button{color:var(--content-inactive)}
+.al:hover .as button:hover,.as.open button{color:var(--content-primary)!important}
 .tbl a:hover{text-decoration-color:currentColor}
 .closer a:hover{color:var(--accent)}
 }
 /* touch: no hover to reveal names, so keep them readable and mark the next class */
 @media(hover:none){
- .wk .nm{color:var(--ink)}
- .wk.off .nm{color:var(--soft)}
+ .wk .nm{color:var(--content-primary)}
+ .wk.off .nm{color:var(--content-secondary)}
 }
 /* the next class and the next deadline say so in words, on every device, not by colour alone */
-.wk.cur .when,.as.nx .when{color:var(--ink)}
+.wk.cur .when,.as.nx .when{color:var(--content-primary)}
 /* past weeks and past assignments are crossed out and set back in grey; they still open, so students can look back */
 .wk.done .nm,.as.past button{text-decoration-line:line-through;text-decoration-thickness:.05em}
-.wk.done .nm,.wk.done .when,.wk.done.on .nm,.wk.done.on .when,.wk.done.sel .nm,.as.past .when{color:var(--mute)}
-.as.past button,.al:hover .as.past button:hover,.as.past.open button{color:var(--mute)!important}
+.wk.done .nm,.wk.done .when,.wk.done.on .nm,.wk.done.on .when,.wk.done.sel .nm,.as.past .when{color:var(--content-inactive)}
+.as.past button,.al:hover .as.past button:hover,.as.past.open button{color:var(--content-inactive)!important}
 a,button{-webkit-tap-highlight-color:transparent}
 [id]{scroll-margin-top:calc(var(--hdr,0px) + 24px)}
 .pill{transition:transform .15s ease-out,background-color .15s ease-out}
@@ -332,7 +339,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <section id="curriculum" class="g">
  <div class="head"><h2>Class curriculum</h2></div>
  <div class="weeks">
-  <ol class="wl pl" id="wl"></ol>
+  <ol class="wl" id="wl"></ol>
  </div>
 </section>
 
@@ -351,7 +358,7 @@ a,button{-webkit-tap-highlight-color:transparent}
    <div><dt>Craft</dt><dd>Is the type well set, with a clear hierarchy, on an intentional grid with consistent margins? Is your Figma file clean and organized?</dd></div>
    <div><dt>Reasoning</dt><dd>Can you clearly explain why you made each choice, and tie it back to your persona, your research or a critique?</dd></div>
   </dl>
-  <div class="scroll" style="margin-top:40px"><table class="tbl" id="scale"></table></div><p class="note" id="scale-note"></p>
+  <div class="scroll mt"><table class="tbl" id="scale"></table></div><p class="note" id="scale-note"></p>
  </div></div>
  <div class="block"><span class="lbl">Turning work in</span><div id="how">
   <p><strong>Deadlines:</strong> Email your work to <a href="mailto:drabandt@csp.edu">drabandt@csp.edu</a> by 6 PM on the due date. The time your email arrives is your submission time. No late digital work is accepted.</p>
@@ -491,9 +498,9 @@ function render(C,L){
   <button aria-expanded="false" aria-describedby="ad${a.n}">${esc(a.title)}</button>
   <div class="sheet"><div class="si">
    ${[["Purpose",md(a.purpose)],["Due",`${esc(dueTxt(a))} Assigned ${esc(out[a.n]||"")}.`],["Weight",esc(a.weight)],
-     ["What you make",md(a.make)+(a.starter?`<p style="margin-top:.8em"><strong>Starter list:</strong> ${md(a.starter)}</p>`:"")],
+     ["What you make",md(a.make)+(a.starter?`<p class="starter"><strong>Starter list:</strong> ${md(a.starter)}</p>`:"")],
      ["Steps",`<ol>${a.steps.map(s=>`<li>${md(s)}</li>`).join("")}</ol>`],
-     ["Turn in",frames(a.turnIn)+`<p class="note" style="margin-top:.6em">Slide counts are for reference, not a strict requirement.</p>`],
+     ["Turn in",frames(a.turnIn)+`<p class="note slides">Slide counts are for reference, not a strict requirement.</p>`],
      ["Rubric",`<p class="rq">What earns a 4 out of 4</p><dl class="rub">${a.rubric.map(r=>`<div><dt>${esc(r.area)}</dt><dd>${md(r.four)}</dd></div>`).join("")}</dl>`],
      ["Syllabus outcomes",md(a.outcomes)]]
      .map(([k,v])=>`<div class="row"><span class="k lbl">${k}</span><div>${v}</div></div>`).join("")}
@@ -567,7 +574,7 @@ const M={x:0,y:0,sx:0,sy:0,i:0,on:false,moved:-1e9,t:0};
 const calm=()=>({ox:0,oy:0,blur:0,w:0});
 const target=()=>({ox:rnd(-1,1)*S.drift,oy:rnd(-1,1)*S.drift*.4,blur:Math.random()*100<S.blurryPct?rnd(.4,1)*S.blurryAmt:0,w:rnd(-1,1)*S.weightVar});
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const inks=()=>{const cs=getComputedStyle(document.documentElement);return[colour(cs.getPropertyValue("--ink").trim()||"#000"),colour(cs.getPropertyValue("--bg").trim()||"#fff")]};
+const inks=()=>{const cs=getComputedStyle(document.documentElement);return[colour(cs.getPropertyValue("--content-primary").trim()||"#000"),colour(cs.getPropertyValue("--bg").trim()||"#fff")]};
 
 function layout(){
  const hr=hero.getBoundingClientRect(),tr=bigt.getBoundingClientRect(),base=probe.getBoundingClientRect().bottom;
@@ -688,7 +695,7 @@ function layout(){
  mctx.filter="none";
  const md=mctx.getImageData(0,0,iw,ih).data,clr=new Float32Array(iw*ih);for(let i=0;i<clr.length;i++)clr[i]=md[i*4+3]/255;
  const nx=Math.ceil(iw/G)+2,ny=Math.ceil(ih/G)+2,cs=getComputedStyle(document.documentElement);
- L={iw,ih,k,clr,nx,ny,f:new Float32Array(nx*ny),ink:colour(cs.getPropertyValue("--ink").trim()||"#000"),img:ctx.createImageData(iw,ih)};
+ L={iw,ih,k,clr,nx,ny,f:new Float32Array(nx*ny),ink:colour(cs.getPropertyValue("--content-primary").trim()||"#000"),img:ctx.createImageData(iw,ih)};
  draw(performance.now())}
 
 function draw(now){
@@ -706,7 +713,7 @@ function draw(now){
    if(Math.random()<p*p){d[q]=ir;d[q+1]=ig;d[q+2]=ib;d[q+3]=a}else d[q+3]=0}}
  ctx.putImageData(img,0,0);cv.style.opacity=S.opacity}
 
-const recolour=()=>{if(L){L.ink=colour(getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()||"#000");draw(performance.now())}};
+const recolour=()=>{if(L){L.ink=colour(getComputedStyle(document.documentElement).getPropertyValue("--content-primary").trim()||"#000");draw(performance.now())}};
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",recolour);
 new MutationObserver(recolour).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","style"]});
 let visible=false,last=0,run=true;
