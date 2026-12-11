@@ -89,7 +89,8 @@ nav.top a::before{content:"";position:absolute;inset:-12px -8px}
 /* --pb is the link's own vertical padding, so the line stays 3px under the text when phones pad the link */
 nav.top a,.quick a,.fnav a{position:relative}
 nav.top a::after,.quick a::after,.fnav a::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--pb,0px) - 3px);pointer-events:none;height:1.5px;background:currentColor;opacity:0;transform:translateY(4px);transition:transform 220ms cubic-bezier(.23,1,.32,1),opacity 220ms ease-out}
-.pill{justify-self:end;display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}
+/* the button is one line box as tall as the button, so its text has a real baseline that ART 383 and the nav line up with */
+.pill{justify-self:end;display:inline-block;height:48px;line-height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}
 .mark,nav.top a,.fnav a,.closer a{color:inherit}
 .ext{display:inline-block;width:.62em;height:.62em;margin-left:.3em;vertical-align:.02em;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -233,7 +234,7 @@ footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:g
  .weeks{grid-template-columns:minmax(0,1fr)}
  .wk,.as,.ph,.row,.block,.under,footer{grid-template-columns:minmax(0,1fr)}
  .under .quick{grid-column:1}
- .pill{height:44px;padding:0 18px}
+ .pill{height:44px;line-height:44px;padding:0 18px}
  .fnav a{display:inline-block;padding-block:6px;--pb:6px}
  /* phones: a shorter hero, so the next class and the schedule come sooner */
  .about{margin:56px 0 64px;grid-template-columns:minmax(0,1fr)}
