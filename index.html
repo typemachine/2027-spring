@@ -209,6 +209,9 @@ section{padding-block:96px 0}
 .starter{margin-top:.8em}
 .note.slides{margin-top:.6em}
 .block{display:grid;align-items:baseline;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding-bottom:72px}
+/* grading sub-heads (Rubric, Turning work in) use the phase header; the block above already leaves 72px, so no top padding */
+.ph.gh{padding-top:0}
+.block>.bc{grid-column:2}
 .note{color:var(--content-secondary);font-size:var(--t-small);margin-top:14px;max-width:640px}
 /* Turning work in is a touch narrower than the note box, so its larger text ends where the grey note text does */
 #how{max-width:var(--measure)}
@@ -260,7 +263,7 @@ footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:g
  .lr .lc{justify-self:start;text-align:left}
  .wk .rc{display:none}
  .wk .nm{grid-column:1;grid-row:auto}
- .ph .hm{grid-column:1}
+ .ph .hm,.block>.bc{grid-column:1}
  /* one column on phones: no subgrid inside the open week, so Safari measures its full height and nothing gets cut off */
  .wk .more{grid-column:1;grid-template-columns:minmax(0,1fr)}
  .mi,.more .row{grid-template-columns:minmax(0,1fr)}
@@ -351,7 +354,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 <section id="grading" class="g">
  <div class="head"><h2>How work is graded</h2><p class="lede">Your grade comes down to showing up, iterating on your work, and backing up your design decisions.</p></div>
  <div class="block"><span class="lbl">Weights</span><div class="scroll"><table class="tbl wtbl" id="weights"></table></div></div>
- <div class="block"><span class="lbl">Rubric</span><div>
+ <div class="ph gh"><h3 class="hm">Rubric</h3></div>
+ <div class="block"><div class="bc">
   <p class="rq">Every assignment is graded on three things, each scored 0 to 4:</p>
   <dl class="rub">
    <div><dt>Process</dt><dd>Did you show your work: the research, the directions you tried and the ones you dropped?</dd></div>
@@ -360,7 +364,8 @@ a,button{-webkit-tap-highlight-color:transparent}
   </dl>
   <div class="scroll mt"><table class="tbl" id="scale"></table></div><p class="note" id="scale-note"></p>
  </div></div>
- <div class="block"><span class="lbl">Turning work in</span><div id="how">
+ <div class="ph gh"><h3 class="hm">Turning work in</h3></div>
+ <div class="block"><div class="bc" id="how">
   <p><strong>Deadlines:</strong> Email your work to <a href="mailto:drabandt@csp.edu">drabandt@csp.edu</a> by 6 PM on the due date. The time your email arrives is your submission time. No late digital work is accepted.</p>
   <p><strong>File Naming &amp; Links:</strong> Name your files cleanly and include a working Figma link in your email (set permissions to Anyone with the link can view).</p>
   <p><strong>Tech Issues:</strong> Computer crashes and email glitches aren't valid excuses for late work. Leave yourself time to sort out technology problems before 6 PM.</p>
