@@ -88,7 +88,6 @@ nav.top a::before{content:"";position:absolute;inset:-12px -8px}
 /* the underline is its own line so it can move: on hover it lifts up into place and eases out */
 nav.top a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:currentColor;opacity:0;transform:translateY(4px);transition:transform 220ms cubic-bezier(.23,1,.32,1),opacity 220ms ease-out}
 .pill{justify-self:end;display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}
-.pill svg{width:18px;height:18px;flex:none;transition:transform .15s ease-out}
 .mark,nav.top a,.fnav a,.closer a{color:inherit}
 .ext{display:inline-block;width:.62em;height:.62em;margin-left:.3em;vertical-align:.02em;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -256,7 +255,6 @@ footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:g
 @media(hover:hover){
 a:hover{text-decoration-color:currentColor}
 nav.top a:hover::after{opacity:1;transform:none}
-.pill:hover svg{transform:translateX(2px)}
 .ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .as:hover .when{color:var(--ink)}
 .quick a:hover{text-decoration:underline}
@@ -279,7 +277,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pill:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav.top a::after{transform:none}.pill:active,.ghost:active{transform:none}
  .live .sheet,.live .wk .more,.live .as.open .sheet,.live .wk.sel .more{transition:visibility 0s}
- .pill:hover svg{transform:none}
 }
 </style>
 </head>
@@ -288,7 +285,7 @@ a,button{-webkit-tap-highlight-color:transparent}
  <div class="haze" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
  <a class="mark" href="#">ART 383</a>
  <nav class="top caps" aria-label="Sections"><a href="#curriculum">Curriculum</a> <a href="#assignments">Assignments</a> <a href="#grading">Grading</a></nav>
- <a class="pill" id="pill" href="mailto:drabandt@csp.edu"><span id="pilltext">drabandt@csp.edu</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+ <a class="pill" id="pill" href="mailto:drabandt@csp.edu"><span id="pilltext">drabandt@csp.edu</span></a>
 </header>
 
 <div class="hero g">
