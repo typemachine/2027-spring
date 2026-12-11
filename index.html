@@ -209,7 +209,7 @@ section{padding-block:96px 0}
 .starter{margin-top:.8em}
 .note.slides{margin-top:.6em}
 .block{display:grid;align-items:baseline;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding-bottom:72px}
-/* grading sub-heads (Rubric, Turning work in) use the phase header; the block above already leaves 72px, so no top padding */
+/* grading sub-heads (Weights, Rubric, Turning work in) use the phase header; the head or block above already leaves the gap, so no top padding */
 .ph.gh{padding-top:0}
 .block>.bc{grid-column:2}
 .note{color:var(--content-secondary);font-size:var(--t-small);margin-top:14px;max-width:640px}
@@ -353,7 +353,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 <section id="grading" class="g">
  <div class="head"><h2>How work is graded</h2><p class="lede">Your grade comes down to showing up, iterating on your work, and backing up your design decisions.</p></div>
- <div class="block"><span class="lbl">Weights</span><div class="scroll"><table class="tbl wtbl" id="weights"></table></div></div>
+ <div class="ph gh"><h3 class="hm">Weights</h3></div>
+ <div class="block"><div class="bc scroll"><table class="tbl wtbl" id="weights"></table></div></div>
  <div class="ph gh"><h3 class="hm">Rubric</h3></div>
  <div class="block"><div class="bc">
   <p class="rq">Every assignment is graded on three things, each scored 0 to 4:</p>
