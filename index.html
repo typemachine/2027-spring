@@ -53,7 +53,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* one eyebrow style for every small uppercase label; nav links use it in ink because they're links */
 .lbl,.caps,.tbl th{font-size:var(--t-label);font-weight:500;text-transform:uppercase;letter-spacing:.05em;line-height:1.4;color:var(--eyebrow)}
 .lbl{white-space:nowrap}
-nav.top.caps{color:var(--ink)}
+/* nav links use the email button's text style: 14px, medium, sentence case */
+nav.top.caps{color:var(--ink);font-size:var(--t-small);font-weight:500;text-transform:none;letter-spacing:0}
 
 /* header */
 /* the header locks to the top with nothing behind it */
@@ -80,10 +81,12 @@ header.glass .haze::before,header.glass .haze i{opacity:1}
 .mark{font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none}
 /* section and phase headings match the ART 383 wordmark */
 .hm{margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1}
-nav.top{display:flex;gap:0 .5em}
+nav.top{display:flex;gap:0 12px}
 nav.top a{text-decoration:none;position:relative}
 /* the 12px nav labels are a small target: each one reaches 12px above and below, and a little to each side, short of its neighbour */
-nav.top a::before{content:"";position:absolute;inset:-12px -3px}
+nav.top a::before{content:"";position:absolute;inset:-12px -6px}
+/* the underline is its own line so it can move: on hover it lifts up into place and eases out */
+nav.top a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:currentColor;opacity:0;transform:translateY(4px);transition:transform 220ms cubic-bezier(.23,1,.32,1),opacity 220ms ease-out}
 .pill{justify-self:end;display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:var(--t-small);font-weight:500;text-decoration:none;white-space:nowrap}
 .pill svg{width:18px;height:18px;flex:none;transition:transform .15s ease-out}
 .mark,nav.top a,.fnav a,.closer a{color:inherit}
@@ -252,7 +255,7 @@ footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:g
 /* hover only where a pointer can hover, so taps don't leave sticky states */
 @media(hover:hover){
 a:hover{text-decoration-color:currentColor}
-nav.top a:hover{text-decoration:underline}
+nav.top a:hover::after{opacity:1;transform:none}
 .pill:hover svg{transform:translateX(2px)}
 .ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .as:hover .when{color:var(--ink)}
@@ -274,7 +277,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 [id]{scroll-margin-top:calc(var(--hdr,0px) + 24px)}
 .pill{transition:transform .15s ease-out}
 .pill:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill:active,.ghost:active{transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav.top a::after{transform:none}.pill:active,.ghost:active{transform:none}
  .live .sheet,.live .wk .more,.live .as.open .sheet,.live .wk.sel .more{transition:visibility 0s}
  .pill:hover svg{transform:none}
 }
@@ -284,7 +287,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <header class="g">
  <div class="haze" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
  <a class="mark" href="#">ART 383</a>
- <nav class="top caps" aria-label="Sections"><a href="#curriculum">Curriculum,</a> <a href="#assignments">Assignments,</a> <a href="#grading">Grading</a></nav>
+ <nav class="top caps" aria-label="Sections"><a href="#curriculum">Curriculum</a> <a href="#assignments">Assignments</a> <a href="#grading">Grading</a></nav>
  <a class="pill" id="pill" href="mailto:drabandt@csp.edu"><span id="pilltext">drabandt@csp.edu</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
 </header>
 
