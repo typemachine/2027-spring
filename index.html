@@ -225,6 +225,9 @@ footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:g
  .wk,.as{gap:0}
  .wk .nm,.as button,.mark,.hm{letter-spacing:-.03em}
  .wk .when,.as .when,.row>.k{justify-self:start;text-align:left;padding-top:14px}
+ /* ruled rows on phones: the label sits close to its text, and each row gets more room before the next rule */
+ .row{row-gap:8px;padding:24px 0}
+ .row>.k{padding-top:0}
  /* a clear gap above each date, so every date sits with the title under it */
  .wk .when,.as .when{padding-top:22px}
  .lr .lc{justify-self:start;text-align:left}
