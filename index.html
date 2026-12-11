@@ -125,15 +125,15 @@ section{padding-block:96px 0}
 .lede{margin:24px 0 0;max-width:34ch;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.2;text-wrap:pretty}
 
 /* week list, after the OH team list */
-.weeks{display:block}
+/* a rule closes the curriculum before Assignments */
+.weeks{display:block;padding-bottom:72px;border-bottom:1px solid var(--rule)}
 .wl,.pw{list-style:none;margin:0;padding:0}
-.phase{margin-top:48px;border-top:1px solid var(--rule)}
-/* the first phase sits right under the section title, so it needs no rule above it */
-.phase:first-child{margin-top:0;border-top:0}
+.phase{margin-top:48px}
+.phase:first-child{margin-top:0}
 /* more air around each phase name, most of it above, so the phase reads as a new start */
 .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding:56px 0 28px}
-/* phase names sit one step down the heading scale, at the subhead size */
-.ph .hm{grid-column:2;font-size:var(--t-sub);letter-spacing:-.03em}
+/* phase names sit at the subhead size in the mid grey, so they mark a group without competing with the weeks */
+.ph .hm{grid-column:2;font-size:var(--t-sub);letter-spacing:-.03em;color:var(--mute)}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) 340px;gap:0 20px;align-items:baseline}
 /* week preview sits in a right-hand column, where the old side panel was, on the title's baseline */
 .wk .rc{position:relative;padding-left:20px;grid-column:3;grid-row:1}
@@ -262,6 +262,7 @@ footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:g
  /* phones: an open sheet is a plain block, so Safari never cuts its last rows short */
  .as.open .sheet,.wk.sel .more{display:block}
  .under{padding-bottom:48px}
+ .weeks{padding-bottom:48px}
  section{padding-top:72px}
  .head{padding-bottom:36px}
 }
@@ -287,8 +288,10 @@ nav.top a:hover::after,.quick a:hover::after,.fnav a:hover::after{opacity:1;tran
 }
 /* the next class and the next deadline say so in words, on every device, not by colour alone */
 .wk.cur .when,.as.nx .when{color:var(--ink)}
-/* past assignments step back; the list still shows them */
-.as.past button,.as.past .when{color:var(--mute)}
+/* past weeks and past assignments are crossed out and set back in grey; they still open, so students can look back */
+.wk.done .nm,.as.past button{text-decoration-line:line-through;text-decoration-thickness:.05em}
+.wk.done .nm,.wk.done .when,.wk.done.on .nm,.wk.done.on .when,.wk.done.sel .nm,.as.past .when{color:var(--mute)}
+.as.past button,.al:hover .as.past button:hover,.as.past.open button{color:var(--mute)!important}
 a,button{-webkit-tap-highlight-color:transparent}
 [id]{scroll-margin-top:calc(var(--hdr,0px) + 24px)}
 .pill{transition:transform .15s ease-out,background-color .15s ease-out}
@@ -447,7 +450,7 @@ function render(C,L){
  W.forEach((w,i)=>{
   // each phase is its own group
   if(w.phase&&w.phase!==ph){if(ph)html+=`</ol></li>`;ph=w.phase;const p=C.phases.find(x=>x.n===ph);html+=`<li class="phase"><div class="ph"><h3 class="hm">Phase ${ph}, ${esc(p.name)}</h3></div><ol class="pw">`}
-  html+=`<li class="wk lr${w.noClass?" off":""}${i===nextI?" cur":""}" data-i="${i}" id="${w.week?"week-"+w.week:"off-"+w.date}">
+  html+=`<li class="wk lr${w.noClass?" off":""}${i===nextI?" cur":""}${parse(w.date)<today?" done":""}" data-i="${i}" id="${w.week?"week-"+w.week:"off-"+w.date}">
    <div class="lc"><span class="when" id="wd${i}">${short(w.date)}${i===nextI?(isToday(w.date)?", tonight":", next class"):""}</span></div>
    <button class="nm" aria-expanded="false" aria-describedby="wd${i}"${i===nextI?' aria-current="date"':""}>${esc(w.noClass?"No class: "+w.theme.replace(/, no class$/i,""):w.theme)}</button>
    <div class="rc" aria-hidden="true"><span class="bl">&#8203;</span></div>
