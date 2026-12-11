@@ -53,8 +53,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* one eyebrow style for every small uppercase label; nav links use it in ink because they're links */
 .lbl,.caps,.tbl th{font-size:var(--t-label);font-weight:500;text-transform:uppercase;letter-spacing:.05em;line-height:1.4;color:var(--eyebrow)}
 .lbl{white-space:nowrap}
-/* nav links use the email button's text style: 14px, medium, sentence case */
-nav.top.caps{color:var(--ink);font-size:var(--t-small);font-weight:500;text-transform:none;letter-spacing:0}
+/* nav links and the email button share one text style: 16px, medium, sentence case */
+nav.top.caps{color:var(--ink);font-size:16px;font-weight:500;text-transform:none;letter-spacing:0}
 
 /* header */
 /* the header locks to the top with nothing behind it */
@@ -81,13 +81,13 @@ header.glass .haze::before,header.glass .haze i{opacity:1}
 .mark{font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none}
 /* section and phase headings match the ART 383 wordmark */
 .hm{margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1}
-nav.top{display:flex;gap:0 12px}
+nav.top{display:flex;gap:0 16px}
 nav.top a{text-decoration:none;position:relative}
 /* the 12px nav labels are a small target: each one reaches 12px above and below, and a little to each side, short of its neighbour */
-nav.top a::before{content:"";position:absolute;inset:-12px -6px}
+nav.top a::before{content:"";position:absolute;inset:-12px -8px}
 /* the underline is its own line so it can move: on hover it lifts up into place and eases out */
 nav.top a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:currentColor;opacity:0;transform:translateY(4px);transition:transform 220ms cubic-bezier(.23,1,.32,1),opacity 220ms ease-out}
-.pill{justify-self:end;display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:var(--t-small);font-weight:500;text-decoration:none;white-space:nowrap}
+.pill{justify-self:end;display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}
 .pill svg{width:18px;height:18px;flex:none;transition:transform .15s ease-out}
 .mark,nav.top a,.fnav a,.closer a{color:inherit}
 .ext{display:inline-block;width:.62em;height:.62em;margin-left:.3em;vertical-align:.02em;flex:none}
