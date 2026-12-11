@@ -78,15 +78,17 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:
 .haze i:nth-child(5){--k:1;--s:1.3;--e:.8;-webkit-backdrop-filter:blur(var(--b)) saturate(var(--glass-sat));backdrop-filter:blur(var(--b)) saturate(var(--glass-sat))}
 header.glass .haze::before,header.glass .haze i{opacity:1}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.haze::before{background:var(--bg)}}
-.mark{font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none}
+.mark{font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1;text-decoration:none;transition:color .15s ease-out}
 /* section and phase headings match the ART 383 wordmark */
 .hm{margin:0;font-size:var(--t-h3);font-weight:600;letter-spacing:-.045em;line-height:1}
 nav.top{display:flex;gap:0 16px}
-nav.top a{text-decoration:none;position:relative}
+nav.top a{text-decoration:none}
 /* the 12px nav labels are a small target: each one reaches 12px above and below, and a little to each side, short of its neighbour */
 nav.top a::before{content:"";position:absolute;inset:-12px -8px}
-/* the underline is its own line so it can move: on hover it lifts up into place and eases out */
-nav.top a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:currentColor;opacity:0;transform:translateY(4px);transition:transform 220ms cubic-bezier(.23,1,.32,1),opacity 220ms ease-out}
+/* small text links (header nav, quick links, footer nav) share one hover: the underline is its own line, so it lifts up into place and eases out */
+/* --pb is the link's own vertical padding, so the line stays 3px under the text when phones pad the link */
+nav.top a,.quick a,.fnav a{position:relative}
+nav.top a::after,.quick a::after,.fnav a::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--pb,0px) - 3px);pointer-events:none;height:1.5px;background:currentColor;opacity:0;transform:translateY(4px);transition:transform 220ms cubic-bezier(.23,1,.32,1),opacity 220ms ease-out}
 .pill{justify-self:end;display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}
 .mark,nav.top a,.fnav a,.closer a{color:inherit}
 .ext{display:inline-block;width:.62em;height:.62em;margin-left:.3em;vertical-align:.02em;flex:none}
@@ -183,7 +185,7 @@ section{padding-block:96px 0}
 .tbl th{text-align:left;padding:0 12px 12px 0;border-bottom:1px solid var(--rule)}
 .tbl td{padding:13px 12px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .tbl .r{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tbl a{text-decoration:none}
+.tbl a{text-decoration-line:underline;text-decoration-color:transparent}
 /* weights: each phase opens with its total in a label row, and the next phase gets room above it */
 .wtbl tbody th{padding-top:40px;font-weight:500}
 .wtbl tbody:first-child th{padding-top:0}
@@ -209,7 +211,7 @@ section{padding-block:96px 0}
 .closer{margin:0 0 28px;font-size:var(--t-closer);font-weight:500;letter-spacing:-.045em;line-height:.95;text-align:left}
 .closer span{display:block}
 .closer span:first-child{color:var(--mute)}
-.closer a{text-decoration:none}
+.closer a{text-decoration:none;transition:color .15s ease-out}
 .closer span+span{text-align:right}
 footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px 24px;align-items:baseline;font-size:var(--t-small)}
 .fnav{list-style:none;margin:0;padding:0;font-size:var(--t-sub);font-weight:500;letter-spacing:-.03em;line-height:1.1}
@@ -218,12 +220,12 @@ footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:g
 @media(max-width:900px){
  header{grid-template-columns:1fr auto;position:relative}
  nav.top{grid-column:1/-1;order:3;padding-top:0;flex-wrap:wrap}
- nav.top a{display:inline-block;padding-block:10px}
+ nav.top a{display:inline-block;padding-block:10px;--pb:10px}
  .weeks{grid-template-columns:minmax(0,1fr)}
  .wk,.as,.ph,.row,.block,.under,footer{grid-template-columns:minmax(0,1fr)}
  .under .quick{grid-column:1}
  .pill{height:44px;padding:0 18px}
- .fnav a{display:inline-block;padding-block:6px}
+ .fnav a{display:inline-block;padding-block:6px;--pb:6px}
  .about{margin:12vh 0;grid-template-columns:minmax(0,1fr)}
  .statement{grid-column:1}
  .wk,.as{gap:0}
@@ -256,15 +258,16 @@ footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));display:g
 /* hover only where a pointer can hover, so taps don't leave sticky states */
 @media(hover:hover){
 a:hover{text-decoration-color:currentColor}
-nav.top a:hover::after{opacity:1;transform:none}
+.mark:hover{color:var(--accent)}
+nav.top a:hover::after,.quick a:hover::after,.fnav a:hover::after{opacity:1;transform:none}
+/* the email button lightens a step, so it reads as pressable before the press */
+.pill:hover{background:color-mix(in oklch,var(--ink) 84%,var(--bg))}
 .ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .as:hover .when{color:var(--ink)}
-.quick a:hover{text-decoration:underline}
 .al:hover .as button{color:var(--mute)}
 .al:hover .as button:hover,.as.open button{color:var(--ink)!important}
-.tbl a:hover{text-decoration:underline}
+.tbl a:hover{text-decoration-color:currentColor}
 .closer a:hover{color:var(--accent)}
-.fnav a:hover{text-decoration:underline}
 }
 /* touch: no hover to reveal names, so keep them readable and mark the next class */
 @media(hover:none){
@@ -275,9 +278,9 @@ nav.top a:hover::after{opacity:1;transform:none}
 }
 a,button{-webkit-tap-highlight-color:transparent}
 [id]{scroll-margin-top:calc(var(--hdr,0px) + 24px)}
-.pill{transition:transform .15s ease-out}
+.pill{transition:transform .15s ease-out,background-color .15s ease-out}
 .pill:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav.top a::after{transform:none}.pill:active,.ghost:active{transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav.top a::after,.quick a::after,.fnav a::after{transform:none}.pill:active,.ghost:active{transform:none}
  .live .sheet,.live .wk .more,.live .as.open .sheet,.live .wk.sel .more{transition:visibility 0s}
 }
 </style>
