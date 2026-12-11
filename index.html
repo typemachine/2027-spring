@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0f0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ecebe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#150d0f" media="(prefers-color-scheme: dark)">
 <title>ART 383 Spring 2027</title>
 <meta name="description" content="ART 383 UX Design I at Concordia University, Spring 2027: schedule, lectures, assignments and grading.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,25 +25,25 @@
  --tr-label:.05em;--tr-small:0em;--tr-body:0em;--tr-sub:-.03em;--tr-h3:-.045em;--tr-statement:-.03em;--tr-list:-.045em;--tr-closer:-.045em;--tr-h2:-.045em;
  /* under 900px the list titles, the wordmark and section-level heads track tighter */
  --tr-phone:-.03em}
-/* colour: two palettes. Light is a warm grey family (hue 106.6), dark a faintly green one (hue 140.5),
-   both with the red link accent, in oklch.
+/* colour: Tim's Good Company palette (Dec 11). Dark is the palette as given: paper #150D0F, ink #ECEBE8,
+   red #F2372A for links, olive #433D2B for rules, brown #8B542D for the selection tint. Light swaps paper and ink.
    Roles are named by job: content-primary, content-secondary, content-label, content-inactive (big type only).
-   Contrast on the page ground, light: primary 19.5:1, secondary 6:1, inactive 4.8:1, label 4.7:1, accent 5.1:1.
-   Dark: primary 16.7:1, secondary 7.2:1, label 5.3:1, inactive 3.2:1 (only the big titles), accent 6.5:1. */
+   Contrast on the page ground, light: primary 16.1:1, secondary 6:1, inactive 4.8:1, label 4.7:1, accent 5.1:1.
+   Dark: primary 16.1:1, secondary 7.2:1, label 5.3:1, inactive 3.2:1 (only the big titles), accent 4.9:1. */
 :root{color-scheme:light;
- --bg:oklch(0.991 0.002 106.6);--rule:oklch(0.897 0.004 106.6);
- --content-inactive:oklch(0.546 0.006 106.6);--content-label:oklch(0.55 0.006 106.6);--content-secondary:oklch(0.495 0.006 106.6);--content-primary:oklch(0.134 0.006 106.6);
- --accent:oklch(0.553 0.187 32.6);--select:oklch(0.553 0.187 32.6 / .16);
+ --bg:oklch(0.94 0.004 91.4);--rule:oklch(0.846 0.02 91.8);
+ --content-inactive:oklch(0.511 0.006 2.1);--content-label:oklch(0.515 0.006 2.1);--content-secondary:oklch(0.461 0.006 2.1);--content-primary:oklch(0.171 0.014 2.1);
+ --accent:oklch(0.522 0.214 29.2);--select:oklch(0.501 0.091 54.3 / .25);
  /* the header's glass: how much page colour tints it, the blur, and how far it feathers out below the header */
  --glass-tint:33%;--glass-blur:13px;--glass-fade:72px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
- --bg:oklch(0.165 0.002 140.5);--rule:oklch(0.29 0.004 140.5);
- --content-inactive:oklch(0.5 0.006 140.5);--content-label:oklch(0.62 0.006 140.5);--content-secondary:oklch(0.7 0.006 140.5);--content-primary:oklch(0.95 0.006 140.5);
- --accent:oklch(0.69 0.161 32.6);--select:oklch(0.69 0.161 32.6 / .3)}}
+ --bg:oklch(0.171 0.014 2.1);--rule:oklch(0.361 0.03 91.8);
+ --content-inactive:oklch(0.503 0.006 91.4);--content-label:oklch(0.622 0.006 91.4);--content-secondary:oklch(0.703 0.006 91.4);--content-primary:oklch(0.94 0.004 91.4);
+ --accent:oklch(0.628 0.224 29.2);--select:oklch(0.501 0.091 54.3 / .5)}}
 :root[data-theme="dark"]{color-scheme:dark;
- --bg:oklch(0.165 0.002 140.5);--rule:oklch(0.29 0.004 140.5);
- --content-inactive:oklch(0.5 0.006 140.5);--content-label:oklch(0.62 0.006 140.5);--content-secondary:oklch(0.7 0.006 140.5);--content-primary:oklch(0.95 0.006 140.5);
- --accent:oklch(0.69 0.161 32.6);--select:oklch(0.69 0.161 32.6 / .3)}
+ --bg:oklch(0.171 0.014 2.1);--rule:oklch(0.361 0.03 91.8);
+ --content-inactive:oklch(0.503 0.006 91.4);--content-label:oklch(0.622 0.006 91.4);--content-secondary:oklch(0.703 0.006 91.4);--content-primary:oklch(0.94 0.004 91.4);
+ --accent:oklch(0.628 0.224 29.2);--select:oklch(0.501 0.091 54.3 / .5)}
 ::selection{background:var(--select)}
 *{box-sizing:border-box;min-width:0}
 /* no iOS text autosizing: it can grow text after an open panel has been measured, which cuts off its last lines */
