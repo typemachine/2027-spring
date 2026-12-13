@@ -21,7 +21,7 @@
  --t-label:12px;--t-small:14px;--t-body:16px;--t-sub:clamp(22px,2.2vw,30px);--t-h3:clamp(30px,3.4vw,48px);--t-list:clamp(30px,4.2vw,64px);--t-closer:clamp(34px,5.6vw,86px);--t-h2:clamp(40px,7.4vw,112px);
  /* leading and tracking per role, so a type change is one line */
  --lh-label:1.4;--lh-small:1.5;--lh-body:1.5;--lh-sub:1.2;--lh-h3:1;--lh-statement:1.08;--lh-list:1.04;--lh-closer:.95;--lh-h2:.95;
- --tr-label:.05em;--tr-small:0em;--tr-body:0em;--tr-sub:-.01em;--tr-h3:-.02em;--tr-statement:-.015em;--tr-list:-.02em;--tr-closer:-.025em;--tr-h2:-.025em;
+ --tr-label:.05em;--tr-small:0em;--tr-body:0em;--tr-sub:-.01em;--tr-h3:-.02em;--tr-statement:-.015em;--tr-list:-.02em;--tr-closer:-.045em;--tr-h2:-.045em;
  /* under 900px the list titles, the wordmark and section-level heads track tighter */
  --tr-phone:-.015em}
 /* colour: Tim's Good Company palette (Dec 11). Dark is the palette as given: paper #150D0F, ink #ECEBE8,
@@ -148,7 +148,7 @@ section{padding-block:96px 0}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding:56px 0 28px}
 /* phase names sit at the subhead size in the mid grey, so they mark a group without competing with the weeks */
 /* phase and grading sub-heads: the h2 size of the section heads, in light grey, starting at the left edge like them; the rows below keep the text column */
-.ph .hm{grid-column:1/-1;font-size:var(--t-h2);font-weight:500;letter-spacing:var(--tr-h2);line-height:var(--lh-h2);color:var(--content-subhead)}
+.ph .hm{grid-column:1/-1;font-size:var(--t-h2);font-weight:500;letter-spacing:-.025em;line-height:var(--lh-h2);color:var(--content-subhead)}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) 340px;gap:0 20px;align-items:baseline}
 /* week preview sits in a right-hand column, where the old side panel was, on the title's baseline */
 .wk .rc{position:relative;padding-left:20px;grid-column:3;grid-row:1}
