@@ -130,8 +130,8 @@ section{padding-block:96px 0}
 .head h2{margin:0;font-size:var(--t-h2);font-weight:500;letter-spacing:var(--tr-h2);line-height:var(--lh-h2)}
 /* optional one-line intro under a section head */
 .lede{margin:24px 0 0;max-width:34ch;font-size:var(--t-sub);font-weight:500;letter-spacing:var(--tr-sub);line-height:var(--lh-sub);text-wrap:pretty}
-/* the Rubric intro reads like a section lede, sitting right under its sub-head */
-.lede.rl{margin:0 0 24px}
+/* the Rubric intro reads like a section lede, under its sub-head at the left edge; the grid gap spaces it */
+.lede.rl{grid-column:1/-1;margin:0}
 
 /* week list, after the OH team list */
 /* a rule closes the curriculum before Assignments */
@@ -358,9 +358,8 @@ a,button{-webkit-tap-highlight-color:transparent}
  <div class="head"><h2>How work is graded</h2><p class="lede">Your grade comes down to showing up, iterating on your work, and backing up your design decisions.</p></div>
  <div class="ph gh"><h3 class="hm">Weights</h3></div>
  <div class="block"><div class="bc scroll"><table class="tbl wtbl" id="weights"></table></div></div>
- <div class="ph gh"><h3 class="hm">Rubric</h3></div>
+ <div class="ph gh"><h3 class="hm">Rubric</h3><p class="lede rl">Every assignment is graded on three things, each scored 0 to 4:</p></div>
  <div class="block"><div class="bc">
-  <p class="lede rl">Every assignment is graded on three things, each scored 0 to 4:</p>
   <dl class="rub">
    <div><dt>Process</dt><dd>Did you show your work: the research, the directions you tried and the ones you dropped?</dd></div>
    <div><dt>Craft</dt><dd>Is the type well set, with a clear hierarchy, on an intentional grid with consistent margins? Is your Figma file clean and organized?</dd></div>
