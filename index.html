@@ -496,7 +496,7 @@ function render(C,L){
   $("nx-k").textContent=isToday(w.date)?"Tonight":"Next class";
   $("nx-when").textContent=`Week ${w.week}, Monday, ${MON[x.getMonth()]} ${x.getDate()}, 6 to 10 PM`;
   $("nx-t").textContent=w.theme;
-  const r=[["Due",due.length?due.map(a=>asg(a)+", 6 PM").join("<br>"):"Nothing"]];if(hand.length)r.push([hand.length>1?"Assignments":"Assignment",hand.map(nxt).join("<br>")]);
+  const r=[];if(hand.length)r.push([hand.length>1?"Assignments":"Assignment",hand.map(nxt).join("<br>")]);r.push(["Due",due.length?due.map(a=>asg(a)+", 6 PM").join("<br>"):"Nothing"]);
   $("nx-rows").innerHTML=r.map(([k,v])=>`<dt class="lbl">${k}</dt><dd>${v}</dd>`).join("");
   $("nx-act").innerHTML=(L1?`<a class="ghost" href="${esc(L1)}" target="_blank" rel="noopener">Open lecture in Figma${EXT}</a>`:`<span class="lect off">Lecture link goes up before class</span>`)+`<a href="#week-${w.week}">See the full week</a>`;
   $("next").hidden=false}
