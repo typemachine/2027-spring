@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lbl,.caps,.tbl th{font-size:var(--t-label);font-weight:500;text-transform:uppercase;letter-spacing:var(--tr-label);line-height:var(--lh-label);color:var(--content-label)}
 .lbl{white-space:nowrap}
 /* nav links and the email button share one text style: 16px, medium, sentence case */
-nav.top.caps{color:var(--content-primary);font-size:var(--t-body);font-weight:500;text-transform:none;letter-spacing:var(--tr-body)}
+nav.top.caps{color:var(--content-primary);font-size:var(--t-body);font-weight:600;text-transform:none;letter-spacing:var(--tr-body)}
 
 /* header */
 /* the header locks to the top with nothing behind it */
@@ -99,7 +99,7 @@ nav.top a::before{content:"";position:absolute;inset:-12px -8px}
 nav.top a,.quick a,.fnav a{position:relative}
 nav.top a::after,.quick a::after,.fnav a::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--pb,0px) - 3px);pointer-events:none;height:1.5px;background:currentColor;opacity:0;transform:translateY(4px);transition:transform 220ms cubic-bezier(.23,1,.32,1),opacity 220ms ease-out}
 /* the button is one line box as tall as the button, so its text has a real baseline that ART 383 and the nav line up with */
-.pill{justify-self:end;display:inline-block;height:48px;line-height:48px;padding:0 20px;border-radius:999px;background:var(--content-primary);color:var(--bg);font-size:var(--t-body);font-weight:500;text-decoration:none;white-space:nowrap}
+.pill{justify-self:end;display:inline-block;height:48px;line-height:48px;padding:0 20px;border-radius:999px;background:var(--content-primary);color:var(--bg);font-size:var(--t-body);font-weight:600;text-decoration:none;white-space:nowrap}
 .mark,nav.top a,.fnav a,.closer a{color:inherit}
 .ext{display:inline-block;width:.62em;height:.62em;margin-left:.3em;vertical-align:.02em;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -170,7 +170,7 @@ section{padding-block:96px 0}
  color:var(--content-primary);font-size:var(--t-small);font-weight:500;text-decoration:none;white-space:nowrap;transition:box-shadow .15s ease-out,transform .15s ease-out}
 .ghost:active{transform:scale(.97)}
 .ghost .ext{margin-left:0}
-.lect{display:inline-block;margin:0 0 16px;font-weight:500}
+.lect{display:inline-block;margin:0 0 16px;font-weight:600}
 .lect.off{color:var(--content-secondary);font-weight:400}
 .dd{color:var(--content-secondary)}
 
@@ -208,7 +208,7 @@ section{padding-block:96px 0}
 .tbl .r{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl a{text-decoration-line:underline;text-decoration-color:transparent}
 /* weights: each phase opens with its total in a label row, and the next phase gets room above it */
-.wtbl tbody th{padding-top:40px;font-weight:500}
+.wtbl tbody th{padding-top:40px;font-weight:600}
 .wtbl tbody:first-child th{padding-top:0}
 .wtbl .wn{color:var(--content-secondary)}
 .scroll{overflow-x:auto}
@@ -226,7 +226,7 @@ section{padding-block:96px 0}
 .rub{margin:0}
 .rub>div{padding:14px 0;border-top:1px solid var(--rule)}
 .rub>div:first-child{border-top:0;padding-top:6px}
-.rub dt{font-weight:500}
+.rub dt{font-weight:600}
 .rub dd{margin:2px 0 0}
 .row ol.frames{margin:.2em 0 .8em;padding-left:1.6em}
 .row ol.frames li{margin-bottom:2px;padding-left:.2em}
