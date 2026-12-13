@@ -502,7 +502,7 @@ function render(C,L){
  // assignment list
  // grouped by phase like the curriculum; past work steps back, the next deadline says so with its time
  const upcoming=A.filter(a=>parse(a.due)>=today).map(a=>a.due).sort()[0];
- const when=a=>[a.due===upcoming?(isToday(a.due)?"Due tonight, 6 PM":`Due ${short(a.due)}, 6 PM`):`Due ${short(a.due)}`,a.weight,major(a)?"Major":""].filter(Boolean).join(" · ");
+ const when=a=>[a.due===upcoming?(isToday(a.due)?"Due tonight, 6 PM":`Due ${short(a.due)}, 6 PM`):`Due ${short(a.due)}`,major(a)?"Major":""].filter(Boolean).join(" · ");
  const sheetRow=a=>`<li class="as lr${parse(a.due)<today?" past":""}${a.due===upcoming?" nx":""}" id="a${a.n}">
   <div class="lc"><span class="when" id="ad${a.n}">${esc(when(a))}</span></div>
   <button aria-expanded="false" aria-describedby="ad${a.n}">${esc(a.title)}</button>
