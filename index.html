@@ -8,14 +8,13 @@
 <meta name="theme-color" content="#150d0f" media="(prefers-color-scheme: dark)">
 <title>ART 383 Spring 2027</title>
 <meta name="description" content="ART 383 UX Design I at Concordia University, Spring 2027: schedule, lectures, assignments and grading.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap">
+<link rel="preload" href="fonts/MatterXHSemiMono-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/MatterXHSemiMono-Medium.woff" as="font" type="font/woff" crossorigin>
 <style>
 /* Direction: the OH Architecture studio page and LEOLEO.
    From OH: right-aligned labels beside big names, inactive names gray, a detail panel on the right,
    parenthetical section labels, an indented statement, ruled tables. From LEOLEO: the oversized
-   regular-weight list. OH sets PP Neue Montreal; Host Grotesk is the closest free face.
+   regular-weight list. OH sets PP Neue Montreal; the site uses Matter XH SemiMono (Tim, Dec 13).
    One grotesk, near-black on off-white (light grey on near-black in dark mode), red only for links. */
 :root{--measure:600px;
  /* type scale: every size on the page is one of these steps. Source: design-system/DESIGN.md */
@@ -48,7 +47,11 @@
 *{box-sizing:border-box;min-width:0}
 /* no iOS text autosizing: it can grow text after an open panel has been measured, which cuts off its last lines */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--content-primary);font:400 var(--t-body)/var(--lh-body) "Host Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none}
+/* Matter XH SemiMono: Regular for 400, Medium for 500 and up (no 600 file, so the wordmark, phase heads and UXI use Medium) */
+@font-face{font-family:"Matter XH SemiMono";src:url("fonts/MatterXHSemiMono-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Matter XH SemiMono";src:url("fonts/MatterXHSemiMono-Medium.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Matter XH SemiMono";src:url("fonts/MatterXHSemiMono-Medium.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+body{margin:0;background:var(--bg);color:var(--content-primary);font:400 var(--t-body)/var(--lh-body) "Matter XH SemiMono","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none}
 a{color:var(--accent);text-decoration-thickness:.09em;text-underline-offset:.2em;text-decoration-skip-ink:auto;text-decoration-color:color-mix(in oklch,currentColor 35%,transparent);transition:text-decoration-color .15s ease-out}
 h1,h2,h3{text-wrap:balance}
 p,li,dd{text-wrap:pretty}
