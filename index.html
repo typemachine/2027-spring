@@ -27,22 +27,22 @@
  --tr-phone:-.03em}
 /* colour: Tim's Good Company palette (Dec 11). Dark is the palette as given: paper #150D0F, ink #ECEBE8,
    red #F2372A for links, olive #433D2B for rules, brown #8B542D for the selection tint. Light swaps paper and ink.
-   Roles are named by job: content-primary, content-secondary, content-label, content-inactive (big type only).
+   Roles are named by job: content-primary, content-secondary, content-label, content-inactive and content-subhead (big type only).
    Contrast on the page ground, light: primary 16.1:1, secondary 6:1, inactive 4.8:1, label 4.7:1, accent 5.1:1.
    Dark: primary 16.1:1, secondary 7.2:1, label 5.3:1, inactive 3.2:1 (only the big titles), accent 4.9:1. */
 :root{color-scheme:light;
  --bg:oklch(0.94 0.004 91.4);--rule:oklch(0.846 0.02 91.8);
- --content-inactive:oklch(0.511 0.006 2.1);--content-label:oklch(0.515 0.006 2.1);--content-secondary:oklch(0.461 0.006 2.1);--content-primary:oklch(0.171 0.014 2.1);
+ --content-inactive:oklch(0.511 0.006 2.1);--content-label:oklch(0.515 0.006 2.1);--content-subhead:oklch(0.62 0.006 2.1);--content-secondary:oklch(0.461 0.006 2.1);--content-primary:oklch(0.171 0.014 2.1);
  --accent:oklch(0.522 0.214 29.2);--select:oklch(0.501 0.091 54.3 / .25);
  /* the header's glass: how much page colour tints it, the blur, and how far it feathers out below the header */
  --glass-tint:33%;--glass-blur:13px;--glass-fade:72px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
  --bg:oklch(0.171 0.014 2.1);--rule:oklch(0.361 0.03 91.8);
- --content-inactive:oklch(0.503 0.006 91.4);--content-label:oklch(0.622 0.006 91.4);--content-secondary:oklch(0.703 0.006 91.4);--content-primary:oklch(0.94 0.004 91.4);
+ --content-inactive:oklch(0.503 0.006 91.4);--content-label:oklch(0.622 0.006 91.4);--content-subhead:oklch(0.65 0.006 91.4);--content-secondary:oklch(0.703 0.006 91.4);--content-primary:oklch(0.94 0.004 91.4);
  --accent:oklch(0.628 0.224 29.2);--select:oklch(0.501 0.091 54.3 / .5)}}
 :root[data-theme="dark"]{color-scheme:dark;
  --bg:oklch(0.171 0.014 2.1);--rule:oklch(0.361 0.03 91.8);
- --content-inactive:oklch(0.503 0.006 91.4);--content-label:oklch(0.622 0.006 91.4);--content-secondary:oklch(0.703 0.006 91.4);--content-primary:oklch(0.94 0.004 91.4);
+ --content-inactive:oklch(0.503 0.006 91.4);--content-label:oklch(0.622 0.006 91.4);--content-subhead:oklch(0.65 0.006 91.4);--content-secondary:oklch(0.703 0.006 91.4);--content-primary:oklch(0.94 0.004 91.4);
  --accent:oklch(0.628 0.224 29.2);--select:oklch(0.501 0.091 54.3 / .5)}
 ::selection{background:var(--select)}
 *{box-sizing:border-box;min-width:0}
@@ -140,7 +140,8 @@ section{padding-block:96px 0}
 /* more air around each phase name, most of it above, so the phase reads as a new start */
 .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px;padding:56px 0 28px}
 /* phase names sit at the subhead size in the mid grey, so they mark a group without competing with the weeks */
-.ph .hm{grid-column:2;font-size:var(--t-sub);letter-spacing:var(--tr-sub);color:var(--content-inactive)}
+/* phase and grading sub-heads: the h2 size of the section heads, in light grey */
+.ph .hm{grid-column:2;font-size:var(--t-h2);font-weight:500;letter-spacing:var(--tr-h2);line-height:var(--lh-h2);color:var(--content-subhead)}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) 340px;gap:0 20px;align-items:baseline}
 /* week preview sits in a right-hand column, where the old side panel was, on the title's baseline */
 .wk .rc{position:relative;padding-left:20px;grid-column:3;grid-row:1}
